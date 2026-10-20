@@ -1,0 +1,116 @@
+# Runs the tests and the reproduce route on GitHub's machines.
+# "tested" installs the exact library versions in requirements-tested.txt;
+# "newest" installs the latest release of every library.
+# No route here refits; refits are run by hand.
+
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 9 * *"   # once a month: the 9th, 03:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux, ${{ matrix.libraries }} libraries
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        libraries: [tested, newest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: |
+            requirements-tested.txt
+            pyproject.toml
+
+      - name: Install the tested library versions
+        if: matrix.libraries == 'tested'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-tested.txt pytest==9.1.1
+          python -m pip install -e . --no-deps
+          python -m pip check
+
+      - name: Install the newest library versions
+        if: matrix.libraries == 'newest'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --upgrade -e . pytest
+          python -m pip check
+
+      - name: Installed versions
+        run: |
+          python --version
+          python -c "import numpy, scipy, CoolProp, matplotlib, pytest; print('numpy', numpy.__version__); print('scipy', scipy.__version__); print('CoolProp', CoolProp.__version__); print('matplotlib', matplotlib.__version__); print('pytest', pytest.__version__)"
+
+      - name: Tests
+        run: python -m pytest -q tests
+
+      - name: Reproduce, headline tables
+        run: python run.py reproduce --quick --workers $(nproc)
+
+      - name: Reproduce, every table and figure
+        if: matrix.libraries == 'tested'
+        run: python run.py reproduce --workers $(nproc)
+
+  windows:
+    name: Windows, ${{ matrix.libraries }} libraries
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    # The multi-line steps below make a failed command stop the step; PowerShell otherwise carries on.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        libraries: [tested, newest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: |
+            requirements-tested.txt
+            pyproject.toml
+
+      - name: Install the tested library versions
+        if: matrix.libraries == 'tested'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-tested.txt pytest==9.1.1
+          python -m pip install -e . --no-deps
+          python -m pip check
+
+      - name: Install the newest library versions
+        if: matrix.libraries == 'newest'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install --upgrade pip
+          python -m pip install --upgrade -e . pytest
+          python -m pip check
+
+      - name: Installed versions
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python --version
+          python -c "import numpy, scipy, CoolProp, matplotlib, pytest; print('numpy', numpy.__version__); print('scipy', scipy.__version__); print('CoolProp', CoolProp.__version__); print('matplotlib', matplotlib.__version__); print('pytest', pytest.__version__)"
+
+      - name: Tests
+        run: python -m pytest -q tests
+
+      - name: Reproduce, headline tables
+        run: python run.py reproduce --quick --workers $env:NUMBER_OF_PROCESSORS

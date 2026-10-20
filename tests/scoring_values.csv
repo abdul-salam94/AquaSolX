@@ -1,0 +1,248 @@
+table,gas,group,item,quantity,value
+other_salt,CO2,CaCl2,,points,419
+other_salt,CO2,CaCl2,,sources,11
+other_salt,CO2,CaCl2,,solved,419
+other_salt,CO2,CaCl2,,attempted,419
+other_salt,CO2,CaCl2,,aad_pct,7.749379908964582
+other_salt,CO2,CaCl2,,bias_pct,-0.1288865662499019
+other_salt,CO2,MgCl2,,points,258
+other_salt,CO2,MgCl2,,sources,6
+other_salt,CO2,MgCl2,,solved,258
+other_salt,CO2,MgCl2,,attempted,258
+other_salt,CO2,MgCl2,,aad_pct,8.957574389850874
+other_salt,CO2,MgCl2,,bias_pct,1.573044220018552
+other_salt,CO2,KCl,,points,223
+other_salt,CO2,KCl,,sources,7
+other_salt,CO2,KCl,,solved,223
+other_salt,CO2,KCl,,attempted,223
+other_salt,CO2,KCl,,aad_pct,14.582256455702915
+other_salt,CO2,KCl,,bias_pct,-14.072999870279334
+other_salt,CO2,NaCl+KCl+CaCl2,,points,99
+other_salt,CO2,NaCl+KCl+CaCl2,,sources,2
+other_salt,CO2,NaCl+KCl+CaCl2,,solved,99
+other_salt,CO2,NaCl+KCl+CaCl2,,attempted,99
+other_salt,CO2,NaCl+KCl+CaCl2,,aad_pct,9.91213313953745
+other_salt,CO2,NaCl+KCl+CaCl2,,bias_pct,-9.392266590658327
+other_salt,CO2,NaCl+KCl+CaCl2+MgCl2,,points,84
+other_salt,CO2,NaCl+KCl+CaCl2+MgCl2,,sources,1
+other_salt,CO2,NaCl+KCl+CaCl2+MgCl2,,solved,84
+other_salt,CO2,NaCl+KCl+CaCl2+MgCl2,,attempted,84
+other_salt,CO2,NaCl+KCl+CaCl2+MgCl2,,aad_pct,13.185671107168519
+other_salt,CO2,NaCl+KCl+CaCl2+MgCl2,,bias_pct,-8.126448324394058
+other_salt,CO2,NaCl+CaCl2,,points,42
+other_salt,CO2,NaCl+CaCl2,,sources,3
+other_salt,CO2,NaCl+CaCl2,,solved,42
+other_salt,CO2,NaCl+CaCl2,,attempted,42
+other_salt,CO2,NaCl+CaCl2,,aad_pct,5.703871635667797
+other_salt,CO2,NaCl+CaCl2,,bias_pct,-3.476631767277399
+other_salt,CO2,NaCl+KCl,,points,30
+other_salt,CO2,NaCl+KCl,,sources,3
+other_salt,CO2,NaCl+KCl,,solved,30
+other_salt,CO2,NaCl+KCl,,attempted,30
+other_salt,CO2,NaCl+KCl,,aad_pct,10.179487929378947
+other_salt,CO2,NaCl+KCl,,bias_pct,-6.703260951558409
+other_salt,CO2,KCl+CaCl2,,points,8
+other_salt,CO2,KCl+CaCl2,,sources,1
+other_salt,CO2,KCl+CaCl2,,solved,8
+other_salt,CO2,KCl+CaCl2,,attempted,8
+other_salt,CO2,KCl+CaCl2,,aad_pct,15.942067295154473
+other_salt,CO2,KCl+CaCl2,,bias_pct,-15.942067295154473
+other_salt,CH4,KCl,,points,109
+other_salt,CH4,KCl,,sources,5
+other_salt,CH4,KCl,,solved,109
+other_salt,CH4,KCl,,attempted,109
+other_salt,CH4,KCl,,aad_pct,29.65999651591569
+other_salt,CH4,KCl,,bias_pct,-28.477304917697488
+other_salt,CH4,MgCl2,,points,109
+other_salt,CH4,MgCl2,,sources,2
+other_salt,CH4,MgCl2,,solved,109
+other_salt,CH4,MgCl2,,attempted,109
+other_salt,CH4,MgCl2,,aad_pct,23.858610913945395
+other_salt,CH4,MgCl2,,bias_pct,21.51600942600674
+other_salt,CH4,CaCl2,,points,65
+other_salt,CH4,CaCl2,,sources,4
+other_salt,CH4,CaCl2,,solved,65
+other_salt,CH4,CaCl2,,attempted,83
+other_salt,CH4,CaCl2,,aad_pct,12.415183656434893
+other_salt,CH4,CaCl2,,bias_pct,3.646475786907355
+other_salt,CH4,CaCl2+MgCl2,,points,1
+other_salt,CH4,CaCl2+MgCl2,,sources,1
+other_salt,CH4,CaCl2+MgCl2,,solved,1
+other_salt,CH4,CaCl2+MgCl2,,attempted,1
+other_salt,CH4,CaCl2+MgCl2,,aad_pct,13.234629327668701
+other_salt,CH4,CaCl2+MgCl2,,bias_pct,-13.234629327668701
+other_salt,CH4,NaCl+CaCl2,,points,1
+other_salt,CH4,NaCl+CaCl2,,sources,1
+other_salt,CH4,NaCl+CaCl2,,solved,1
+other_salt,CH4,NaCl+CaCl2,,attempted,1
+other_salt,CH4,NaCl+CaCl2,,aad_pct,8.483424547774842
+other_salt,CH4,NaCl+CaCl2,,bias_pct,-8.483424547774842
+other_salt,CH4,NaCl+KCl,,points,1
+other_salt,CH4,NaCl+KCl,,sources,1
+other_salt,CH4,NaCl+KCl,,solved,1
+other_salt,CH4,NaCl+KCl,,attempted,1
+other_salt,CH4,NaCl+KCl,,aad_pct,6.428804252531739
+other_salt,CH4,NaCl+KCl,,bias_pct,-6.428804252531739
+other_salt,CH4,NaCl+MgCl2,,points,1
+other_salt,CH4,NaCl+MgCl2,,sources,1
+other_salt,CH4,NaCl+MgCl2,,solved,1
+other_salt,CH4,NaCl+MgCl2,,attempted,1
+other_salt,CH4,NaCl+MgCl2,,aad_pct,24.082840818040495
+other_salt,CH4,NaCl+MgCl2,,bias_pct,-24.082840818040495
+validation,H2,held_out,,n,45
+validation,H2,held_out,,aad_pct,25.89440463901711
+validation,H2,held_out,,bias_pct,-23.174026336826582
+validation,H2,series,Aljeban2026-c,n,29
+validation,H2,series,Aljeban2026-c,aad_pct,33.70333498114652
+validation,H2,series,Aljeban2026-c,bias_pct,-33.70333498114652
+validation,H2,series,Aljeban2026-c,in_calibration_box,True
+validation,H2,series,Wolff2026-b,n,16
+validation,H2,series,Wolff2026-b,aad_pct,11.740718393907565
+validation,H2,series,Wolff2026-b,bias_pct,-4.089654418996687
+validation,H2,series,Wolff2026-b,in_calibration_box,True
+validation,CH4,held_out,,n,28
+validation,CH4,held_out,,aad_pct,30.67605269056296
+validation,CH4,held_out,,bias_pct,-29.81597221764877
+validation,CH4,series,Aljeban2026-d,n,28
+validation,CH4,series,Aljeban2026-d,aad_pct,30.67605269056296
+validation,CH4,series,Aljeban2026-d,bias_pct,-29.81597221764877
+validation,CH4,series,Aljeban2026-d,in_calibration_box,True
+validation,CO2,held_out,,n,24
+validation,CO2,held_out,,aad_pct,4.220372556192991
+validation,CO2,held_out,,bias_pct,0.7551468495218572
+validation,CO2,series,Ellis1963-b,n,11
+validation,CO2,series,Ellis1963-b,aad_pct,3.8616507491238026
+validation,CO2,series,Ellis1963-b,bias_pct,-0.49387873215261247
+validation,CO2,series,Ellis1963-b,in_calibration_box,False
+validation,CO2,series,Nighswander1989-b,n,1
+validation,CO2,series,Nighswander1989-b,aad_pct,9.63922801522693
+validation,CO2,series,Nighswander1989-b,bias_pct,-9.63922801522693
+validation,CO2,series,Nighswander1989-b,in_calibration_box,False
+validation,CO2,series,Teng1998-a,n,24
+validation,CO2,series,Teng1998-a,aad_pct,4.220372556192991
+validation,CO2,series,Teng1998-a,bias_pct,0.7551468495218572
+validation,CO2,series,Teng1998-a,in_calibration_box,True
+validation,CO2,unscored,Passauer1931-a,reason,no NaCl molality given by the source
+validation,CO2,unscored,Nahoczky1933-a,reason,no NaCl molality given by the source
+validation,N2,held_out,,n,24
+validation,N2,held_out,,aad_pct,1.5935227635437759
+validation,N2,held_out,,bias_pct,-1.4334307778501925
+validation,N2,series,Mishnina1961-b,n,24
+validation,N2,series,Mishnina1961-b,aad_pct,1.5935227635437759
+validation,N2,series,Mishnina1961-b,bias_pct,-1.4334307778501925
+validation,N2,series,Mishnina1961-b,in_calibration_box,True
+validation,C2H6,held_out,,n,28
+validation,C2H6,held_out,,aad_pct,39.597591144112066
+validation,C2H6,held_out,,bias_pct,39.597591144112066
+validation,C2H6,series,Czerski1962-b,n,28
+validation,C2H6,series,Czerski1962-b,aad_pct,39.597591144112066
+validation,C2H6,series,Czerski1962-b,bias_pct,39.597591144112066
+validation,C2H6,series,Czerski1962-b,in_calibration_box,True
+root_difference,C3H8,fresh water,,n_rows,321
+root_difference,C3H8,fresh water,,n_rows_over_threshold,1
+root_difference,C3H8,fresh water,,max_diff_pct,2.2172488206619434
+root_difference,C3H8,NaCl brine,,n_rows,114
+root_difference,C3H8,NaCl brine,,n_rows_over_threshold,0
+root_difference,C3H8,NaCl brine,,max_diff_pct,0.0
+root_difference,n-C4H10,fresh water,,n_rows,229
+root_difference,n-C4H10,fresh water,,n_rows_over_threshold,12
+root_difference,n-C4H10,fresh water,,max_diff_pct,71.706413672401
+root_difference,n-C4H10,NaCl brine,,n_rows,34
+root_difference,n-C4H10,NaCl brine,,n_rows_over_threshold,0
+root_difference,n-C4H10,NaCl brine,,max_diff_pct,0.0
+misses,H2,fresh water,,n_points,328
+misses,H2,fresh water,,n_our_miss,5
+misses,H2,fresh water,,n_our_miss_high,4
+misses,H2,fresh water,,n_our_miss_low,1
+misses,H2,fresh water,Suciu1951,n_points,33
+misses,H2,fresh water,Suciu1951,n_our_miss,5
+misses,H2,fresh water,Suciu1951,n_our_miss_high,4
+misses,H2,fresh water,Suciu1951,n_our_miss_low,1
+misses,H2,fresh water,Suciu1951,torin_ollarves_trusler_2021.n_miss,4
+misses,H2,fresh water,Suciu1951,torin_ollarves_trusler_2021.n_miss_same_side,4
+misses,H2,fresh water,Suciu1951,torin_ollarves_trusler_2021.n_within_near,0
+misses,H2,fresh water,Suciu1951,wang_2026.n_miss,7
+misses,H2,fresh water,Suciu1951,wang_2026.n_miss_same_side,5
+misses,H2,fresh water,Suciu1951,wang_2026.n_within_near,0
+misses,H2,fresh water,Suciu1951,burgoyne_nielsen_2027.n_miss,6
+misses,H2,fresh water,Suciu1951,burgoyne_nielsen_2027.n_miss_same_side,5
+misses,H2,fresh water,Suciu1951,burgoyne_nielsen_2027.n_within_near,0
+misses,H2,fresh water,Suciu1951,chabab_2024.n_miss,7
+misses,H2,fresh water,Suciu1951,chabab_2024.n_miss_same_side,5
+misses,H2,fresh water,Suciu1951,chabab_2024.n_within_near,0
+misses,H2,NaCl brine,,n_points,122
+misses,H2,NaCl brine,,n_our_miss,1
+misses,H2,NaCl brine,,n_our_miss_high,1
+misses,H2,NaCl brine,,n_our_miss_low,0
+misses,H2,NaCl brine,Chabab2020,n_points,31
+misses,H2,NaCl brine,Chabab2020,n_our_miss,1
+misses,H2,NaCl brine,Chabab2020,n_our_miss_high,1
+misses,H2,NaCl brine,Chabab2020,n_our_miss_low,0
+misses,H2,NaCl brine,Chabab2020,torin_ollarves_trusler_2021.n_miss,16
+misses,H2,NaCl brine,Chabab2020,torin_ollarves_trusler_2021.n_miss_same_side,1
+misses,H2,NaCl brine,Chabab2020,torin_ollarves_trusler_2021.n_within_near,0
+misses,H2,NaCl brine,Chabab2020,wang_2026.n_miss,14
+misses,H2,NaCl brine,Chabab2020,wang_2026.n_miss_same_side,1
+misses,H2,NaCl brine,Chabab2020,wang_2026.n_within_near,0
+misses,H2,NaCl brine,Chabab2020,burgoyne_nielsen_2027.n_miss,3
+misses,H2,NaCl brine,Chabab2020,burgoyne_nielsen_2027.n_miss_same_side,1
+misses,H2,NaCl brine,Chabab2020,burgoyne_nielsen_2027.n_within_near,0
+misses,H2,NaCl brine,Chabab2020,chabab_2024.n_miss,7
+misses,H2,NaCl brine,Chabab2020,chabab_2024.n_miss_same_side,1
+misses,H2,NaCl brine,Chabab2020,chabab_2024.n_within_near,0
+misses,C3H8,fresh water,,n_points,321
+misses,C3H8,fresh water,,n_our_miss,7
+misses,C3H8,fresh water,,n_our_miss_high,4
+misses,C3H8,fresh water,,n_our_miss_low,3
+misses,C3H8,fresh water,Azarnoosh1958,n_points,78
+misses,C3H8,fresh water,Azarnoosh1958,n_our_miss,3
+misses,C3H8,fresh water,Azarnoosh1958,n_our_miss_high,0
+misses,C3H8,fresh water,Azarnoosh1958,n_our_miss_low,3
+misses,C3H8,fresh water,Azarnoosh1958,wang_2026.n_miss,6
+misses,C3H8,fresh water,Azarnoosh1958,wang_2026.n_miss_same_side,3
+misses,C3H8,fresh water,Azarnoosh1958,wang_2026.n_within_near,0
+misses,C3H8,fresh water,Azarnoosh1958,burgoyne_nielsen_2027.n_miss,16
+misses,C3H8,fresh water,Azarnoosh1958,burgoyne_nielsen_2027.n_miss_same_side,3
+misses,C3H8,fresh water,Azarnoosh1958,burgoyne_nielsen_2027.n_within_near,0
+misses,C3H8,fresh water,Umano1958,n_points,25
+misses,C3H8,fresh water,Umano1958,n_our_miss,4
+misses,C3H8,fresh water,Umano1958,n_our_miss_high,4
+misses,C3H8,fresh water,Umano1958,n_our_miss_low,0
+misses,C3H8,fresh water,Umano1958,wang_2026.n_miss,5
+misses,C3H8,fresh water,Umano1958,wang_2026.n_miss_same_side,4
+misses,C3H8,fresh water,Umano1958,wang_2026.n_within_near,0
+misses,C3H8,fresh water,Umano1958,burgoyne_nielsen_2027.n_miss,11
+misses,C3H8,fresh water,Umano1958,burgoyne_nielsen_2027.n_miss_same_side,4
+misses,C3H8,fresh water,Umano1958,burgoyne_nielsen_2027.n_within_near,0
+misses,C3H8,NaCl brine,,n_points,114
+misses,C3H8,NaCl brine,,n_our_miss,5
+misses,C3H8,NaCl brine,,n_our_miss_high,3
+misses,C3H8,NaCl brine,,n_our_miss_low,2
+misses,C3H8,NaCl brine,Umano1958,n_points,110
+misses,C3H8,NaCl brine,Umano1958,n_our_miss,5
+misses,C3H8,NaCl brine,Umano1958,n_our_miss_high,3
+misses,C3H8,NaCl brine,Umano1958,n_our_miss_low,2
+misses,C3H8,NaCl brine,Umano1958,wang_2026.n_miss,21
+misses,C3H8,NaCl brine,Umano1958,wang_2026.n_miss_same_side,2
+misses,C3H8,NaCl brine,Umano1958,wang_2026.n_within_near,2
+misses,C3H8,NaCl brine,Umano1958,burgoyne_nielsen_2027.n_miss,4
+misses,C3H8,NaCl brine,Umano1958,burgoyne_nielsen_2027.n_miss_same_side,2
+misses,C3H8,NaCl brine,Umano1958,burgoyne_nielsen_2027.n_within_near,2
+misses,n-C4H10,fresh water,,n_points,229
+misses,n-C4H10,fresh water,,n_our_miss,14
+misses,n-C4H10,fresh water,,n_our_miss_high,14
+misses,n-C4H10,fresh water,,n_our_miss_low,0
+misses,n-C4H10,fresh water,LeBreton1964,n_points,39
+misses,n-C4H10,fresh water,LeBreton1964,n_our_miss,14
+misses,n-C4H10,fresh water,LeBreton1964,n_our_miss_high,14
+misses,n-C4H10,fresh water,LeBreton1964,n_our_miss_low,0
+misses,n-C4H10,fresh water,LeBreton1964,wang_2026.n_miss,28
+misses,n-C4H10,fresh water,LeBreton1964,wang_2026.n_miss_same_side,14
+misses,n-C4H10,fresh water,LeBreton1964,wang_2026.n_within_near,0
+misses,n-C4H10,fresh water,LeBreton1964,burgoyne_nielsen_2027.n_miss,38
+misses,n-C4H10,fresh water,LeBreton1964,burgoyne_nielsen_2027.n_miss_same_side,14
+misses,n-C4H10,fresh water,LeBreton1964,burgoyne_nielsen_2027.n_within_near,0
+misses,n-C4H10,NaCl brine,,n_points,34
+misses,n-C4H10,NaCl brine,,n_our_miss,0
+misses,n-C4H10,NaCl brine,,n_our_miss_high,0
+misses,n-C4H10,NaCl brine,,n_our_miss_low,0

@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code or data, please cite the paper below. If you use the
+  Burgoyne and Nielsen (2027) engine in aquasolx/third_party/sw_refresh/, cite
+  their paper as well. If you use a data value, cite its source, listed in
+  data/README.md.
+title: "AquaSolX"
+type: software
+authors:
+  - given-names: Abdulsalam
+    family-names: Abd
+    affiliation: Hamad Bin Khalifa University
+    orcid: https://orcid.org/0009-0009-9536-5988
+  - given-names: Ahmad
+    family-names: Abushaikha
+    affiliation: Hamad Bin Khalifa University
+    orcid: https://orcid.org/0000-0002-6916-050X
+repository-code: "https://github.com/abdul-salam94/AquaSolX"
+references:
+  - type: data
+    title: "AquaSolDB"
+    version: "2.1"
+    doi: 10.5281/zenodo.23470595
+    url: "https://doi.org/10.5281/zenodo.23470595"
+    authors:
+      - given-names: Abdulsalam
+        family-names: Abd
+        affiliation: Hamad Bin Khalifa University
+        orcid: https://orcid.org/0009-0009-9536-5988
+      - given-names: Ahmad
+        family-names: Abushaikha
+        affiliation: Hamad Bin Khalifa University
+        orcid: https://orcid.org/0000-0002-6916-050X
+    year: 2026
+preferred-citation:
+  type: article
+  title: "Solubility of CO2, H2 and six other gases in water and NaCl brine: an extended Peng–Robinson–Henry model"
+  authors:
+    - given-names: Abdulsalam
+      family-names: Abd
+      affiliation: Hamad Bin Khalifa University
+      orcid: https://orcid.org/0009-0009-9536-5988
+    - given-names: Ahmad
+      family-names: Abushaikha
+      affiliation: Hamad Bin Khalifa University
+      orcid: https://orcid.org/0000-0002-6916-050X
+  status: in-preparation

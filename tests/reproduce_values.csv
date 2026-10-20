@@ -1,0 +1,207 @@
+table,gas,item,quantity,value
+model_scores,H2,"fresh water, calibration data points",AAD (%),5.7993565263082125
+model_scores,H2,"fresh water, calibration data points",Points,328
+model_scores,H2,"NaCl brine, calibration data points",AAD (%),7.806955471112718
+model_scores,H2,"NaCl brine, calibration data points",Points,122
+table_2_experimental_data,H2,,"Calibration data points, fresh water",328
+table_2_experimental_data,H2,,"Calibration data points, NaCl brine",122
+table_2_experimental_data,H2,,"Validation data points, fresh water",289
+table_2_experimental_data,H2,,"Sources, fresh water",25
+table_2_experimental_data,H2,,"Sources, NaCl brine",6
+table_3_freshwater_coefficients,H2,,eta,0.5239095257479627
+table_3_freshwater_coefficients,H2,,tau (cm3/g),-2.776050955927463
+table_3_freshwater_coefficients,H2,,beta (cm3 K^0.5/g),3.991324203842888
+table_3_freshwater_coefficients,H2,,k_ij,0.5514495609484242
+table_5_salt_coefficients,H2,,Shape,1
+model_scores,CH4,"fresh water, calibration data points",AAD (%),7.435127181120133
+model_scores,CH4,"fresh water, calibration data points",Points,818
+model_scores,CH4,"NaCl brine, calibration data points",AAD (%),11.596517917822329
+model_scores,CH4,"NaCl brine, calibration data points",Points,672
+table_2_experimental_data,CH4,,"Calibration data points, fresh water",818
+table_2_experimental_data,CH4,,"Calibration data points, NaCl brine",672
+table_2_experimental_data,CH4,,"Validation data points, fresh water",51
+table_2_experimental_data,CH4,,"Sources, fresh water",59
+table_2_experimental_data,CH4,,"Sources, NaCl brine",9
+table_3_freshwater_coefficients,CH4,,eta,-0.01555239183004975
+table_3_freshwater_coefficients,CH4,,tau (cm3/g),-5.006208231344566
+table_3_freshwater_coefficients,CH4,,beta (cm3 K^0.5/g),6.616068576976666
+table_3_freshwater_coefficients,CH4,,k_ij,0.47615363522203036
+table_5_salt_coefficients,CH4,,Shape,3
+model_scores,CO2,"fresh water, calibration data points",AAD (%),4.513094714083122
+model_scores,CO2,"fresh water, calibration data points",Points,2185
+model_scores,CO2,"NaCl brine, calibration data points",AAD (%),4.508524337785031
+model_scores,CO2,"NaCl brine, calibration data points",Points,1804
+table_2_experimental_data,CO2,,"Calibration data points, fresh water",2185
+table_2_experimental_data,CO2,,"Calibration data points, NaCl brine",1804
+table_2_experimental_data,CO2,,"Validation data points, fresh water",88
+table_2_experimental_data,CO2,,"Sources, fresh water",118
+table_2_experimental_data,CO2,,"Sources, NaCl brine",45
+table_3_freshwater_coefficients,CO2,,eta,-0.19973633154172377
+table_3_freshwater_coefficients,CO2,,tau (cm3/g),-5.8716315223252025
+table_3_freshwater_coefficients,CO2,,beta (cm3 K^0.5/g),6.76211852176613
+table_3_freshwater_coefficients,CO2,,k_ij,0.17245246226570732
+table_5_salt_coefficients,CO2,,Shape,5
+model_scores,N2,"fresh water, calibration data points",AAD (%),3.5570475873387104
+model_scores,N2,"fresh water, calibration data points",Points,465
+model_scores,N2,"NaCl brine, calibration data points",AAD (%),2.404179327652385
+model_scores,N2,"NaCl brine, calibration data points",Points,169
+table_2_experimental_data,N2,,"Calibration data points, fresh water",465
+table_2_experimental_data,N2,,"Calibration data points, NaCl brine",169
+table_2_experimental_data,N2,,"Validation data points, fresh water",29
+table_2_experimental_data,N2,,"Sources, fresh water",33
+table_2_experimental_data,N2,,"Sources, NaCl brine",4
+table_3_freshwater_coefficients,N2,,eta,0.0800503352680253
+table_3_freshwater_coefficients,N2,,tau (cm3/g),-4.466900619597325
+table_3_freshwater_coefficients,N2,,beta (cm3 K^0.5/g),6.258741144210724
+table_3_freshwater_coefficients,N2,,k_ij,0.43462399555279907
+table_5_salt_coefficients,N2,,Shape,3
+model_scores,H2S,"fresh water, calibration data points",AAD (%),5.343938650496727
+model_scores,H2S,"fresh water, calibration data points",Points,610
+model_scores,H2S,"NaCl brine, calibration data points",AAD (%),7.417578882561247
+model_scores,H2S,"NaCl brine, calibration data points",Points,465
+table_2_experimental_data,H2S,,"Calibration data points, fresh water",610
+table_2_experimental_data,H2S,,"Calibration data points, NaCl brine",465
+table_2_experimental_data,H2S,,"Validation data points, fresh water",39
+table_2_experimental_data,H2S,,"Sources, fresh water",14
+table_2_experimental_data,H2S,,"Sources, NaCl brine",9
+table_3_freshwater_coefficients,H2S,,eta,0.27597405401257014
+table_3_freshwater_coefficients,H2S,,tau (cm3/g),-3.2279142468207453
+table_3_freshwater_coefficients,H2S,,beta (cm3 K^0.5/g),3.6216369494662253
+table_3_freshwater_coefficients,H2S,,k_ij,0.11426503104499752
+table_5_salt_coefficients,H2S,,Shape,5
+model_scores,C2H6,"fresh water, calibration data points",AAD (%),8.336410328447615
+model_scores,C2H6,"fresh water, calibration data points",Points,228
+model_scores,C2H6,"NaCl brine, calibration data points",AAD (%),2.7481533411729733
+model_scores,C2H6,"NaCl brine, calibration data points",Points,176
+table_2_experimental_data,C2H6,,"Calibration data points, fresh water",228
+table_2_experimental_data,C2H6,,"Calibration data points, NaCl brine",176
+table_2_experimental_data,C2H6,,"Validation data points, fresh water",21
+table_2_experimental_data,C2H6,,"Sources, fresh water",18
+table_2_experimental_data,C2H6,,"Sources, NaCl brine",3
+table_3_freshwater_coefficients,C2H6,,eta,-0.6195430716296468
+table_3_freshwater_coefficients,C2H6,,tau (cm3/g),-8.842217638898589
+table_3_freshwater_coefficients,C2H6,,beta (cm3 K^0.5/g),10.39717300753611
+table_3_freshwater_coefficients,C2H6,,k_ij,0.532077723033689
+table_5_salt_coefficients,C2H6,,Shape,3
+model_scores,C3H8,"fresh water, calibration data points",AAD (%),5.192030017394426
+model_scores,C3H8,"fresh water, calibration data points",Points,321
+model_scores,C3H8,"NaCl brine, calibration data points",AAD (%),9.986562879712832
+model_scores,C3H8,"NaCl brine, calibration data points",Points,114
+table_2_experimental_data,C3H8,,"Calibration data points, fresh water",321
+table_2_experimental_data,C3H8,,"Calibration data points, NaCl brine",114
+table_2_experimental_data,C3H8,,"Validation data points, fresh water",84
+table_2_experimental_data,C3H8,,"Sources, fresh water",15
+table_2_experimental_data,C3H8,,"Sources, NaCl brine",2
+table_3_freshwater_coefficients,C3H8,,eta,-1.1150869322064003
+table_3_freshwater_coefficients,C3H8,,tau (cm3/g),-12.527576004728092
+table_3_freshwater_coefficients,C3H8,,beta (cm3 K^0.5/g),13.923948195422685
+table_3_freshwater_coefficients,C3H8,,k_ij,0.5128215448130078
+table_5_salt_coefficients,C3H8,,Shape,1
+model_scores,n-C4H10,"fresh water, calibration data points",AAD (%),10.999500063098026
+model_scores,n-C4H10,"fresh water, calibration data points",Points,229
+model_scores,n-C4H10,"NaCl brine, calibration data points",AAD (%),6.788632527413766
+model_scores,n-C4H10,"NaCl brine, calibration data points",Points,34
+table_2_experimental_data,n-C4H10,,"Calibration data points, fresh water",229
+table_2_experimental_data,n-C4H10,,"Calibration data points, NaCl brine",34
+table_2_experimental_data,n-C4H10,,"Validation data points, fresh water",35
+table_2_experimental_data,n-C4H10,,"Sources, fresh water",16
+table_2_experimental_data,n-C4H10,,"Sources, NaCl brine",2
+table_3_freshwater_coefficients,n-C4H10,,eta,-1.08483389179129
+table_3_freshwater_coefficients,n-C4H10,,tau (cm3/g),-12.046098672246984
+table_3_freshwater_coefficients,n-C4H10,,beta (cm3 K^0.5/g),13.615127638715002
+table_3_freshwater_coefficients,n-C4H10,,k_ij,0.4588214973427198
+table_5_salt_coefficients,n-C4H10,,Shape,2
+table_S2_henry_constants,H2,,Grid temperatures,21
+table_S2_henry_constants,H2,,Mean absolute deviation (%),7.024490320052318
+table_S2_henry_constants,H2,,Largest absolute deviation (%),9.875666534837382
+table_S2_henry_constants,CO2,,Grid temperatures,21
+table_S2_henry_constants,CO2,,Mean absolute deviation (%),4.840906117857037
+table_S2_henry_constants,CO2,,Largest absolute deviation (%),10.380847945622685
+table_S2_henry_constants,C2H6,,Grid temperatures,18
+table_S2_henry_constants,C2H6,,Mean absolute deviation (%),3.6292990618116026
+table_S2_henry_constants,C2H6,,Largest absolute deviation (%),6.705993347391631
+table_S4_sechenov,H2,this_work,Mean absolute deviation (kg/mol),0.04528846222709024
+table_S4_sechenov,H2,torin_ollarves_trusler_2021_ks,Mean absolute deviation (kg/mol),0.04318653138563539
+table_S4_sechenov,H2,wang_2026_ks,Mean absolute deviation (kg/mol),0.04341227002357639
+table_S4_sechenov,H2,this_work,Matched pairs,36
+table_S5_water_content,N2,all sources,AAD (%),5.574097358786131
+table_S5_water_content,H2,all sources,AAD (%),3.9903557829319833
+table_S7_h2s_above_range,H2S,fresh water,AAD (%),15.774220450161522
+table_S7_h2s_above_range,H2S,fresh water,Data points,83
+table_S7_h2s_above_range,H2S,NaCl brine,AAD (%),18.152783103292393
+table_S7_h2s_above_range,H2S,NaCl brine,Data points,123
+figure_notes,all,fresh water,share inside +/-10 % (%),84.52932098765432
+figure_notes,all,NaCl brine,share inside +/-10 % (%),80.23059617547807
+held_out_scores,H2,,Five-fold median held-out AAD (%),7.269785415262543
+held_out_scores,H2,,Leave-one-series-out score (%),10.197230694589889
+held_out_scores,H2,,Its AAD (%),20.127609262581093
+held_out_scores,H2,,Its data points,31
+held_out_scores,CH4,,Five-fold median held-out AAD (%),8.678930973181652
+held_out_scores,CH4,,Leave-one-series-out score (%),20.77481848574274
+held_out_scores,CH4,,Its AAD (%),24.176090488644125
+held_out_scores,CH4,,Its data points,97
+held_out_scores,CO2,,Five-fold median held-out AAD (%),4.446653754951741
+held_out_scores,CO2,,Leave-one-series-out score (%),6.5193904414736386
+held_out_scores,CO2,,Its AAD (%),20.393677231207608
+held_out_scores,CO2,,Its data points,38
+held_out_scores,N2,,Five-fold median held-out AAD (%),3.9177101451929643
+held_out_scores,N2,,Leave-one-series-out score (%),8.964166227218854
+held_out_scores,N2,,Its AAD (%),10.54462630462886
+held_out_scores,N2,,Its data points,119
+held_out_scores,H2S,,Five-fold median held-out AAD (%),6.335946001342717
+held_out_scores,H2S,,Leave-one-series-out score (%),6.243546416298076
+held_out_scores,H2S,,Its AAD (%),17.23696153197243
+held_out_scores,H2S,,Its data points,5
+held_out_scores,C2H6,,Five-fold median held-out AAD (%),9.533429534943664
+held_out_scores,C2H6,,Leave-one-series-out score (%),9.51726359130337
+held_out_scores,C2H6,,Its AAD (%),10.543537249658085
+held_out_scores,C2H6,,Its data points,154
+held_out_scores,C3H8,,Five-fold median held-out AAD (%),4.945627869961394
+held_out_scores,C3H8,,Leave-one-series-out score (%),19.99182299938375
+held_out_scores,C3H8,,Its AAD (%),20.27945708036601
+held_out_scores,C3H8,,Its data points,110
+held_out_scores,n-C4H10,,Five-fold median held-out AAD (%),9.69915395653273
+held_out_scores,n-C4H10,,Leave-one-series-out score (%),12.548025128110208
+held_out_scores,n-C4H10,,Its AAD (%),15.537581608880114
+held_out_scores,n-C4H10,,Its data points,20
+salt_shape_selection,H2,,Best held-out score (%),10.197230694589889
+salt_shape_selection,H2,,Cutoff (%),10.697230694589889
+salt_shape_selection,CH4,,Best held-out score (%),20.77481848574274
+salt_shape_selection,CH4,,Cutoff (%),21.27481848574274
+salt_shape_selection,CO2,,Best held-out score (%),6.256285957613843
+salt_shape_selection,CO2,,Cutoff (%),6.756285957613843
+salt_shape_selection,N2,,Best held-out score (%),8.881800705584718
+salt_shape_selection,N2,,Cutoff (%),9.381800705584718
+salt_shape_selection,H2S,,Best held-out score (%),6.243546416298076
+salt_shape_selection,H2S,,Cutoff (%),6.743546416298076
+salt_shape_selection,C2H6,,Best held-out score (%),9.51726359130337
+salt_shape_selection,C2H6,,Cutoff (%),10.01726359130337
+salt_shape_selection,C3H8,,Best held-out score (%),19.99182299938375
+salt_shape_selection,C3H8,,Cutoff (%),20.49182299938375
+salt_shape_selection,n-C4H10,,Best held-out score (%),12.548025128110208
+salt_shape_selection,n-C4H10,,Cutoff (%),13.048025128110208
+table_S5_kij_band,n-C4H10,,k_ij low end,0.39881868600757775
+table_S5_kij_band,n-C4H10,,k_ij high end,0.5188243086778619
+table_S5_kij_band,n-C4H10,,AAD move (percentage points),0.02596762621506521
+table_S3_c2h6_sechenov_excess,C2H6,,Excess at the lowest m (%),9.237739366136877
+table_S3_c2h6_sechenov_excess,C2H6,,Excess at the highest m (%),43.94960980452849
+note_S1_ziabakhsh_ganji_kooi_2012,CO2,"Fig. 2a: that deviation rounded up to one decimal, the printed bound (%)",Value,2.5
+note_S1_ziabakhsh_ganji_kooi_2012,CO2,Table 6: mean of the printed deviations (%),Value,1.5244386875
+note_S1_ziabakhsh_ganji_kooi_2012,CO2,Table 6: AAD of the port (%),Value,1.7473589179813185
+table_S7_h2s_above_range,H2S,fresh water,Data points from Drummond (1981),59
+table_S7_h2s_above_range,H2S,NaCl brine,Data points from Drummond (1981),109
+table_2_experimental_data,CO2,,"Set aside for other reasons, fresh water",61
+table_2_experimental_data,CO2,,"Set aside for other reasons, NaCl brine",17
+table_2_experimental_data,Total,,"Set aside for other reasons, fresh water",61
+table_2_experimental_data,Total,,"Set aside for other reasons, NaCl brine",17
+si_S7_C3H8_deviation_by_source,C3H8,"three-phase, experimental",Data points,16
+si_S7_C3H8_deviation_by_source,C3H8,"three-phase, experimental",AAD (%),3.8022673964468026
+si_S7_C3H8_deviation_by_source,C3H8,"two-phase, experimental",Data points,50
+si_S7_C3H8_deviation_by_source,C3H8,"two-phase, experimental",AAD (%),3.563126832542454
+si_S7_C3H8_deviation_by_source,C3H8,"two-phase, smoothed",Data points,25
+si_S7_C3H8_deviation_by_source,C3H8,"two-phase, smoothed",AAD (%),3.2296237419844465
+table_S6_freshwater_validation,CH4,read from a figure,Data points scored,32
+table_S6_freshwater_validation,CH4,read from a figure,Data points not scored,0
+table_S6_freshwater_validation,CH4,set aside on review,Data points scored,0
+table_S6_freshwater_validation,CH4,set aside on review,Data points not scored,1
+table_S6_freshwater_validation,CH4,read from a figure,AAD (%),13.671758127001121

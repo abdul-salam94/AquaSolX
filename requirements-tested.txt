@@ -1,0 +1,6 @@
+# The exact library versions the published coefficients were refitted and checked with.
+# Install them with: pip install -r requirements-tested.txt  (fresh-water coefficients come back exactly; salt terms within a few parts in 100 million).
+numpy==2.4.4
+scipy==1.17.1
+CoolProp==8.0.0
+matplotlib==3.10.8

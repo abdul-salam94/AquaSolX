@@ -1,0 +1,79 @@
+gas,medium,reason,source,T_K,P_MPa,m_NaCl_mol_per_kg,m_gas_mol_per_kg
+CO2,fresh water,hydrate-bearing,Servio2001,278.05,5.0,,1.12127
+CO2,fresh water,hydrate-bearing,Servio2001,282.85,5.0,,1.56965
+CO2,fresh water,hydrate-bearing,Servio2001,274.25,6.0,,0.919779
+CO2,fresh water,hydrate-bearing,Servio2001,276.45,6.0,,1.08662
+CO2,fresh water,hydrate-bearing,Servio2001,282.95,6.0,,1.60488
+CO2,fresh water,hydrate-bearing,Servio2001,275.95,2.0,,0.9772
+CO2,fresh water,hydrate-bearing,Servio2001,273.95,2.0,,0.925516
+CO2,fresh water,hydrate-bearing,Servio2001,277.05,3.7,,1.10971
+CO2,fresh water,hydrate-bearing,Servio2001,274.15,3.7,,0.891112
+CO2,fresh water,hydrate-bearing,Servio2001,278.15,4.2,,1.12127
+CO2,fresh water,hydrate-bearing,Servio2001,274.05,4.2,,0.879653
+CO2,fresh water,hydrate-bearing,Servio2001,274.05,5.0,,0.919779
+CO2,fresh water,undersaturated,Wang2021,433.15,0.5,,0.0464
+CO2,fresh water,undersaturated,Wang2021,453.15,0.5,,0.0744
+CO2,fresh water,undersaturated,Wang2021,473.15,0.5,,0.1136
+CO2,fresh water,undersaturated,Wang2021,453.15,1.0,,0.0605
+CO2,fresh water,undersaturated,Wang2021,473.15,1.0,,0.0866
+CO2,fresh water,no positive dissolved-gas value,Liu2021,373.0,0.101325,,0.0
+CO2,fresh water,mixture with a third component,Qin2008,324.0,30.8,,0.0683594
+CO2,fresh water,mixture with a third component,Qin2008,324.2,49.9,,0.12183
+CO2,fresh water,mixture with a third component,Qin2008,324.3,30.4,,0.105109
+CO2,fresh water,mixture with a third component,Qin2008,324.6,50.3,,0.085058
+CO2,fresh water,mixture with a third component,Qin2008,324.8,30.6,,0.0383272
+CO2,fresh water,mixture with a third component,Qin2008,324.8,49.3,,0.0538954
+CO2,fresh water,mixture with a third component,Qin2008,374.8,10.5,,0.0416625
+CO2,fresh water,mixture with a third component,Qin2008,375.2,40.3,,0.0911833
+CO2,fresh water,mixture with a third component,Qin2008,375.3,30.5,,0.0700288
+CO2,fresh water,mixture with a third component,Qin2008,375.4,20.2,,0.0716983
+CO2,fresh water,mixture with a third component,Qin2008,375.4,30.2,,0.0945249
+CO2,fresh water,mixture with a third component,Qin2008,375.5,40.2,,0.0527831
+CO2,fresh water,mixture with a third component,Qin2008,375.5,49.9,,0.0611264
+CO2,fresh water,mixture with a third component,Qin2008,375.6,20.6,,0.0322135
+CO2,fresh water,mixture with a third component,Qin2008,375.6,20.7,,0.0589013
+CO2,fresh water,mixture with a third component,Qin2008,375.6,30.4,,0.0438863
+CO2,fresh water,mixture with a third component,Qin2008,375.6,40.2,,0.114026
+CO2,fresh water,mixture with a third component,Qin2008,375.7,50.6,,0.132425
+CO2,fresh water,mixture with a third component,Qin2008,375.8,11.0,,0.0316578
+CO2,fresh water,mixture with a third component,Qin2008,375.9,10.7,,0.0194347
+CO2,fresh water,mixture with a third component,Qin2008,376.2,49.8,,0.104552
+CO2,fresh water,mixture with a third component,Zaidin2020,423.15,5.07,,0.344613
+CO2,fresh water,mixture with a third component,Zaidin2020,423.15,10.16,,0.677603
+CO2,fresh water,mixture with a third component,Zaidin2020,423.15,20.37,,1.02207
+CO2,fresh water,mixture with a third component,Zaidin2020,423.15,25.25,,1.1467
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,2.0,,0.148604
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,4.0,,0.302663
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,6.0,,0.429604
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,8.0,,0.624194
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,10.0,,0.669642
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,16.7,,0.990999
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,20.0,,1.05087
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,23.0,,1.0947
+CO2,fresh water,mixture with a third component,Zaidin2020,373.15,25.0,,1.09759
+CO2,fresh water,mixture with a third component,Zaidin2020,393.15,1.02,,0.0689158
+CO2,fresh water,mixture with a third component,Zaidin2020,393.15,2.18,,0.163117
+CO2,fresh water,mixture with a third component,Zaidin2020,393.15,5.0,,0.383418
+CO2,fresh water,mixture with a third component,Zaidin2020,393.15,13.4,,0.82243
+CO2,fresh water,mixture with a third component,Zaidin2020,393.15,15.24,,0.89455
+CO2,fresh water,mixture with a third component,Zaidin2020,393.15,20.0,,1.00601
+CO2,fresh water,mixture with a third component,Zaidin2020,393.15,25.0,,1.13514
+CO2,fresh water,mixture with a third component,Zaidin2020,423.15,0.99,,0.0433303
+CO2,fresh water,mixture with a third component,Zaidin2020,423.15,2.25,,0.136887
+CO2,NaCl brine,no positive dissolved-gas value,Liu2021,373.0,0.101325,0.0171278,0.0
+CO2,NaCl brine,no positive dissolved-gas value,Liu2021,373.0,0.101325,0.172835,0.0
+CO2,NaCl brine,no positive dissolved-gas value,Liu2021,373.0,0.101325,0.260569,0.0
+CO2,NaCl brine,below the temperature range of the water model,Mousavi2024,268.15,0.297,1.90119,0.167026
+CO2,NaCl brine,below the temperature range of the water model,Mousavi2024,268.15,0.441,1.90119,0.256519
+CO2,NaCl brine,below the temperature range of the water model,Mousavi2024,268.15,0.621,1.90119,0.340679
+CO2,NaCl brine,below the temperature range of the water model,Mousavi2024,263.15,0.299,1.90119,0.194962
+CO2,NaCl brine,below the temperature range of the water model,Mousavi2024,268.15,0.35172,4.27767,0.133541
+CO2,NaCl brine,below the temperature range of the water model,Mousavi2024,268.15,0.52414,4.27767,0.178197
+CO2,NaCl brine,below the temperature range of the water model,Mousavi2024,268.15,0.62759,4.27767,0.228521
+CO2,NaCl brine,below the temperature range of the water model,Mousavi2024,263.15,0.27586,4.27767,0.133541
+CO2,NaCl brine,no positive dissolved-gas value,Rumpf1994,393.06,0.169,4.003,0.0
+CO2,NaCl brine,no positive dissolved-gas value,Rumpf1994,413.06,0.301,4.003,0.0
+CO2,NaCl brine,no positive dissolved-gas value,Rumpf1994,432.97,0.515,4.003,0.0
+CO2,NaCl brine,no positive dissolved-gas value,Rumpf1994,393.09,0.151,5.999,0.0
+CO2,NaCl brine,no positive dissolved-gas value,Rumpf1994,413.1,0.275,5.999,0.0
+CO2,NaCl brine,no positive dissolved-gas value,Rumpf1994,433.12,0.471,5.999,0.0
