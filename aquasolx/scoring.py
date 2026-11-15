@@ -87,7 +87,7 @@ NACL_BRINE = "NaCl brine"
 MEDIA = (FRESH_WATER, NACL_BRINE)
 
 _FILES = {FRESH_WATER: "freshwater_solubility.csv", NACL_BRINE: "brine_solubility.csv"}
-_TEXT_COLUMNS = ("gas", "use", "series", "source", "salt", "same_lab_overlap", "sub_series", "drummond_derived",
+_TEXT_COLUMNS = ("gas", "use", "series", "source", "salt", "same_lab_overlap", "sub_series", "drummond_derived", "group",
                  "medium", "reason", "source_name")
 
 
@@ -298,9 +298,32 @@ def henry_comparison(gas: str, coefficients_dir: str | Path | None = None) -> di
         n = 0 (and no statistics) for a gas the compilation does not cover.
     """
     from .comparison import fernandez_prini_2003 as fp
-    grid = henry_grid(gas, coefficients_dir)
+    gas = parameters.gas_name(gas)
+    if gas in ("C3H8", "n-C4H10"):
+        # SI Table S5.1: experimental propane Henry constants and the recommended
+        # butane solubilities, rather than Fernandez-Prini's six-gas compilation.
+        from . import equation_of_state as eos
+        import numpy as np
+        with open(DEFAULT_DATA_DIR / "henry_reference.csv", encoding="utf-8", newline="") as f:
+            references = [r for r in csv.DictReader(f) if r["gas"] == gas]
+        grid = [float(r["T_K"]) for r in references]
+        components = parameters.load_coefficients(coefficients_dir).components
+        theirs = []
+        for r, T in zip(references, grid):
+            if r["reference_Pa"]:
+                theirs.append(float(r["reference_Pa"]))
+            else:
+                # SDS-24 gives x at 101325 Pa gas partial pressure. Convert to
+                # fugacity/x at Psat using pure-gas PR phi and Vinf = 76.6 cm3/mol.
+                P = 101325.0
+                log_phi = eos.ln_phi_mixture(T, P, [1.0, 0.0],
+                    [components[gas], components["H2O"]], np.zeros((2, 2)), root="vapour")[0]
+                theirs.append(math.exp(log_phi) * P / float(r["reference_x"])
+                              / math.exp(76.6e-6 * P / (8.314462618 * T)))
+    else:
+        grid = henry_grid(gas, coefficients_dir)
+        theirs = [fp.k_H_Pa(gas, T) for T in grid]
     ours = [sm.henry_constant_saturation_Pa(gas, T, coefficients_dir) for T in grid]
-    theirs = [fp.k_H_Pa(gas, T) for T in grid]
     devs = [100.0 * (o - t) / t for o, t in zip(ours, theirs)]
     out = {"T_K": grid, "model_Pa": ours, "compilation_Pa": theirs, "dev_pct": devs, "n": len(devs)}
     if devs:

@@ -44,11 +44,11 @@ H2S,zero,2,3,51,8.887802261496718,McLauchlan1903-a;Winkler1906-a;Barrett1988-a
 H2S,zero,3,3,54,4.713801948655889,Wright1932-a;Kapustinsky1941-a;Kozintseva1964-a
 H2S,zero,4,3,98,8.156010450440684,Drummond1981-b;Gillespie1980b-a;Suleimenov1994-a
 H2S,zero,5,2,37,6.335946001342717,Chapoy2005-a;Savary2012-b
-H2S,fitted,1,3,370,4.5846440950746175,Selleck1952-a;Clarke1971-a;Lee1977-a
-H2S,fitted,2,3,51,6.875548431434056,McLauchlan1903-a;Winkler1906-a;Barrett1988-a
-H2S,fitted,3,3,54,2.845267248277918,Wright1932-a;Kapustinsky1941-a;Kozintseva1964-a
-H2S,fitted,4,3,98,5.646567779574975,Drummond1981-b;Gillespie1980b-a;Suleimenov1994-a
-H2S,fitted,5,2,37,13.471089730712412,Chapoy2005-a;Savary2012-b
+H2S,fitted,1,3,370,4.584228526275572,Selleck1952-a;Clarke1971-a;Lee1977-a
+H2S,fitted,2,3,51,6.875320674073186,McLauchlan1903-a;Winkler1906-a;Barrett1988-a
+H2S,fitted,3,3,54,2.845050716403753,Wright1932-a;Kapustinsky1941-a;Kozintseva1964-a
+H2S,fitted,4,3,98,5.64634235347633,Drummond1981-b;Gillespie1980b-a;Suleimenov1994-a
+H2S,fitted,5,2,37,13.469522985974505,Chapoy2005-a;Savary2012-b
 C2H6,zero,1,4,67,16.66977759712502,Wang2003-a;Mohammadi2004-a;Danneil1967-a;McAuliffe1966-a
 C2H6,zero,2,4,29,6.403148598399697,Anthony1967-a;Morrison1952-b;Claussen1952-a;Barone1979-a
 C2H6,zero,3,4,63,9.533429534943664,Dhima1998-a;BenNaim1973-b;Culberson1950b-a;Winkler1901-a

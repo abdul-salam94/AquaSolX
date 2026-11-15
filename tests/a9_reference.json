@@ -1,0 +1,5410 @@
+{
+  "H2": {
+    "freshwater": {
+      "gas": "H2",
+      "eta": 0.5239095257479627,
+      "tau_cm3_per_g": -2.776050955927463,
+      "beta_cm3_K05_per_g": 3.991324203842888,
+      "Gamma_cm3_per_g_bar": 0.0,
+      "kij": 0.5514495609484242,
+      "Gamma_mode": "zero"
+    },
+    "salt": {
+      "gas": "H2",
+      "shape": 1,
+      "lambda_c1": 0.09905540395748004,
+      "lambda_c2": 0.0,
+      "lambda_c3": 0.0,
+      "lambda_c4": 0.0,
+      "lambda_c5": 0.0,
+      "lambda_c6": 0.0,
+      "lambda_c7": 0.0,
+      "lambda_c8": 0.0,
+      "lambda_c9": 0.0,
+      "lambda_c10": 0.0,
+      "zeta_c1": 0.0,
+      "zeta_c2": 0.0,
+      "zeta_c3": 0.0,
+      "zeta_c4": 0.0,
+      "zeta_c5": 0.0,
+      "zeta_c6": 0.0,
+      "zeta_c7": 0.0,
+      "zeta_c8": 0.0,
+      "zeta_c9": 0.0,
+      "zeta_c10": 0.0
+    },
+    "settle_loop": {
+      "authority": "Section 3.3 freshwater fitting: alternate Henry and gas-water interaction fits; from round 2 require convergence of the interaction parameter, AARD, residual sum of squares and water-content and solubility predictions; adopt the last Henry coefficients with the interaction parameter they were fitted with",
+      "cap_reached": false,
+      "first_gated_round": 2,
+      "max_rounds": 12,
+      "max_steps": 25,
+      "rounds": [
+        {
+          "aad_movement_pp": 0.0002889292595353865,
+          "audit_kij": 0.5514495525087859,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": 0.0,
+              "beta": 3.991324203842888,
+              "eta": 0.5239095257479627,
+              "tau": -2.776050955927463
+            },
+            "kij": 0.5514495609484242
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": true,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 4,
+          "kij_limit": 0.005514495609484242,
+          "kij_movement": 8.439638321533494e-09,
+          "kij_step": 5,
+          "max_solubility_prediction_movement_fraction": 3.390778302847508e-05,
+          "max_yw_prediction_movement_fraction": 1.3156739919750748e-08,
+          "passed": true,
+          "round": 2,
+          "ssr_relative_movement": 2.692917145918905e-05,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "sds56_water.csv:376",
+          "worst_yw_point_id": "bartlett1927_h2.csv:5"
+        }
+      ],
+      "rounds_run": 2,
+      "settled": true,
+      "steps_run": 5
+    },
+    "final_audit": {
+      "kij_not_installed": 0.5514495525087859,
+      "round": 2,
+      "step": 5
+    },
+    "settlement_gate": {
+      "aad_movement_pp": 0.0002889292595353865,
+      "authority": "D153 reconstruction under locked FWR framework",
+      "checks": {
+        "aad_movement": true,
+        "kij_closure": true,
+        "solubility_row_prediction_movement": true,
+        "ssr_movement": true,
+        "verdict": true,
+        "yw_row_prediction_movement": true
+      },
+      "kij_limit": 0.005514495609484242,
+      "kij_movement": 8.439638321533494e-09,
+      "max_solubility_prediction_movement_fraction": 3.390778302847508e-05,
+      "max_yw_prediction_movement_fraction": 1.3156739919750748e-08,
+      "passed": true,
+      "ssr_relative_movement": 2.692917145918905e-05,
+      "verdict_changed": false,
+      "worst_solubility_point_id": "sds56_water.csv:376",
+      "worst_yw_point_id": "bartlett1927_h2.csv:5"
+    },
+    "solubility_aad": 5.7993565263082125,
+    "water_aad": 3.9903557829319833,
+    "salt_selection": {
+      "a4_selection": {
+        "band_pp": 0.5,
+        "best_score": 10.197230692345702,
+        "cutoff": 10.697230692345702,
+        "eligible_rungs": [
+          "RUNG1",
+          "RUNG2"
+        ],
+        "held_out_failed_closed_rungs": [],
+        "in_sample_by_rung": {
+          "RUNG1": 7.80695547111272,
+          "RUNG2": 7.849066563424165
+        },
+        "tie_break": "lowest_in_sample_aad_pct",
+        "winner": "RUNG1",
+        "winner_in_sample_aad_pct": 7.80695547111272,
+        "winner_score": 10.197230692345702
+      },
+      "admitted_rungs": [
+        "RUNG1",
+        "RUNG3Z"
+      ],
+      "band_pp": 0.5,
+      "best_score": 10.197230692345702,
+      "cutoff": 10.697230692345702,
+      "eligible_rungs": [
+        "RUNG1"
+      ],
+      "guard_excluded_rungs": [],
+      "in_sample_by_rung": {
+        "RUNG1": 7.80695547111272
+      },
+      "interval_admission": {
+        "RUNG1": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG2": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: zeta c1"
+        },
+        "RUNG3": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: zeta c1"
+        },
+        "RUNG3Z": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG4": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: lambda c4, lambda c6, zeta c1"
+        }
+      },
+      "interval_excluded_rungs": [
+        "RUNG2",
+        "RUNG3",
+        "RUNG4"
+      ],
+      "physical_admission": {
+        "RUNG1": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.09905540395748004,
+            "n_nonpositive": 0,
+            "n_states": 122,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG2": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.09362770866316457,
+            "n_nonpositive": 0,
+            "n_states": 122,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.06904521074662173,
+            "n_nonpositive": 0,
+            "n_states": 122,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3Z": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.07153698971352163,
+            "n_nonpositive": 0,
+            "n_states": 122,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG4": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.04831402582688321,
+            "n_nonpositive": 0,
+            "n_states": 122,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        }
+      },
+      "selection_rule": "Section 3.4 salt-term selection: admit a shape only if lambda > 0 at every registered calibration state, it passes the sign and temperature extrapolation conditions (or the fully matched bounded C2H6 shape-3 temperature exception listed in Section 6.5), and every active coefficient's local conditional linearised 95 % interval excludes zero with the freshwater coefficients held fixed; among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, adopt the lowest calibration AARD",
+      "tie_break": "lowest_in_sample_aad_pct",
+      "winner": "RUNG1",
+      "winner_in_sample_aad_pct": 7.80695547111272,
+      "winner_score": 10.197230692345702
+    },
+    "salt_entries": [
+      {
+        "rung": "RUNG1",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 3.991324203842888,
+            "eta": 0.5239095257479627,
+            "kij": 0.5514495609484242,
+            "tau": -2.776050955927463
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.09497211494079323,
+              0.10313869297416685
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 122,
+          "names": [
+            "lambda c1"
+          ],
+          "p": 1,
+          "rank": 1,
+          "reason": null,
+          "rowset_sha256": "c622e3ec0d3783cbd5b38c1001538d1ce5e508b5fe0dae90bd0ee7f3da4160e7",
+          "s2": 0.009818918792672618,
+          "se": [
+            0.0020833107227993916
+          ],
+          "status": "ok",
+          "theta": [
+            0.09905540395748004
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 10.197230692345702,
+        "in_sample_aad_pct": 7.80695547111272,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 0.09905540395748004,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG2",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            2e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 3.991324203842888,
+            "eta": 0.5239095257479627,
+            "kij": 0.5514495609484242,
+            "tau": -2.776050955927463
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.08184016423762888,
+              0.10541525308870026
+            ],
+            [
+              -0.0032224134052974375,
+              0.009436084615899516
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 122,
+          "names": [
+            "lambda c1",
+            "zeta c1"
+          ],
+          "p": 2,
+          "rank": 2,
+          "reason": "ZERO_INSIDE: zeta c1",
+          "rowset_sha256": "c622e3ec0d3783cbd5b38c1001538d1ce5e508b5fe0dae90bd0ee7f3da4160e7",
+          "s2": 0.009824955838150138,
+          "se": [
+            0.0060140532783345335,
+            0.003229208678876774
+          ],
+          "status": "ok",
+          "theta": [
+            0.09362770866316457,
+            0.00310683560530104
+          ],
+          "zero_crossing": [
+            "zeta c1"
+          ]
+        },
+        "held_out_score_aad_pct": 10.340123245230568,
+        "in_sample_aad_pct": 7.849066563424165,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 0.09362770866316457,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.00310683560530104,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3Z",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            1.5345772158849691e-06,
+            2.0919849373305287e-09,
+            0.00024382465790757888
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 3.991324203842888,
+            "eta": 0.5239095257479627,
+            "kij": 0.5514495609484242,
+            "tau": -2.776050955927463
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.7687374662728851,
+              2.3004169654970537
+            ],
+            [
+              -0.0032234261244908496,
+              -0.0009605437501702073
+            ],
+            [
+              -372.57181017272734,
+              -115.07750564243042
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 122,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3"
+          ],
+          "p": 3,
+          "rank": 3,
+          "reason": null,
+          "rowset_sha256": "c622e3ec0d3783cbd5b38c1001538d1ce5e508b5fe0dae90bd0ee7f3da4160e7",
+          "s2": 0.00892161669531183,
+          "se": [
+            0.3907345661286144,
+            0.0005772659118164905,
+            65.68732258425942
+          ],
+          "status": "ok",
+          "theta": [
+            1.5345772158849693,
+            -0.0020919849373305286,
+            -243.82465790757888
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 10.887061404479857,
+        "in_sample_aad_pct": 7.360250705480096,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 1.5345772158849693,
+              "c10": 0.0,
+              "c2": -0.0020919849373305286,
+              "c3": -243.82465790757888,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            1.492896111426945e-06,
+            2.0310758632185318e-09,
+            0.00023765941809127488,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 3.991324203842888,
+            "eta": 0.5239095257479627,
+            "kij": 0.5514495609484242,
+            "tau": -2.776050955927463
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.7060672393717387,
+              2.2797249834821516
+            ],
+            [
+              -0.003192941601578812,
+              -0.0008692101248582522
+            ],
+            [
+              -369.23899830796324,
+              -106.07983787458656
+            ],
+            [
+              -0.004773117473883694,
+              0.00788309914365187
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 122,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ],
+          "p": 4,
+          "rank": 4,
+          "reason": "ZERO_INSIDE: zeta c1",
+          "rowset_sha256": "c622e3ec0d3783cbd5b38c1001538d1ce5e508b5fe0dae90bd0ee7f3da4160e7",
+          "s2": 0.00897957167015868,
+          "se": [
+            0.4014433020689828,
+            0.0005927886420205509,
+            67.13243888606547,
+            0.0032286266881468273
+          ],
+          "status": "ok",
+          "theta": [
+            1.492896111426945,
+            -0.002031075863218532,
+            -237.6594180912749,
+            0.0015549908348840874
+          ],
+          "zero_crossing": [
+            "zeta c1"
+          ]
+        },
+        "held_out_score_aad_pct": 11.11264381422925,
+        "in_sample_aad_pct": 7.3733533127298525,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 1.492896111426945,
+              "c10": 0.0,
+              "c2": -0.002031075863218532,
+              "c3": -237.6594180912749,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0015549908348840874,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG4",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            1.3155473479394892e-06,
+            1.6404801599836125e-09,
+            0.00021751225919534357,
+            2e-09,
+            5.962999999999999e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 3.991324203842888,
+            "eta": 0.5239095257479627,
+            "kij": 0.5514495609484242,
+            "tau": -2.776050955927463
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.36732129104244104,
+              2.263773404836537
+            ],
+            [
+              -0.003092971254980339,
+              -0.00018798906498688648
+            ],
+            [
+              -370.66816762460553,
+              -64.35635076608162
+            ],
+            [
+              -0.0008861438000849653,
+              8.569745737861402e-05
+            ],
+            [
+              -0.05842599712070223,
+              0.2681401204952355
+            ],
+            [
+              -0.005553133216525428,
+              0.0065450459053283845
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 122,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "lambda c4",
+            "lambda c6",
+            "zeta c1"
+          ],
+          "p": 6,
+          "rank": 6,
+          "reason": "ZERO_INSIDE: lambda c4, lambda c6, zeta c1",
+          "rowset_sha256": "c622e3ec0d3783cbd5b38c1001538d1ce5e508b5fe0dae90bd0ee7f3da4160e7",
+          "s2": 0.008082556167744772,
+          "se": [
+            0.48378880453931034,
+            0.0007410668852024113,
+            78.14076960676631,
+            0.0002479186881284641,
+            0.08330768306529024,
+            0.0030862701841463808
+          ],
+          "status": "ok",
+          "theta": [
+            1.3155473479394892,
+            -0.0016404801599836127,
+            -217.51225919534357,
+            -0.00040022317135317563,
+            0.10485706168726663,
+            0.0004959563444014788
+          ],
+          "zero_crossing": [
+            "lambda c4",
+            "lambda c6",
+            "zeta c1"
+          ]
+        },
+        "held_out_score_aad_pct": 11.677219694394951,
+        "in_sample_aad_pct": 6.940485285001589,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c6"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 1.3155473479394892,
+              "c10": 0.0,
+              "c2": -0.0016404801599836127,
+              "c3": -217.51225919534357,
+              "c4": -0.00040022317135317563,
+              "c5": 0.0,
+              "c6": 0.10485706168726663,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0004959563444014788,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "step_landings": [
+      {
+        "kij": 0.5560780996584715
+      },
+      {
+        "beta": 3.991036563454948,
+        "eta": 0.5239391864688909,
+        "tau": -2.775682357698905
+      },
+      {
+        "kij": 0.5514495609484242
+      },
+      {
+        "beta": 3.991324203842888,
+        "eta": 0.5239095257479627,
+        "tau": -2.776050955927463
+      },
+      {
+        "kij": 0.5514495525087859
+      }
+    ],
+    "source_steps": {
+      "henry": 4,
+      "kij": 3
+    },
+    "final_diagnostics": {
+      "solubility_diagnostics": {
+        "aad_pct": 5.7993565263082125,
+        "median_abs_deviation_pct": 3.4064672957483113,
+        "signed_bias_pct": 0.7295928047827286,
+        "ssr": 3.7632233385555467,
+        "valid_row_count": 328
+      },
+      "yw_diagnostics": {
+        "aad_pct": 3.9903557829319833,
+        "median_abs_deviation_pct": 3.0142237458196997,
+        "signed_bias_pct": 0.6899249782117177,
+        "valid_row_count": 24
+      }
+    }
+  },
+  "CH4": {
+    "freshwater": {
+      "gas": "CH4",
+      "eta": -0.01555239183004975,
+      "tau_cm3_per_g": -5.006208231344566,
+      "beta_cm3_K05_per_g": 6.616068576976666,
+      "Gamma_cm3_per_g_bar": 0.0,
+      "kij": 0.47615363522203036,
+      "Gamma_mode": "zero"
+    },
+    "salt": {
+      "gas": "CH4",
+      "shape": 5,
+      "lambda_c1": -0.3503145118743816,
+      "lambda_c2": 0.00043907872460137334,
+      "lambda_c3": 108.52470288203199,
+      "lambda_c4": 0.0,
+      "lambda_c5": 0.0,
+      "lambda_c6": 0.0,
+      "lambda_c7": 0.0,
+      "lambda_c8": 0.0,
+      "lambda_c9": 0.0,
+      "lambda_c10": 0.0,
+      "zeta_c1": 0.0,
+      "zeta_c2": 0.0,
+      "zeta_c3": 0.0,
+      "zeta_c4": 0.0,
+      "zeta_c5": 0.0,
+      "zeta_c6": 0.0,
+      "zeta_c7": 0.0,
+      "zeta_c8": 0.0,
+      "zeta_c9": 0.0,
+      "zeta_c10": 0.0
+    },
+    "settle_loop": {
+      "authority": "Section 3.3 freshwater fitting: alternate Henry and gas-water interaction fits; from round 2 require convergence of the interaction parameter, AARD, residual sum of squares and water-content and solubility predictions; adopt the last Henry coefficients with the interaction parameter they were fitted with",
+      "cap_reached": false,
+      "first_gated_round": 2,
+      "max_rounds": 12,
+      "max_steps": 25,
+      "rounds": [
+        {
+          "aad_movement_pp": 0.00034848380749163965,
+          "audit_kij": 0.4761535974821913,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": 0.0,
+              "beta": 6.616068576976666,
+              "eta": -0.01555239183004975,
+              "tau": -5.006208231344566
+            },
+            "kij": 0.47615363522203036
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": true,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 4,
+          "kij_limit": 0.0047615363522203035,
+          "kij_movement": 3.773983903165856e-08,
+          "kij_step": 5,
+          "max_solubility_prediction_movement_fraction": 7.625232204278021e-05,
+          "max_yw_prediction_movement_fraction": 1.962464357685434e-07,
+          "passed": true,
+          "round": 2,
+          "ssr_relative_movement": 7.204316163722524e-05,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "ou2015:151",
+          "worst_yw_point_id": "yarrison2006_water_yw:7"
+        }
+      ],
+      "rounds_run": 2,
+      "settled": true,
+      "steps_run": 5
+    },
+    "final_audit": {
+      "kij_not_installed": 0.4761535974821913,
+      "round": 2,
+      "step": 5
+    },
+    "settlement_gate": {
+      "aad_movement_pp": 0.00034848380749163965,
+      "authority": "D153 reconstruction under locked FWR framework",
+      "checks": {
+        "aad_movement": true,
+        "kij_closure": true,
+        "solubility_row_prediction_movement": true,
+        "ssr_movement": true,
+        "verdict": true,
+        "yw_row_prediction_movement": true
+      },
+      "kij_limit": 0.0047615363522203035,
+      "kij_movement": 3.773983903165856e-08,
+      "max_solubility_prediction_movement_fraction": 7.625232204278021e-05,
+      "max_yw_prediction_movement_fraction": 1.962464357685434e-07,
+      "passed": true,
+      "ssr_relative_movement": 7.204316163722524e-05,
+      "verdict_changed": false,
+      "worst_solubility_point_id": "ou2015:151",
+      "worst_yw_point_id": "yarrison2006_water_yw:7"
+    },
+    "solubility_aad": 7.435127181120133,
+    "water_aad": 7.2696642873837325,
+    "salt_selection": {
+      "a4_selection": {
+        "band_pp": 0.5,
+        "best_score": 18.391120240296225,
+        "cutoff": 18.891120240296225,
+        "eligible_rungs": [
+          "RUNG3Z"
+        ],
+        "held_out_failed_closed_rungs": [],
+        "in_sample_by_rung": {
+          "RUNG3Z": 11.59339077173448
+        },
+        "tie_break": "lowest_in_sample_aad_pct",
+        "winner": "RUNG3Z",
+        "winner_in_sample_aad_pct": 11.59339077173448,
+        "winner_score": 18.391120240296225
+      },
+      "admitted_rungs": [
+        "RUNG1",
+        "RUNG3Z"
+      ],
+      "band_pp": 0.5,
+      "best_score": 18.391120240296225,
+      "cutoff": 18.891120240296225,
+      "eligible_rungs": [
+        "RUNG3Z"
+      ],
+      "guard_excluded_rungs": [],
+      "in_sample_by_rung": {
+        "RUNG3Z": 11.59339077173448
+      },
+      "interval_admission": {
+        "RUNG1": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG2": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: zeta c1"
+        },
+        "RUNG3": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: zeta c1"
+        },
+        "RUNG3Z": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG4": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: lambda c4, lambda c6, zeta c1"
+        }
+      },
+      "interval_excluded_rungs": [
+        "RUNG2",
+        "RUNG3",
+        "RUNG4"
+      ],
+      "physical_admission": {
+        "RUNG1": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.10994326214158276,
+            "n_nonpositive": 0,
+            "n_states": 672,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG2": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.11075271134855635,
+            "n_nonpositive": 0,
+            "n_states": 672,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.08665892695225538,
+            "n_nonpositive": 0,
+            "n_states": 672,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3Z": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.0868088430058988,
+            "n_nonpositive": 0,
+            "n_states": 672,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG4": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.08618144948545277,
+            "n_nonpositive": 0,
+            "n_states": 672,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        }
+      },
+      "selection_rule": "Section 3.4 salt-term selection: admit a shape only if lambda > 0 at every registered calibration state, it passes the sign and temperature extrapolation conditions (or the fully matched bounded C2H6 shape-3 temperature exception listed in Section 6.5), and every active coefficient's local conditional linearised 95 % interval excludes zero with the freshwater coefficients held fixed; among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, adopt the lowest calibration AARD",
+      "tie_break": "lowest_in_sample_aad_pct",
+      "winner": "RUNG3Z",
+      "winner_in_sample_aad_pct": 11.59339077173448,
+      "winner_score": 18.391120240296225
+    },
+    "salt_entries": [
+      {
+        "rung": "RUNG1",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.616068576976666,
+            "eta": -0.01555239183004975,
+            "kij": 0.47615363522203036,
+            "tau": -5.006208231344566
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.10750216821970185,
+              0.11238435606346367
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 672,
+          "names": [
+            "lambda c1"
+          ],
+          "p": 1,
+          "rank": 1,
+          "reason": null,
+          "rowset_sha256": "e6568eb49164d72482a698d78ac8bf1e43703de34b01939996ba2a2029db9227",
+          "s2": 0.040515840186091334,
+          "se": [
+            0.001245456082592298
+          ],
+          "status": "ok",
+          "theta": [
+            0.10994326214158276
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 21.441156055799848,
+        "in_sample_aad_pct": 16.054906523353864,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 0.10994326214158276,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG2",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            2e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.616068576976666,
+            "eta": -0.01555239183004975,
+            "kij": 0.47615363522203036,
+            "tau": -5.006208231344566
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.10310029687685682,
+              0.11840512582025589
+            ],
+            [
+              -0.00363358948732541,
+              0.0029038973300868688
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 672,
+          "names": [
+            "lambda c1",
+            "zeta c1"
+          ],
+          "p": 2,
+          "rank": 2,
+          "reason": "ZERO_INSIDE: zeta c1",
+          "rowset_sha256": "e6568eb49164d72482a698d78ac8bf1e43703de34b01939996ba2a2029db9227",
+          "s2": 0.04057341344972354,
+          "se": [
+            0.003904293097805884,
+            0.001667726228931704
+          ],
+          "status": "ok",
+          "theta": [
+            0.11075271134855635,
+            -0.00036484607861927076
+          ],
+          "zero_crossing": [
+            "zeta c1"
+          ]
+        },
+        "held_out_score_aad_pct": 24.152676878242602,
+        "in_sample_aad_pct": 16.055675421010733,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 0.11075271134855635,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.00036484607861927076,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3Z",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            3.503145118743816e-07,
+            6.70803286936106e-10,
+            0.00010852470288203199
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.616068576976666,
+            "eta": -0.01555239183004975,
+            "kij": 0.47615363522203036,
+            "tau": -5.006208231344566
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -0.5831832317844017,
+              -0.11744579196436156
+            ],
+            [
+              0.0001171851855184544,
+              0.0007609722636842922
+            ],
+            [
+              66.96885057062514,
+              150.08055519343884
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 672,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3"
+          ],
+          "p": 3,
+          "rank": 3,
+          "reason": null,
+          "rowset_sha256": "e6568eb49164d72482a698d78ac8bf1e43703de34b01939996ba2a2029db9227",
+          "s2": 0.026119619257998297,
+          "se": [
+            0.1188105713826633,
+            0.00016423139749128517,
+            21.201965465003497
+          ],
+          "status": "ok",
+          "theta": [
+            -0.3503145118743816,
+            0.00043907872460137334,
+            108.52470288203199
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 18.391120240296225,
+        "in_sample_aad_pct": 11.59339077173448,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": -0.3503145118743816,
+              "c10": 0.0,
+              "c2": 0.00043907872460137334,
+              "c3": 108.52470288203199,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            3.5064831272134543e-07,
+            6.70803286936106e-10,
+            0.00010855753561351002,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.616068576976666,
+            "eta": -0.01555239183004975,
+            "kij": 0.47615363522203036,
+            "tau": -5.006208231344566
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -0.5840326897573879,
+              -0.117263935685303
+            ],
+            [
+              0.00011705686374465722,
+              0.0007615846065350398
+            ],
+            [
+              66.95212692061807,
+              150.16294430640198
+            ],
+            [
+              -0.002556361317315032,
+              0.002695194925319131
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 672,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ],
+          "p": 4,
+          "rank": 4,
+          "reason": "ZERO_INSIDE: zeta c1",
+          "rowset_sha256": "e6568eb49164d72482a698d78ac8bf1e43703de34b01939996ba2a2029db9227",
+          "s2": 0.026158615345142893,
+          "se": [
+            0.11907366175308289,
+            0.000164420342548567,
+            21.227249333108144,
+            0.0013396827149576946
+          ],
+          "status": "ok",
+          "theta": [
+            -0.35064831272134545,
+            0.0004393207351398485,
+            108.55753561351003,
+            6.941680400204929e-05
+          ],
+          "zero_crossing": [
+            "zeta c1"
+          ]
+        },
+        "held_out_score_aad_pct": 20.77481848574274,
+        "in_sample_aad_pct": 11.59651791782233,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -0.35064831272134545,
+              "c10": 0.0,
+              "c2": 0.0004393207351398485,
+              "c3": 108.55753561351003,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 6.941680400204929e-05,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG4",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            3.5070198735321215e-07,
+            6.70803286936106e-10,
+            0.00010743468313974895,
+            2e-09,
+            5.962999999999999e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.616068576976666,
+            "eta": -0.01555239183004975,
+            "kij": 0.47615363522203036,
+            "tau": -5.006208231344566
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -0.6292705286159476,
+              -0.07213344609047678
+            ],
+            [
+              5.642365182373778e-05,
+              0.0008530307720621625
+            ],
+            [
+              59.34817455595185,
+              155.52119172354605
+            ],
+            [
+              -9.684391667636166e-05,
+              7.545740300335515e-05
+            ],
+            [
+              -0.031888550671271124,
+              0.034517011897865754
+            ],
+            [
+              -0.002706510225932838,
+              0.002571502588003295
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 672,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "lambda c4",
+            "lambda c6",
+            "zeta c1"
+          ],
+          "p": 6,
+          "rank": 6,
+          "reason": "ZERO_INSIDE: lambda c4, lambda c6, zeta c1",
+          "rowset_sha256": "e6568eb49164d72482a698d78ac8bf1e43703de34b01939996ba2a2029db9227",
+          "s2": 0.026107735438008452,
+          "se": [
+            0.14212680676670172,
+            0.00020321610210163898,
+            24.533932950916892,
+            4.3954418285642044e-05,
+            0.01694019453294308,
+            0.0013464318402898298
+          ],
+          "status": "ok",
+          "theta": [
+            -0.3507019873532122,
+            0.00045472721194295015,
+            107.43468313974896,
+            -1.0693256836503246e-05,
+            0.0013142306132973153,
+            -6.750381896477136e-05
+          ],
+          "zero_crossing": [
+            "lambda c4",
+            "lambda c6",
+            "zeta c1"
+          ]
+        },
+        "held_out_score_aad_pct": 22.24949781385608,
+        "in_sample_aad_pct": 11.612015150097141,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c6"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -0.3507019873532122,
+              "c10": 0.0,
+              "c2": 0.00045472721194295015,
+              "c3": 107.43468313974896,
+              "c4": -1.0693256836503246e-05,
+              "c5": 0.0,
+              "c6": 0.0013142306132973153,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -6.750381896477136e-05,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "CO2": {
+    "freshwater": {
+      "gas": "CO2",
+      "eta": -0.19973633154172377,
+      "tau_cm3_per_g": -5.8716315223252025,
+      "beta_cm3_K05_per_g": 6.76211852176613,
+      "Gamma_cm3_per_g_bar": -9.694897980588434e-05,
+      "kij": 0.17245246226570732,
+      "Gamma_mode": "fitted"
+    },
+    "salt": {
+      "gas": "CO2",
+      "shape": 4,
+      "lambda_c1": -0.5826352501869512,
+      "lambda_c2": 0.0008853289354406655,
+      "lambda_c3": 131.62618856955822,
+      "lambda_c4": 0.00012291992124140955,
+      "lambda_c5": 0.0,
+      "lambda_c6": -0.045441049392692175,
+      "lambda_c7": 0.0,
+      "lambda_c8": 0.0,
+      "lambda_c9": 0.0,
+      "lambda_c10": 0.0,
+      "zeta_c1": -0.00960403756700981,
+      "zeta_c2": 0.0,
+      "zeta_c3": 0.0,
+      "zeta_c4": 0.0,
+      "zeta_c5": 0.0,
+      "zeta_c6": 0.0,
+      "zeta_c7": 0.0,
+      "zeta_c8": 0.0,
+      "zeta_c9": 0.0,
+      "zeta_c10": 0.0
+    },
+    "settle_loop": {
+      "authority": "Section 3.3 freshwater fitting: alternate Henry and gas-water interaction fits; from round 2 require convergence of the interaction parameter, AARD, residual sum of squares and water-content and solubility predictions; adopt the last Henry coefficients with the interaction parameter they were fitted with",
+      "cap_reached": false,
+      "first_gated_round": 2,
+      "max_rounds": 12,
+      "max_steps": 25,
+      "rounds": [
+        {
+          "aad_movement_pp": 0.0038998882695606696,
+          "audit_kij": 0.17244952715650896,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": -9.694897980588434e-05,
+              "beta": 6.76211852176613,
+              "eta": -0.19973633154172377,
+              "tau": -5.8716315223252025
+            },
+            "kij": 0.17245246226570732
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": true,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 4,
+          "kij_limit": 0.0017245246226570733,
+          "kij_movement": 2.9351091983542688e-06,
+          "kij_step": 5,
+          "max_solubility_prediction_movement_fraction": 0.0008663032743412291,
+          "max_yw_prediction_movement_fraction": 2.5893027966628068e-05,
+          "passed": true,
+          "round": 2,
+          "ssr_relative_movement": 0.0010992391939161905,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "thermoml:213",
+          "worst_yw_point_id": "musthave_closures:196"
+        }
+      ],
+      "rounds_run": 2,
+      "settled": true,
+      "steps_run": 5
+    },
+    "final_audit": {
+      "kij_not_installed": 0.17244952715650896,
+      "round": 2,
+      "step": 5
+    },
+    "settlement_gate": {
+      "aad_movement_pp": 0.0038998882695606696,
+      "authority": "D153 reconstruction under locked FWR framework",
+      "checks": {
+        "aad_movement": true,
+        "kij_closure": true,
+        "solubility_row_prediction_movement": true,
+        "ssr_movement": true,
+        "verdict": true,
+        "yw_row_prediction_movement": true
+      },
+      "kij_limit": 0.0017245246226570733,
+      "kij_movement": 2.9351091983542688e-06,
+      "max_solubility_prediction_movement_fraction": 0.0008663032743412291,
+      "max_yw_prediction_movement_fraction": 2.5893027966628068e-05,
+      "passed": true,
+      "ssr_relative_movement": 0.0010992391939161905,
+      "verdict_changed": false,
+      "worst_solubility_point_id": "thermoml:213",
+      "worst_yw_point_id": "musthave_closures:196"
+    },
+    "solubility_aad": 4.513094714083121,
+    "water_aad": 13.162138499788398,
+    "salt_selection": {
+      "a4_selection": {
+        "band_pp": 0.5,
+        "best_score": 6.256285967550236,
+        "cutoff": 6.756285967550236,
+        "eligible_rungs": [
+          "RUNG4"
+        ],
+        "held_out_failed_closed_rungs": [],
+        "in_sample_by_rung": {
+          "RUNG4": 4.801944583936678
+        },
+        "tie_break": "lowest_in_sample_aad_pct",
+        "winner": "RUNG4",
+        "winner_in_sample_aad_pct": 4.801944583936678,
+        "winner_score": 6.256285967550236
+      },
+      "admitted_rungs": [
+        "RUNG1",
+        "RUNG2",
+        "RUNG3Z",
+        "RUNG3",
+        "RUNG4"
+      ],
+      "band_pp": 0.5,
+      "best_score": 6.256285967550236,
+      "cutoff": 6.756285967550236,
+      "eligible_rungs": [
+        "RUNG4"
+      ],
+      "guard_excluded_rungs": [],
+      "in_sample_by_rung": {
+        "RUNG4": 4.801944583936678
+      },
+      "interval_admission": {
+        "RUNG1": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG2": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3Z": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG4": {
+          "admitted": true,
+          "reason": null
+        }
+      },
+      "interval_excluded_rungs": [],
+      "physical_admission": {
+        "RUNG1": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.09047469266384865,
+            "n_nonpositive": 0,
+            "n_states": 1804,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG2": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.1138664085298718,
+            "n_nonpositive": 0,
+            "n_states": 1804,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.10122155355209733,
+            "n_nonpositive": 0,
+            "n_states": 1804,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3Z": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.07948896113246123,
+            "n_nonpositive": 0,
+            "n_states": 1804,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG4": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.10031610317894119,
+            "n_nonpositive": 0,
+            "n_states": 1804,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        }
+      },
+      "selection_rule": "Section 3.4 salt-term selection: admit a shape only if lambda > 0 at every registered calibration state, it passes the sign and temperature extrapolation conditions (or the fully matched bounded C2H6 shape-3 temperature exception listed in Section 6.5), and every active coefficient's local conditional linearised 95 % interval excludes zero with the freshwater coefficients held fixed; among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, adopt the lowest calibration AARD",
+      "tie_break": "lowest_in_sample_aad_pct",
+      "winner": "RUNG4",
+      "winner_in_sample_aad_pct": 4.801944583936678,
+      "winner_score": 6.256285967550236
+    },
+    "salt_entries": [
+      {
+        "rung": "RUNG1",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": -9.694897980588434e-05,
+            "beta": 6.76211852176613,
+            "eta": -0.19973633154172377,
+            "kij": 0.17245246226570732,
+            "tau": -5.8716315223252025
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              0.08968811991036456,
+              0.09126126541733275
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 1804,
+          "names": [
+            "lambda c1"
+          ],
+          "p": 1,
+          "rank": 1,
+          "reason": null,
+          "rowset_sha256": "685ffc6380f21a5df6d0ec672b633e6945296ec205d8bd977373102b1d056464",
+          "s2": 0.01015537571622682,
+          "se": [
+            0.0004013126293286192
+          ],
+          "status": "ok",
+          "theta": [
+            0.09047469266384865
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 10.02258763012232,
+        "in_sample_aad_pct": 7.427025091651989,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 0.09047469266384865,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG2",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": -9.694897980588434e-05,
+            "beta": 6.76211852176613,
+            "eta": -0.19973633154172377,
+            "kij": 0.17245246226570732,
+            "tau": -5.8716315223252025
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              0.11158117626835165,
+              0.11615164079139195
+            ],
+            [
+              -0.011759053203919064,
+              -0.009759584006808476
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 1804,
+          "names": [
+            "lambda c1",
+            "zeta c1"
+          ],
+          "p": 2,
+          "rank": 2,
+          "reason": null,
+          "rowset_sha256": "685ffc6380f21a5df6d0ec672b633e6945296ec205d8bd977373102b1d056464",
+          "s2": 0.008148863245678171,
+          "se": [
+            0.001165934827306201,
+            0.0005100686727322933
+          ],
+          "status": "ok",
+          "theta": [
+            0.1138664085298718,
+            -0.01075931860536377
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 8.167713858175809,
+        "in_sample_aad_pct": 6.235599307226181,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 0.1138664085298718,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.01075931860536377,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3Z",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            5.79344865552897e-07,
+            8.624880859943098e-10,
+            0.00012581666720352762
+          ],
+          "freshwater_pair": {
+            "Gamma": -9.694897980588434e-05,
+            "beta": 6.76211852176613,
+            "eta": -0.19973633154172377,
+            "kij": 0.17245246226570732,
+            "tau": -5.8716315223252025
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              -0.6415631394944782,
+              -0.5171265916113158
+            ],
+            [
+              0.0007758444550979454,
+              0.0009491317168906744
+            ],
+            [
+              114.86106460925151,
+              136.77226979780374
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 1804,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3"
+          ],
+          "p": 3,
+          "rank": 3,
+          "reason": null,
+          "rowset_sha256": "685ffc6380f21a5df6d0ec672b633e6945296ec205d8bd977373102b1d056464",
+          "s2": 0.006697015712222325,
+          "se": [
+            0.03174401731713324,
+            4.4205934130798234e-05,
+            5.589593160344958
+          ],
+          "status": "ok",
+          "theta": [
+            -0.579344865552897,
+            0.0008624880859943099,
+            125.81666720352763
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 8.629901080893456,
+        "in_sample_aad_pct": 6.138252782795344,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": -0.579344865552897,
+              "c10": 0.0,
+              "c2": 0.0008624880859943099,
+              "c3": 125.81666720352763,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            5.805320694296531e-07,
+            9.033667000930812e-10,
+            0.00012862602284490778,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": -9.694897980588434e-05,
+            "beta": 6.76211852176613,
+            "eta": -0.19973633154172377,
+            "kij": 0.17245246226570732,
+            "tau": -5.8716315223252025
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              -0.6346371751141571,
+              -0.5264269637451491
+            ],
+            [
+              0.000827947785770494,
+              0.0009787856144156685
+            ],
+            [
+              119.0963601709323,
+              138.15568551888327
+            ],
+            [
+              -0.010605999277980702,
+              -0.009011646093971263
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 1804,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ],
+          "p": 4,
+          "rank": 4,
+          "reason": null,
+          "rowset_sha256": "685ffc6380f21a5df6d0ec672b633e6945296ec205d8bd977373102b1d056464",
+          "s2": 0.0050642757585070445,
+          "se": [
+            0.027604645757400004,
+            3.847903791968737e-05,
+            4.86207279284464,
+            0.0004067227510228166
+          ],
+          "status": "ok",
+          "theta": [
+            -0.5805320694296531,
+            0.0009033667000930812,
+            128.6260228449078,
+            -0.009808822685975983
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 6.818560373721194,
+        "in_sample_aad_pct": 4.871905611314405,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -0.5805320694296531,
+              "c10": 0.0,
+              "c2": 0.0009033667000930812,
+              "c3": 128.6260228449078,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.009808822685975983,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG4",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            5.826352501869512e-07,
+            8.853289354406655e-10,
+            0.00013162618856955822,
+            2e-09,
+            5.962999999999999e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": -9.694897980588434e-05,
+            "beta": 6.76211852176613,
+            "eta": -0.19973633154172377,
+            "kij": 0.17245246226570732,
+            "tau": -5.8716315223252025
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              -0.635543137999279,
+              -0.5297273623746234
+            ],
+            [
+              0.0008113109721336058,
+              0.0009593468987477251
+            ],
+            [
+              122.28943682611764,
+              140.96294031299882
+            ],
+            [
+              9.357627073010993e-05,
+              0.00015226357175270917
+            ],
+            [
+              -0.05557390471259101,
+              -0.03530819407279334
+            ],
+            [
+              -0.010388995285524694,
+              -0.008819079848494926
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 1804,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "lambda c4",
+            "lambda c6",
+            "zeta c1"
+          ],
+          "p": 6,
+          "rank": 6,
+          "reason": null,
+          "rowset_sha256": "685ffc6380f21a5df6d0ec672b633e6945296ec205d8bd977373102b1d056464",
+          "s2": 0.004838650314017306,
+          "se": [
+            0.026993820312412167,
+            3.776426699339778e-05,
+            4.763648848694179,
+            1.4971250260867154e-05,
+            0.005169824142805525,
+            0.00040048863189534936
+          ],
+          "status": "ok",
+          "theta": [
+            -0.5826352501869512,
+            0.0008853289354406655,
+            131.62618856955822,
+            0.00012291992124140955,
+            -0.045441049392692175,
+            -0.00960403756700981
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 6.256285967550236,
+        "in_sample_aad_pct": 4.801944583936678,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c6"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -0.5826352501869512,
+              "c10": 0.0,
+              "c2": 0.0008853289354406655,
+              "c3": 131.62618856955822,
+              "c4": 0.00012291992124140955,
+              "c5": 0.0,
+              "c6": -0.045441049392692175,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.00960403756700981,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "N2": {
+    "freshwater": {
+      "gas": "N2",
+      "eta": 0.0800503352680253,
+      "tau_cm3_per_g": -4.466900619597325,
+      "beta_cm3_K05_per_g": 6.258741144210724,
+      "Gamma_cm3_per_g_bar": 0.0,
+      "kij": 0.43462399555279907,
+      "Gamma_mode": "zero"
+    },
+    "salt": {
+      "gas": "N2",
+      "shape": 3,
+      "lambda_c1": -2.4955199084067736,
+      "lambda_c2": 0.0038195695027837,
+      "lambda_c3": 447.73288653566374,
+      "lambda_c4": 0.0,
+      "lambda_c5": 0.0,
+      "lambda_c6": 0.0,
+      "lambda_c7": 0.0,
+      "lambda_c8": 0.0,
+      "lambda_c9": 0.0,
+      "lambda_c10": 0.0,
+      "zeta_c1": -0.007309860150139943,
+      "zeta_c2": 0.0,
+      "zeta_c3": 0.0,
+      "zeta_c4": 0.0,
+      "zeta_c5": 0.0,
+      "zeta_c6": 0.0,
+      "zeta_c7": 0.0,
+      "zeta_c8": 0.0,
+      "zeta_c9": 0.0,
+      "zeta_c10": 0.0
+    },
+    "settle_loop": {
+      "authority": "Section 3.3 freshwater fitting: alternate Henry and gas-water interaction fits; from round 2 require convergence of the interaction parameter, AARD, residual sum of squares and water-content and solubility predictions; adopt the last Henry coefficients with the interaction parameter they were fitted with",
+      "cap_reached": false,
+      "first_gated_round": 2,
+      "max_rounds": 12,
+      "max_steps": 25,
+      "rounds": [
+        {
+          "aad_movement_pp": 9.300798750233596e-05,
+          "audit_kij": 0.4346239413277051,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": 0.0,
+              "beta": 6.258741144210724,
+              "eta": 0.0800503352680253,
+              "tau": -4.466900619597325
+            },
+            "kij": 0.43462399555279907
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": true,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 4,
+          "kij_limit": 0.004346239955527991,
+          "kij_movement": 5.42250939705724e-08,
+          "kij_step": 5,
+          "max_solubility_prediction_movement_fraction": 6.298548819705374e-05,
+          "max_yw_prediction_movement_fraction": 1.4171851758781884e-07,
+          "passed": true,
+          "round": 2,
+          "ssr_relative_movement": 2.064989745531598e-05,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "n2_points_sds10_water.csv:311",
+          "worst_yw_point_id": "bartlett1927_n2.csv:5"
+        }
+      ],
+      "rounds_run": 2,
+      "settled": true,
+      "steps_run": 5
+    },
+    "final_audit": {
+      "kij_not_installed": 0.4346239413277051,
+      "round": 2,
+      "step": 5
+    },
+    "settlement_gate": {
+      "aad_movement_pp": 9.300798750233596e-05,
+      "authority": "D153 reconstruction under locked FWR framework",
+      "checks": {
+        "aad_movement": true,
+        "kij_closure": true,
+        "solubility_row_prediction_movement": true,
+        "ssr_movement": true,
+        "verdict": true,
+        "yw_row_prediction_movement": true
+      },
+      "kij_limit": 0.004346239955527991,
+      "kij_movement": 5.42250939705724e-08,
+      "max_solubility_prediction_movement_fraction": 6.298548819705374e-05,
+      "max_yw_prediction_movement_fraction": 1.4171851758781884e-07,
+      "passed": true,
+      "ssr_relative_movement": 2.064989745531598e-05,
+      "verdict_changed": false,
+      "worst_solubility_point_id": "n2_points_sds10_water.csv:311",
+      "worst_yw_point_id": "bartlett1927_n2.csv:5"
+    },
+    "solubility_aad": 3.557047587338711,
+    "water_aad": 5.574097358786131,
+    "salt_selection": {
+      "a4_selection": {
+        "band_pp": 0.5,
+        "best_score": 8.881800705584718,
+        "cutoff": 9.381800705584718,
+        "eligible_rungs": [
+          "RUNG2",
+          "RUNG3"
+        ],
+        "held_out_failed_closed_rungs": [],
+        "in_sample_by_rung": {
+          "RUNG2": 8.018772587651565,
+          "RUNG3": 2.404179327652385
+        },
+        "tie_break": "lowest_in_sample_aad_pct",
+        "winner": "RUNG3",
+        "winner_in_sample_aad_pct": 2.404179327652385,
+        "winner_score": 8.964166227218854
+      },
+      "admitted_rungs": [
+        "RUNG1",
+        "RUNG2",
+        "RUNG3Z",
+        "RUNG3",
+        "RUNG4"
+      ],
+      "band_pp": 0.5,
+      "best_score": 8.881800705584718,
+      "cutoff": 9.381800705584718,
+      "eligible_rungs": [
+        "RUNG2",
+        "RUNG3"
+      ],
+      "guard_excluded_rungs": [],
+      "in_sample_by_rung": {
+        "RUNG2": 8.018772587651565,
+        "RUNG3": 2.404179327652385
+      },
+      "interval_admission": {
+        "RUNG1": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG2": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3Z": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG4": {
+          "admitted": true,
+          "reason": null
+        }
+      },
+      "interval_excluded_rungs": [],
+      "physical_admission": {
+        "RUNG1": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.1174016189550073,
+            "n_nonpositive": 0,
+            "n_states": 169,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG2": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.132891335561091,
+            "n_nonpositive": 0,
+            "n_states": 169,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.11993845851968299,
+            "n_nonpositive": 0,
+            "n_states": 169,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3Z": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.10306983715458706,
+            "n_nonpositive": 0,
+            "n_states": 169,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG4": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.11651828877447984,
+            "n_nonpositive": 0,
+            "n_states": 169,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        }
+      },
+      "selection_rule": "Section 3.4 salt-term selection: admit a shape only if lambda > 0 at every registered calibration state, it passes the sign and temperature extrapolation conditions (or the fully matched bounded C2H6 shape-3 temperature exception listed in Section 6.5), and every active coefficient's local conditional linearised 95 % interval excludes zero with the freshwater coefficients held fixed; among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, adopt the lowest calibration AARD",
+      "tie_break": "lowest_in_sample_aad_pct",
+      "winner": "RUNG3",
+      "winner_in_sample_aad_pct": 2.404179327652385,
+      "winner_score": 8.964166227218854
+    },
+    "salt_entries": [
+      {
+        "rung": "RUNG1",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.258741144210724,
+            "eta": 0.0800503352680253,
+            "kij": 0.43462399555279907,
+            "tau": -4.466900619597325
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.11501674743468093,
+              0.11978649047533366
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 169,
+          "names": [
+            "lambda c1"
+          ],
+          "p": 1,
+          "rank": 1,
+          "reason": null,
+          "rowset_sha256": "271707c4c078fb9841672fc6ad737757e817b1c7fbde14dd9436eac558dd54bd",
+          "s2": 0.013220047528316015,
+          "se": [
+            0.0012167711838399838
+          ],
+          "status": "ok",
+          "theta": [
+            0.1174016189550073
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 9.481530264601243,
+        "in_sample_aad_pct": 8.222533067044127,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 0.1174016189550073,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG2",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.258741144210724,
+            "eta": 0.0800503352680253,
+            "kij": 0.43462399555279907,
+            "tau": -4.466900619597325
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.12360661584270523,
+              0.14217605527947677
+            ],
+            [
+              -0.010277667049202051,
+              -0.002727996740909622
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 169,
+          "names": [
+            "lambda c1",
+            "zeta c1"
+          ],
+          "p": 2,
+          "rank": 2,
+          "reason": null,
+          "rowset_sha256": "271707c4c078fb9841672fc6ad737757e817b1c7fbde14dd9436eac558dd54bd",
+          "s2": 0.012449333154221599,
+          "se": [
+            0.0047371018971356,
+            0.0019259363031358236
+          ],
+          "status": "ok",
+          "theta": [
+            0.132891335561091,
+            -0.0065028318950558365
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 8.881800705584718,
+        "in_sample_aad_pct": 8.018772587651565,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 0.132891335561091,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.0065028318950558365,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3Z",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2.616413454439323e-06,
+            3.994898137487245e-09,
+            0.00046279495967703856
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.258741144210724,
+            "eta": 0.0800503352680253,
+            "kij": 0.43462399555279907,
+            "tau": -4.466900619597325
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -2.8289678858701026,
+              -2.4038590230085437
+            ],
+            [
+              0.003672788565482304,
+              0.004317007709492186
+            ],
+            [
+              427.8753703767274,
+              497.7145489773498
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 169,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3"
+          ],
+          "p": 3,
+          "rank": 3,
+          "reason": null,
+          "rowset_sha256": "271707c4c078fb9841672fc6ad737757e817b1c7fbde14dd9436eac558dd54bd",
+          "s2": 0.0021890005858245134,
+          "se": [
+            0.10844613848509148,
+            0.00016434161836986782,
+            17.816116989954708
+          ],
+          "status": "ok",
+          "theta": [
+            -2.616413454439323,
+            0.003994898137487245,
+            462.7949596770386
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 10.457690276170629,
+        "in_sample_aad_pct": 3.559179398224265,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": -2.616413454439323,
+              "c10": 0.0,
+              "c2": 0.003994898137487245,
+              "c3": 462.7949596770386,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2.4955199084067735e-06,
+            3.8195695027837e-09,
+            0.00044773288653566373,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.258741144210724,
+            "eta": 0.0800503352680253,
+            "kij": 0.43462399555279907,
+            "tau": -4.466900619597325
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -2.6526724254367666,
+              -2.3383673913767806
+            ],
+            [
+              0.0035815759553948223,
+              0.004057563050172578
+            ],
+            [
+              422.00201828795394,
+              473.46375478337353
+            ],
+            [
+              -0.008505645999221965,
+              -0.0061140743010579205
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 169,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ],
+          "p": 4,
+          "rank": 4,
+          "reason": null,
+          "rowset_sha256": "271707c4c078fb9841672fc6ad737757e817b1c7fbde14dd9436eac558dd54bd",
+          "s2": 0.0011776524550542893,
+          "se": [
+            0.08017985562754734,
+            0.00012142527928003979,
+            13.12799400393356,
+            0.0006100948209602155
+          ],
+          "status": "ok",
+          "theta": [
+            -2.4955199084067736,
+            0.0038195695027837,
+            447.73288653566374,
+            -0.007309860150139943
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 8.964166227218854,
+        "in_sample_aad_pct": 2.404179327652385,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -2.4955199084067736,
+              "c10": 0.0,
+              "c2": 0.0038195695027837,
+              "c3": 447.73288653566374,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.007309860150139943,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG4",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2.5600756697444488e-06,
+            3.906678436723714e-09,
+            0.0004584438644129477,
+            2e-09,
+            5.962999999999999e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 6.258741144210724,
+            "eta": 0.0800503352680253,
+            "kij": 0.43462399555279907,
+            "tau": -4.466900619597325
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -2.7852659617894764,
+              -2.334885377699422
+            ],
+            [
+              0.0035509913978178835,
+              0.004262365475629544
+            ],
+            [
+              422.9288346141699,
+              493.9588942117256
+            ],
+            [
+              -0.00022103588967345352,
+              -5.572049403502524e-05
+            ],
+            [
+              0.027328800134248033,
+              0.08341960649286179
+            ],
+            [
+              -0.0073603694577964035,
+              -0.0053546636280045225
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 169,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "lambda c4",
+            "lambda c6",
+            "zeta c1"
+          ],
+          "p": 6,
+          "rank": 6,
+          "reason": null,
+          "rowset_sha256": "271707c4c078fb9841672fc6ad737757e817b1c7fbde14dd9436eac558dd54bd",
+          "s2": 0.0007931568465443379,
+          "se": [
+            0.11489300614542207,
+            0.00018147297903358702,
+            18.119913162641765,
+            4.21722948057215e-05,
+            0.014308879173115753,
+            0.0005116596504571128
+          ],
+          "status": "ok",
+          "theta": [
+            -2.560075669744449,
+            0.003906678436723714,
+            458.44386441294773,
+            -0.00013837819185423937,
+            0.05537420331355491,
+            -0.006357516542900463
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 13.50656188709421,
+        "in_sample_aad_pct": 1.9392155961673552,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c6"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -2.560075669744449,
+              "c10": 0.0,
+              "c2": 0.003906678436723714,
+              "c3": 458.44386441294773,
+              "c4": -0.00013837819185423937,
+              "c5": 0.0,
+              "c6": 0.05537420331355491,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.006357516542900463,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "H2S": {
+    "freshwater": {
+      "gas": "H2S",
+      "eta": 0.1825640456756168,
+      "tau_cm3_per_g": -3.7830674138581983,
+      "beta_cm3_K05_per_g": 4.2003659005930984,
+      "Gamma_cm3_per_g_bar": -0.0009361671008506411,
+      "kij": 0.10924572164416357,
+      "Gamma_mode": "fitted"
+    },
+    "salt": {
+      "gas": "H2S",
+      "shape": 3,
+      "lambda_c1": -0.5242583543873173,
+      "lambda_c2": 0.0008516399180722736,
+      "lambda_c3": 106.7536300839437,
+      "lambda_c4": 0.0,
+      "lambda_c5": 0.0,
+      "lambda_c6": 0.0,
+      "lambda_c7": 0.0,
+      "lambda_c8": 0.0,
+      "lambda_c9": 0.0,
+      "lambda_c10": 0.0,
+      "zeta_c1": -0.0067012986172634795,
+      "zeta_c2": 0.0,
+      "zeta_c3": 0.0,
+      "zeta_c4": 0.0,
+      "zeta_c5": 0.0,
+      "zeta_c6": 0.0,
+      "zeta_c7": 0.0,
+      "zeta_c8": 0.0,
+      "zeta_c9": 0.0,
+      "zeta_c10": 0.0
+    },
+    "settle_loop": {
+      "authority": "Section 3.3 freshwater fitting: alternate Henry and gas-water interaction fits; from round 2 require convergence of the interaction parameter, AARD, residual sum of squares and water-content and solubility predictions; adopt the last Henry coefficients with the interaction parameter they were fitted with",
+      "cap_reached": false,
+      "first_gated_round": 2,
+      "max_rounds": 12,
+      "max_steps": 25,
+      "rounds": [
+        {
+          "aad_movement_pp": 0.021270832280712693,
+          "audit_kij": 0.10924572164416357,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": -0.0009360312675185676,
+              "beta": 4.200265406556813,
+              "eta": 0.18257804038257852,
+              "tau": -3.78295919718461
+            },
+            "kij": 0.10936969208016167
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": false,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 4,
+          "kij_limit": 0.0010936969208016167,
+          "kij_movement": 0.00012397043599809976,
+          "kij_step": 5,
+          "max_solubility_prediction_movement_fraction": 0.006170682064297717,
+          "max_yw_prediction_movement_fraction": 0.0009867493524065019,
+          "passed": false,
+          "round": 2,
+          "ssr_relative_movement": 0.009528739614223403,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "savary2012:9",
+          "worst_yw_point_id": "selleck1952_yw:41"
+        },
+        {
+          "aad_movement_pp": 0.0001735502392818944,
+          "audit_kij": 0.10924471987454565,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": -0.0009361671008506411,
+              "beta": 4.2003659005930984,
+              "eta": 0.1825640456756168,
+              "tau": -3.7830674138581983
+            },
+            "kij": 0.10924572164416357
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": true,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 6,
+          "kij_limit": 0.0010924572164416357,
+          "kij_movement": 1.0017696179254187e-06,
+          "kij_step": 7,
+          "max_solubility_prediction_movement_fraction": 5.1387526554314e-05,
+          "max_yw_prediction_movement_fraction": 7.970790689704188e-06,
+          "passed": true,
+          "round": 3,
+          "ssr_relative_movement": 7.814493961399993e-05,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "savary2012:9",
+          "worst_yw_point_id": "selleck1952_yw:41"
+        }
+      ],
+      "rounds_run": 3,
+      "settled": true,
+      "steps_run": 7
+    },
+    "final_audit": {
+      "kij_not_installed": 0.10924471987454565,
+      "round": 3,
+      "step": 7
+    },
+    "settlement_gate": {
+      "aad_movement_pp": 0.0001735502392818944,
+      "authority": "D153 reconstruction under locked FWR framework",
+      "checks": {
+        "aad_movement": true,
+        "kij_closure": true,
+        "solubility_row_prediction_movement": true,
+        "ssr_movement": true,
+        "verdict": true,
+        "yw_row_prediction_movement": true
+      },
+      "kij_limit": 0.0010924572164416357,
+      "kij_movement": 1.0017696179254187e-06,
+      "max_solubility_prediction_movement_fraction": 5.1387526554314e-05,
+      "max_yw_prediction_movement_fraction": 7.970790689704188e-06,
+      "passed": true,
+      "ssr_relative_movement": 7.814493961399993e-05,
+      "verdict_changed": false,
+      "worst_solubility_point_id": "savary2012:9",
+      "worst_yw_point_id": "selleck1952_yw:41"
+    },
+    "solubility_aad": 3.7969095219988134,
+    "water_aad": 7.746205173269999,
+    "salt_selection": {
+      "a4_selection": {
+        "band_pp": 0.5,
+        "best_score": 7.856157583716184,
+        "cutoff": 8.356157583716184,
+        "eligible_rungs": [
+          "RUNG2",
+          "RUNG3"
+        ],
+        "held_out_failed_closed_rungs": [],
+        "in_sample_by_rung": {
+          "RUNG2": 7.945037219065279,
+          "RUNG3": 7.474018990447272
+        },
+        "tie_break": "lowest_in_sample_aad_pct",
+        "winner": "RUNG3",
+        "winner_in_sample_aad_pct": 7.474018990447272,
+        "winner_score": 8.050499297065674
+      },
+      "admitted_rungs": [
+        "RUNG1",
+        "RUNG2",
+        "RUNG3Z",
+        "RUNG3"
+      ],
+      "band_pp": 0.5,
+      "best_score": 7.856157583716184,
+      "cutoff": 8.356157583716184,
+      "eligible_rungs": [
+        "RUNG2",
+        "RUNG3"
+      ],
+      "guard_excluded_rungs": [],
+      "in_sample_by_rung": {
+        "RUNG2": 7.945037219065279,
+        "RUNG3": 7.474018990447272
+      },
+      "interval_admission": {
+        "RUNG1": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG2": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3Z": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG4": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: lambda c6"
+        }
+      },
+      "interval_excluded_rungs": [
+        "RUNG4"
+      ],
+      "physical_admission": {
+        "RUNG1": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.06737429128080877,
+            "n_nonpositive": 0,
+            "n_states": 465,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG2": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.08088317629940137,
+            "n_nonpositive": 0,
+            "n_states": 465,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.0787861221855648,
+            "n_nonpositive": 0,
+            "n_states": 465,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3Z": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.06376346389947313,
+            "n_nonpositive": 0,
+            "n_states": 465,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG4": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.07619011787473498,
+            "n_nonpositive": 0,
+            "n_states": 465,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        }
+      },
+      "selection_rule": "Section 3.4 salt-term selection: admit a shape only if lambda > 0 at every registered calibration state, it passes the sign and temperature extrapolation conditions (or the fully matched bounded C2H6 shape-3 temperature exception listed in Section 6.5), and every active coefficient's local conditional linearised 95 % interval excludes zero with the freshwater coefficients held fixed; among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, adopt the lowest calibration AARD",
+      "tie_break": "lowest_in_sample_aad_pct",
+      "winner": "RUNG3",
+      "winner_in_sample_aad_pct": 7.474018990447272,
+      "winner_score": 8.050499297065674
+    },
+    "salt_entries": [
+      {
+        "rung": "RUNG1",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": -0.0009361671008506411,
+            "beta": 4.2003659005930984,
+            "eta": 0.1825640456756168,
+            "kij": 0.10924572164416357,
+            "tau": -3.7830674138581983
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              0.06595891462928431,
+              0.06878966793233322
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 465,
+          "names": [
+            "lambda c1"
+          ],
+          "p": 1,
+          "rank": 1,
+          "reason": null,
+          "rowset_sha256": "4f1a0a9bdec12ae3d3c857507398355b5558ef833c98c754afc71b217ca224bd",
+          "s2": 0.013300521648931963,
+          "se": [
+            0.0007221309446553375
+          ],
+          "status": "ok",
+          "theta": [
+            0.06737429128080877
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 9.81048456598089,
+        "in_sample_aad_pct": 8.980999466651744,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 0.06737429128080877,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG2",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": -0.0009361671008506411,
+            "beta": 4.2003659005930984,
+            "eta": 0.1825640456756168,
+            "kij": 0.10924572164416357,
+            "tau": -3.7830674138581983
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              0.07569060000603574,
+              0.086075752592767
+            ],
+            [
+              -0.008124786551974444,
+              -0.0037311026546762937
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 465,
+          "names": [
+            "lambda c1",
+            "zeta c1"
+          ],
+          "p": 2,
+          "rank": 2,
+          "reason": null,
+          "rowset_sha256": "4f1a0a9bdec12ae3d3c857507398355b5558ef833c98c754afc71b217ca224bd",
+          "s2": 0.012569591864323238,
+          "se": [
+            0.0026492736190640957,
+            0.0011208377289025895
+          ],
+          "status": "ok",
+          "theta": [
+            0.08088317629940137,
+            -0.005927944603325369
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 7.856157583716184,
+        "in_sample_aad_pct": 7.945037219065279,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 0.08088317629940137,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.005927944603325369,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3Z",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            4.991536774329969e-07,
+            7.923365130382453e-10,
+            9.998141615061877e-05
+          ],
+          "freshwater_pair": {
+            "Gamma": -0.0009361671008506411,
+            "beta": 4.2003659005930984,
+            "eta": 0.1825640456756168,
+            "kij": 0.10924572164416357,
+            "tau": -3.7830674138581983
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              -0.6712360556554748,
+              -0.32707129921051903
+            ],
+            [
+              0.0005559424805630373,
+              0.0010287305455134533
+            ],
+            [
+              68.93397748626717,
+              131.02885481497037
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 465,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3"
+          ],
+          "p": 3,
+          "rank": 3,
+          "reason": null,
+          "rowset_sha256": "4f1a0a9bdec12ae3d3c857507398355b5558ef833c98c754afc71b217ca224bd",
+          "s2": 0.012169158460590428,
+          "se": [
+            0.08779713174616222,
+            0.00012060920024245303,
+            15.840529930791632
+          ],
+          "status": "ok",
+          "theta": [
+            -0.49915367743299693,
+            0.0007923365130382453,
+            99.98141615061877
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 9.688931643453568,
+        "in_sample_aad_pct": 8.557567832611037,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": -0.49915367743299693,
+              "c10": 0.0,
+              "c2": 0.0007923365130382453,
+              "c3": 99.98141615061877,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            5.242583543873173e-07,
+            8.516399180722736e-10,
+            0.0001067536300839437,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": -0.0009361671008506411,
+            "beta": 4.2003659005930984,
+            "eta": 0.1825640456756168,
+            "kij": 0.10924572164416357,
+            "tau": -3.7830674138581983
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              -0.6897588171599704,
+              -0.3587578916146641
+            ],
+            [
+              0.0006237912789885794,
+              0.0010794885571559678
+            ],
+            [
+              76.85258833908173,
+              136.65467182880568
+            ],
+            [
+              -0.008790046644587155,
+              -0.004612550589939804
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 465,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ],
+          "p": 4,
+          "rank": 4,
+          "reason": null,
+          "rowset_sha256": "4f1a0a9bdec12ae3d3c857507398355b5558ef833c98c754afc71b217ca224bd",
+          "s2": 0.011231835633910139,
+          "se": [
+            0.08443901161870059,
+            0.00011624930565494605,
+            15.255633543296925,
+            0.0010656877690426916
+          ],
+          "status": "ok",
+          "theta": [
+            -0.5242583543873173,
+            0.0008516399180722736,
+            106.7536300839437,
+            -0.0067012986172634795
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 8.050499297065674,
+        "in_sample_aad_pct": 7.474018990447272,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -0.5242583543873173,
+              "c10": 0.0,
+              "c2": 0.0008516399180722736,
+              "c3": 106.7536300839437,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.0067012986172634795,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG4",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            4.749639353599228e-07,
+            7.543585888087398e-10,
+            0.00010060447692851801,
+            2e-09,
+            5.962999999999999e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": -0.0009361671008506411,
+            "beta": 4.2003659005930984,
+            "eta": 0.1825640456756168,
+            "kij": 0.10924572164416357,
+            "tau": -3.7830674138581983
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              -0.6411968716304783,
+              -0.3087309990893673
+            ],
+            [
+              0.0005197859060177576,
+              0.000988931271599722
+            ],
+            [
+              71.14812582894264,
+              130.0608280280934
+            ],
+            [
+              7.691181388954878e-05,
+              0.0013067537218746576
+            ],
+            [
+              -0.40714011106050463,
+              0.0348990868249551
+            ],
+            [
+              -0.008676879694093512,
+              -0.004757631395275215
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 465,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "lambda c4",
+            "lambda c6",
+            "zeta c1"
+          ],
+          "p": 6,
+          "rank": 6,
+          "reason": "ZERO_INSIDE: lambda c6",
+          "rowset_sha256": "4f1a0a9bdec12ae3d3c857507398355b5558ef833c98c754afc71b217ca224bd",
+          "s2": 0.009809805349173183,
+          "se": [
+            0.08481272258701811,
+            0.0001196799401994807,
+            15.028750561007849,
+            0.0003137351806084461,
+            0.11276510150139278,
+            0.0009998082394944631
+          ],
+          "status": "ok",
+          "theta": [
+            -0.4749639353599228,
+            0.0007543585888087398,
+            100.60447692851803,
+            0.0006918327678821031,
+            -0.18612051211777475,
+            -0.006717255544684364
+          ],
+          "zero_crossing": [
+            "lambda c6"
+          ]
+        },
+        "held_out_score_aad_pct": 9.761279895262506,
+        "in_sample_aad_pct": 7.4652873856969535,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c6"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -0.4749639353599228,
+              "c10": 0.0,
+              "c2": 0.0007543585888087398,
+              "c3": 100.60447692851803,
+              "c4": 0.0006918327678821031,
+              "c5": 0.0,
+              "c6": -0.18612051211777475,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.006717255544684364,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "step_landings": [
+      {
+        "kij": 0.12600873931576495
+      },
+      {
+        "Gamma": -0.0009192220454334486,
+        "beta": 4.187237463122774,
+        "eta": 0.1843774316871687,
+        "tau": -3.768845208852614
+      },
+      {
+        "kij": 0.10936969208016167
+      },
+      {
+        "Gamma": -0.0009360312675185676,
+        "beta": 4.200265406556813,
+        "eta": 0.18257804038257852,
+        "tau": -3.78295919718461
+      },
+      {
+        "kij": 0.10924572164416357
+      },
+      {
+        "Gamma": -0.0009361671008506411,
+        "beta": 4.2003659005930984,
+        "eta": 0.1825640456756168,
+        "tau": -3.7830674138581983
+      },
+      {
+        "kij": 0.10924471987454565
+      }
+    ],
+    "source_steps": {
+      "henry": 6,
+      "kij": 5
+    },
+    "final_diagnostics": {
+      "solubility_diagnostics": {
+        "aad_pct": 3.7969095219988134,
+        "median_abs_deviation_pct": 2.9108218943628805,
+        "signed_bias_pct": 0.16745474752747605,
+        "ssr": 1.825618972687478,
+        "valid_row_count": 610
+      },
+      "yw_diagnostics": {
+        "aad_pct": 7.746205173269999,
+        "median_abs_deviation_pct": 4.181256861475741,
+        "signed_bias_pct": 1.0051470580026682,
+        "valid_row_count": 128
+      }
+    }
+  },
+  "C2H6": {
+    "freshwater": {
+      "gas": "C2H6",
+      "eta": -0.6195430716296468,
+      "tau_cm3_per_g": -8.842217638898589,
+      "beta_cm3_K05_per_g": 10.39717300753611,
+      "Gamma_cm3_per_g_bar": 0.0,
+      "kij": 0.532077723033689,
+      "Gamma_mode": "zero"
+    },
+    "salt": {
+      "gas": "C2H6",
+      "shape": 3,
+      "lambda_c1": -2.1686464172624644,
+      "lambda_c2": 0.0031947107474223253,
+      "lambda_c3": 424.4253708450961,
+      "lambda_c4": 0.0,
+      "lambda_c5": 0.0,
+      "lambda_c6": 0.0,
+      "lambda_c7": 0.0,
+      "lambda_c8": 0.0,
+      "lambda_c9": 0.0,
+      "lambda_c10": 0.0,
+      "zeta_c1": -0.01218829371022536,
+      "zeta_c2": 0.0,
+      "zeta_c3": 0.0,
+      "zeta_c4": 0.0,
+      "zeta_c5": 0.0,
+      "zeta_c6": 0.0,
+      "zeta_c7": 0.0,
+      "zeta_c8": 0.0,
+      "zeta_c9": 0.0,
+      "zeta_c10": 0.0
+    },
+    "settle_loop": {
+      "authority": "Section 3.3 freshwater fitting: alternate Henry and gas-water interaction fits; from round 2 require convergence of the interaction parameter, AARD, residual sum of squares and water-content and solubility predictions; adopt the last Henry coefficients with the interaction parameter they were fitted with",
+      "cap_reached": false,
+      "first_gated_round": 2,
+      "max_rounds": 12,
+      "max_steps": 25,
+      "rounds": [
+        {
+          "aad_movement_pp": 4.983566318195187e-05,
+          "audit_kij": 0.5320777232615774,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": 0.0,
+              "beta": 10.39717300753611,
+              "eta": -0.6195430716296468,
+              "tau": -8.842217638898589
+            },
+            "kij": 0.532077723033689
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": true,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 4,
+          "kij_limit": 0.005320777230336891,
+          "kij_movement": 2.2788837483744828e-10,
+          "kij_step": 5,
+          "max_solubility_prediction_movement_fraction": 1.4202937604013144e-05,
+          "max_yw_prediction_movement_fraction": 1.846752084588843e-09,
+          "passed": true,
+          "round": 2,
+          "ssr_relative_movement": 1.0306307965946004e-05,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "danneil1967_sds9:1",
+          "worst_yw_point_id": "alassi2023:9"
+        }
+      ],
+      "rounds_run": 2,
+      "settled": true,
+      "steps_run": 5
+    },
+    "final_audit": {
+      "kij_not_installed": 0.5320777232615774,
+      "round": 2,
+      "step": 5
+    },
+    "settlement_gate": {
+      "aad_movement_pp": 4.983566318195187e-05,
+      "authority": "D153 reconstruction under locked FWR framework",
+      "checks": {
+        "aad_movement": true,
+        "kij_closure": true,
+        "solubility_row_prediction_movement": true,
+        "ssr_movement": true,
+        "verdict": true,
+        "yw_row_prediction_movement": true
+      },
+      "kij_limit": 0.005320777230336891,
+      "kij_movement": 2.2788837483744828e-10,
+      "max_solubility_prediction_movement_fraction": 1.4202937604013144e-05,
+      "max_yw_prediction_movement_fraction": 1.846752084588843e-09,
+      "passed": true,
+      "ssr_relative_movement": 1.0306307965946004e-05,
+      "verdict_changed": false,
+      "worst_solubility_point_id": "danneil1967_sds9:1",
+      "worst_yw_point_id": "alassi2023:9"
+    },
+    "solubility_aad": 8.336410328447615,
+    "water_aad": 17.127679529989113,
+    "salt_selection": {
+      "a4_selection": {
+        "band_pp": 0.5,
+        "best_score": 9.517263588261056,
+        "cutoff": 10.017263588261056,
+        "eligible_rungs": [
+          "RUNG2"
+        ],
+        "guard_demoted": true,
+        "held_out_failed_closed_rungs": [],
+        "in_sample_by_rung": {
+          "RUNG2": 14.100310756003239
+        },
+        "pre_guard_selection": {
+          "band_pp": 0.5,
+          "best_score": 9.517263588261056,
+          "cutoff": 10.017263588261056,
+          "eligible_rungs": [
+            "RUNG3"
+          ],
+          "held_out_failed_closed_rungs": [],
+          "in_sample_by_rung": {
+            "RUNG3": 2.7481533402857394
+          },
+          "tie_break": "lowest_in_sample_aad_pct",
+          "winner": "RUNG3",
+          "winner_in_sample_aad_pct": 2.7481533402857394,
+          "winner_score": 9.517263588261056
+        },
+        "tie_break": "lowest_in_sample_aad_pct",
+        "winner": "RUNG2",
+        "winner_in_sample_aad_pct": 14.100310756003239,
+        "winner_score": 27.37601157918762
+      },
+      "admitted_rungs": [
+        "RUNG1",
+        "RUNG2",
+        "RUNG3"
+      ],
+      "band_pp": 0.5,
+      "best_score": 9.517263588261056,
+      "cutoff": 10.017263588261056,
+      "eligible_rungs": [
+        "RUNG3"
+      ],
+      "guard_exception_admitted_rungs": [
+        "RUNG3"
+      ],
+      "guard_exceptions": {
+        "RUNG3": {
+          "authority": "Sections 3.4 and 6.5: retain C2H6 shape 3 only for the bounded temperature-condition breach at the node and ceiling recorded here; the sign condition and all other admission checks remain required (author adoption renewed 2026-10-05)",
+          "breach_ceiling_ln_gamma": 0.00274738,
+          "breach_node": {
+            "P_Pa": 139922.0,
+            "T_K": 371.9,
+            "T_next_K": 373.15,
+            "m_molkg": 6.0
+          },
+          "gas": "c2h6",
+          "generation": "DCR05 re-validation 2026-10-05",
+          "guard": "monotonicity",
+          "note": "one-off bounded author exception, listed in the paper's limits; breach outside the data's T max 348.15 K; the guard itself is not loosened",
+          "rowset_sha256": "ec18d16e49d025d066c8a92d76bfe4d965bd6f1817d9ad3e13ef366c9bc6007f",
+          "rung": "RUNG3"
+        }
+      },
+      "guard_excluded_rungs": [
+        "RUNG3Z"
+      ],
+      "in_sample_by_rung": {
+        "RUNG3": 2.7481533402857394
+      },
+      "interval_admission": {
+        "RUNG1": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG2": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3Z": {
+          "admitted": true,
+          "reason": null
+        }
+      },
+      "interval_excluded_rungs": [],
+      "physical_admission": {
+        "RUNG1": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.16114605260922413,
+            "n_nonpositive": 0,
+            "n_states": 176,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG2": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.19890781750583517,
+            "n_nonpositive": 0,
+            "n_states": 176,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.16267979524350173,
+            "n_nonpositive": 0,
+            "n_states": 176,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3Z": {
+          "a3_admitted": false,
+          "admitted": false,
+          "s4": {
+            "min_lambda": 0.1330270813739427,
+            "n_nonpositive": 0,
+            "n_states": 176,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        }
+      },
+      "selection_rule": "Section 3.4 salt-term selection: admit a shape only if lambda > 0 at every registered calibration state, it passes the sign and temperature extrapolation conditions (or the fully matched bounded C2H6 shape-3 temperature exception listed in Section 6.5), and every active coefficient's local conditional linearised 95 % interval excludes zero with the freshwater coefficients held fixed; among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, adopt the lowest calibration AARD",
+      "tie_break": "lowest_in_sample_aad_pct",
+      "winner": "RUNG3",
+      "winner_in_sample_aad_pct": 2.7481533402857394,
+      "winner_score": 9.517263588261056
+    },
+    "salt_entries": [
+      {
+        "rung": "RUNG1",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 10.39717300753611,
+            "eta": -0.6195430716296468,
+            "kij": 0.532077723033689,
+            "tau": -8.842217638898589
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.15730856595577933,
+              0.16498353926266893
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 176,
+          "names": [
+            "lambda c1"
+          ],
+          "p": 1,
+          "rank": 1,
+          "reason": null,
+          "rowset_sha256": "ec18d16e49d025d066c8a92d76bfe4d965bd6f1817d9ad3e13ef366c9bc6007f",
+          "s2": 0.0339193602059009,
+          "se": [
+            0.001957901353798369
+          ],
+          "status": "ok",
+          "theta": [
+            0.16114605260922413
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 26.902067206565302,
+        "in_sample_aad_pct": 15.506361005586058,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 0.16114605260922413,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG2",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 10.39717300753611,
+            "eta": -0.6195430716296468,
+            "kij": 0.532077723033689,
+            "tau": -8.842217638898589
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.18561358884631818,
+              0.21220204616535215
+            ],
+            [
+              -0.02111070774807656,
+              -0.010410749436005314
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 176,
+          "names": [
+            "lambda c1",
+            "zeta c1"
+          ],
+          "p": 2,
+          "rank": 2,
+          "reason": null,
+          "rowset_sha256": "ec18d16e49d025d066c8a92d76bfe4d965bd6f1817d9ad3e13ef366c9bc6007f",
+          "s2": 0.02862881222074074,
+          "se": [
+            0.006782769724243366,
+            0.0027295812020589907
+          ],
+          "status": "ok",
+          "theta": [
+            0.19890781750583517,
+            -0.015760728592040935
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 27.37601157918762,
+        "in_sample_aad_pct": 14.100310756003239,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 0.19890781750583517,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.015760728592040935,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3Z",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2.4126651021908696e-06,
+            3.5181564290048453e-09,
+            0.0004598525428401788
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 10.39717300753611,
+            "eta": -0.6195430716296468,
+            "kij": 0.532077723033689,
+            "tau": -8.842217638898589
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -3.149429345727894,
+              -1.6759008586538453
+            ],
+            [
+              0.0023459732383333126,
+              0.004690339619676378
+            ],
+            [
+              344.4724606217009,
+              575.2326250586568
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 176,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3"
+          ],
+          "p": 3,
+          "rank": 3,
+          "reason": null,
+          "rowset_sha256": "ec18d16e49d025d066c8a92d76bfe4d965bd6f1817d9ad3e13ef366c9bc6007f",
+          "s2": 0.00458411621353668,
+          "se": [
+            0.37590012425358377,
+            0.0005980526483018024,
+            58.86738888697854
+          ],
+          "status": "ok",
+          "theta": [
+            -2.4126651021908696,
+            0.0035181564290048453,
+            459.85254284017884
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 10.127120510988076,
+        "in_sample_aad_pct": 5.731658318456511,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": -2.4126651021908696,
+              "c10": 0.0,
+              "c2": 0.0035181564290048453,
+              "c3": 459.85254284017884,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2.168646417262464e-06,
+            3.194710747422325e-09,
+            0.0004244253708450961,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 10.39717300753611,
+            "eta": -0.6195430716296468,
+            "kij": 0.532077723033689,
+            "tau": -8.842217638898589
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -2.566085995931242,
+              -1.7712068385936868
+            ],
+            [
+              0.002562719065764772,
+              0.003826702429079879
+            ],
+            [
+              362.19974250631896,
+              486.65099918387324
+            ],
+            [
+              -0.01334770082681232,
+              -0.0110288865936384
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 176,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ],
+          "p": 4,
+          "rank": 4,
+          "reason": null,
+          "rowset_sha256": "ec18d16e49d025d066c8a92d76bfe4d965bd6f1817d9ad3e13ef366c9bc6007f",
+          "s2": 0.0013294031749849196,
+          "se": [
+            0.20277529523917223,
+            0.0003224447355395682,
+            31.747769560600585,
+            0.000591534243156612
+          ],
+          "status": "ok",
+          "theta": [
+            -2.1686464172624644,
+            0.0031947107474223253,
+            424.4253708450961,
+            -0.01218829371022536
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 9.517263588261056,
+        "in_sample_aad_pct": 2.7481533402857394,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -2.1686464172624644,
+              "c10": 0.0,
+              "c2": 0.0031947107474223253,
+              "c3": 424.4253708450961,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.01218829371022536,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "C3H8": {
+    "freshwater": {
+      "gas": "C3H8",
+      "eta": -1.1150869322064003,
+      "tau_cm3_per_g": -12.527576004728092,
+      "beta_cm3_K05_per_g": 13.923948195422685,
+      "Gamma_cm3_per_g_bar": 0.0,
+      "kij": 0.5128215448130078,
+      "Gamma_mode": "zero"
+    },
+    "salt": {
+      "gas": "C3H8",
+      "shape": 1,
+      "lambda_c1": 0.2063373436938799,
+      "lambda_c2": 0.0,
+      "lambda_c3": 0.0,
+      "lambda_c4": 0.0,
+      "lambda_c5": 0.0,
+      "lambda_c6": 0.0,
+      "lambda_c7": 0.0,
+      "lambda_c8": 0.0,
+      "lambda_c9": 0.0,
+      "lambda_c10": 0.0,
+      "zeta_c1": 0.0,
+      "zeta_c2": 0.0,
+      "zeta_c3": 0.0,
+      "zeta_c4": 0.0,
+      "zeta_c5": 0.0,
+      "zeta_c6": 0.0,
+      "zeta_c7": 0.0,
+      "zeta_c8": 0.0,
+      "zeta_c9": 0.0,
+      "zeta_c10": 0.0
+    },
+    "settle_loop": {
+      "authority": "Section 3.3 freshwater fitting: alternate Henry and gas-water interaction fits; from round 2 require convergence of the interaction parameter, AARD, residual sum of squares and water-content and solubility predictions; adopt the last Henry coefficients with the interaction parameter they were fitted with",
+      "cap_reached": false,
+      "first_gated_round": 2,
+      "max_rounds": 12,
+      "max_steps": 25,
+      "rounds": [
+        {
+          "aad_movement_pp": 1.788004597713666e-06,
+          "audit_kij": 0.5128215448430531,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": 0.0,
+              "beta": 13.923948195422685,
+              "eta": -1.1150869322064003,
+              "tau": -12.527576004728092
+            },
+            "kij": 0.5128215448130078
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": true,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 4,
+          "kij_limit": 0.005128215448130078,
+          "kij_movement": 3.0045299581615836e-11,
+          "kij_step": 5,
+          "max_solubility_prediction_movement_fraction": 1.5446763936832753e-06,
+          "max_yw_prediction_movement_fraction": 2.508200314110809e-10,
+          "passed": true,
+          "round": 2,
+          "ssr_relative_movement": 3.084493981342362e-07,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "kobayashikatz1953:215",
+          "worst_yw_point_id": "alassi2022:7"
+        }
+      ],
+      "rounds_run": 2,
+      "settled": true,
+      "steps_run": 5
+    },
+    "final_audit": {
+      "kij_not_installed": 0.5128215448430531,
+      "round": 2,
+      "step": 5
+    },
+    "settlement_gate": {
+      "aad_movement_pp": 1.788004597713666e-06,
+      "authority": "D153 reconstruction under locked FWR framework",
+      "checks": {
+        "aad_movement": true,
+        "kij_closure": true,
+        "solubility_row_prediction_movement": true,
+        "ssr_movement": true,
+        "verdict": true,
+        "yw_row_prediction_movement": true
+      },
+      "kij_limit": 0.005128215448130078,
+      "kij_movement": 3.0045299581615836e-11,
+      "max_solubility_prediction_movement_fraction": 1.5446763936832753e-06,
+      "max_yw_prediction_movement_fraction": 2.508200314110809e-10,
+      "passed": true,
+      "ssr_relative_movement": 3.084493981342362e-07,
+      "verdict_changed": false,
+      "worst_solubility_point_id": "kobayashikatz1953:215",
+      "worst_yw_point_id": "alassi2022:7"
+    },
+    "solubility_aad": 5.192030017394426,
+    "water_aad": 5.691729820604453,
+    "salt_selection": {
+      "a4_selection": {
+        "band_pp": 0.5,
+        "best_score": 19.99182299938375,
+        "cutoff": 20.49182299938375,
+        "eligible_rungs": [
+          "RUNG1"
+        ],
+        "held_out_failed_closed_rungs": [
+          "RUNG3Z"
+        ],
+        "in_sample_by_rung": {
+          "RUNG1": 9.986562879712832
+        },
+        "tie_break": "lowest_in_sample_aad_pct",
+        "winner": "RUNG1",
+        "winner_in_sample_aad_pct": 9.986562879712832,
+        "winner_score": 19.99182299938375
+      },
+      "admitted_rungs": [
+        "RUNG1"
+      ],
+      "band_pp": 0.5,
+      "best_score": 19.99182299938375,
+      "cutoff": 20.49182299938375,
+      "eligible_rungs": [
+        "RUNG1"
+      ],
+      "guard_excluded_rungs": [
+        "RUNG3"
+      ],
+      "in_sample_by_rung": {
+        "RUNG1": 9.986562879712832
+      },
+      "interval_admission": {
+        "RUNG1": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG2": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: zeta c1"
+        },
+        "RUNG3": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: lambda c1, lambda c2, lambda c3, zeta c1"
+        }
+      },
+      "interval_excluded_rungs": [
+        "RUNG2"
+      ],
+      "physical_admission": {
+        "RUNG1": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.2063373436938799,
+            "n_nonpositive": 0,
+            "n_states": 114,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG2": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.1966567311023915,
+            "n_nonpositive": 0,
+            "n_states": 114,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3": {
+          "a3_admitted": false,
+          "admitted": false,
+          "s4": {
+            "min_lambda": 0.1642530780466287,
+            "n_nonpositive": 0,
+            "n_states": 114,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        }
+      },
+      "selection_rule": "Section 3.4 salt-term selection: admit a shape only if lambda > 0 at every registered calibration state, it passes the sign and temperature extrapolation conditions (or the fully matched bounded C2H6 shape-3 temperature exception listed in Section 6.5), and every active coefficient's local conditional linearised 95 % interval excludes zero with the freshwater coefficients held fixed; among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, adopt the lowest calibration AARD",
+      "tie_break": "lowest_in_sample_aad_pct",
+      "winner": "RUNG1",
+      "winner_in_sample_aad_pct": 9.986562879712832,
+      "winner_score": 19.99182299938375
+    },
+    "salt_entries": [
+      {
+        "rung": "RUNG1",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2.063373436938799e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 13.923948195422685,
+            "eta": -1.1150869322064003,
+            "kij": 0.5128215448130078,
+            "tau": -12.527576004728092
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.20117666522407138,
+              0.21149802216368843
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 114,
+          "names": [
+            "lambda c1"
+          ],
+          "p": 1,
+          "rank": 1,
+          "reason": null,
+          "rowset_sha256": "22d186dc615b91fb42dbf93cef5dc1c76786e34dffc5a6bba7e1520b457a0534",
+          "s2": 0.016180493912858255,
+          "se": [
+            0.00263299921929006
+          ],
+          "status": "ok",
+          "theta": [
+            0.2063373436938799
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 19.99182299938375,
+        "in_sample_aad_pct": 9.986562879712832,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 0.2063373436938799,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG2",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            2e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 13.923948195422685,
+            "eta": -1.1150869322064003,
+            "kij": 0.5128215448130078,
+            "tau": -12.527576004728092
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              0.18179418601440644,
+              0.21151927619037658
+            ],
+            [
+              -0.002491455546061872,
+              0.013803308291246447
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 114,
+          "names": [
+            "lambda c1",
+            "zeta c1"
+          ],
+          "p": 2,
+          "rank": 2,
+          "reason": "ZERO_INSIDE: zeta c1",
+          "rowset_sha256": "22d186dc615b91fb42dbf93cef5dc1c76786e34dffc5a6bba7e1520b457a0534",
+          "s2": 0.016059503410512446,
+          "se": [
+            0.0075829311673393145,
+            0.004156827509517428
+          ],
+          "status": "ok",
+          "theta": [
+            0.1966567311023915,
+            0.005655926372592288
+          ],
+          "zero_crossing": [
+            "zeta c1"
+          ]
+        },
+        "held_out_score_aad_pct": 22.569551756751345,
+        "in_sample_aad_pct": 9.978676108499162,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 0.1966567311023915,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.005655926372592288,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            5.524059346079645e-06,
+            8.734652700862033e-09,
+            0.0009195411464390519,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0,
+            "beta": 13.923948195422685,
+            "eta": -1.1150869322064003,
+            "kij": 0.5128215448130078,
+            "tau": -12.527576004728092
+          },
+          "gamma_mode": "gamma_zero",
+          "intervals": [
+            [
+              -18.72797319360304,
+              7.679854501443752
+            ],
+            [
+              -0.01456720998128403,
+              0.0320365153830081
+            ],
+            [
+              -949.7890282595181,
+              2788.871321137622
+            ],
+            [
+              -0.0011073841098059025,
+              0.010538322090357329
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 114,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ],
+          "p": 4,
+          "rank": 4,
+          "reason": "ZERO_INSIDE: lambda c1, lambda c2, lambda c3, zeta c1",
+          "rowset_sha256": "22d186dc615b91fb42dbf93cef5dc1c76786e34dffc5a6bba7e1520b457a0534",
+          "s2": 0.00816017112135616,
+          "se": [
+            6.736690738532346,
+            0.011888705450074524,
+            953.7398850502909,
+            0.0029708434184089875
+          ],
+          "status": "ok",
+          "theta": [
+            -5.524059346079645,
+            0.008734652700862034,
+            919.541146439052,
+            0.0047154689902757126
+          ],
+          "zero_crossing": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ]
+        },
+        "held_out_score_aad_pct": 87.56132699571583,
+        "in_sample_aad_pct": 6.242983771299362,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": -5.524059346079645,
+              "c10": 0.0,
+              "c2": 0.008734652700862034,
+              "c3": 919.541146439052,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0047154689902757126,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "n-C4H10": {
+    "freshwater": {
+      "gas": "n-C4H10",
+      "eta": -1.08483389179129,
+      "tau_cm3_per_g": -12.046098672246984,
+      "beta_cm3_K05_per_g": 13.615127638715002,
+      "Gamma_cm3_per_g_bar": 0.0002720109367335211,
+      "kij": 0.4588214973427198,
+      "Gamma_mode": "fitted"
+    },
+    "salt": {
+      "gas": "n-C4H10",
+      "shape": 2,
+      "lambda_c1": 0.308825743354106,
+      "lambda_c2": 0.0,
+      "lambda_c3": 0.0,
+      "lambda_c4": 0.0,
+      "lambda_c5": 0.0,
+      "lambda_c6": 0.0,
+      "lambda_c7": 0.0,
+      "lambda_c8": 0.0,
+      "lambda_c9": 0.0,
+      "lambda_c10": 0.0,
+      "zeta_c1": -0.045777957263734494,
+      "zeta_c2": 0.0,
+      "zeta_c3": 0.0,
+      "zeta_c4": 0.0,
+      "zeta_c5": 0.0,
+      "zeta_c6": 0.0,
+      "zeta_c7": 0.0,
+      "zeta_c8": 0.0,
+      "zeta_c9": 0.0,
+      "zeta_c10": 0.0
+    },
+    "settle_loop": {
+      "authority": "Section 3.3 freshwater fitting: alternate Henry and gas-water interaction fits; from round 2 require convergence of the interaction parameter, AARD, residual sum of squares and water-content and solubility predictions; adopt the last Henry coefficients with the interaction parameter they were fitted with",
+      "cap_reached": false,
+      "first_gated_round": 2,
+      "max_rounds": 12,
+      "max_steps": 25,
+      "rounds": [
+        {
+          "aad_movement_pp": 1.755600863795337e-05,
+          "audit_kij": 0.45882150429586743,
+          "authority": "D153 reconstruction under locked FWR framework",
+          "candidate_pair": {
+            "henry": {
+              "Gamma": 0.0002720109367335211,
+              "beta": 13.615127638715002,
+              "eta": -1.08483389179129,
+              "tau": -12.046098672246984
+            },
+            "kij": 0.4588214973427198
+          },
+          "checks": {
+            "aad_movement": true,
+            "kij_closure": true,
+            "solubility_row_prediction_movement": true,
+            "ssr_movement": true,
+            "verdict": true,
+            "yw_row_prediction_movement": true
+          },
+          "henry_step": 4,
+          "kij_limit": 0.004588214973427198,
+          "kij_movement": 6.953147613231181e-09,
+          "kij_step": 5,
+          "max_solubility_prediction_movement_fraction": 1.7466341073690828e-05,
+          "max_yw_prediction_movement_fraction": 1.6103186228910715e-08,
+          "passed": true,
+          "round": 2,
+          "ssr_relative_movement": 7.418096071853952e-06,
+          "verdict_changed": false,
+          "worst_solubility_point_id": "carroll1997:22",
+          "worst_yw_point_id": "reamer1944:8"
+        }
+      ],
+      "rounds_run": 2,
+      "settled": true,
+      "steps_run": 5
+    },
+    "final_audit": {
+      "kij_not_installed": 0.45882150429586743,
+      "round": 2,
+      "step": 5
+    },
+    "settlement_gate": {
+      "aad_movement_pp": 1.755600863795337e-05,
+      "authority": "D153 reconstruction under locked FWR framework",
+      "checks": {
+        "aad_movement": true,
+        "kij_closure": true,
+        "solubility_row_prediction_movement": true,
+        "ssr_movement": true,
+        "verdict": true,
+        "yw_row_prediction_movement": true
+      },
+      "kij_limit": 0.004588214973427198,
+      "kij_movement": 6.953147613231181e-09,
+      "max_solubility_prediction_movement_fraction": 1.7466341073690828e-05,
+      "max_yw_prediction_movement_fraction": 1.6103186228910715e-08,
+      "passed": true,
+      "ssr_relative_movement": 7.418096071853952e-06,
+      "verdict_changed": false,
+      "worst_solubility_point_id": "carroll1997:22",
+      "worst_yw_point_id": "reamer1944:8"
+    },
+    "solubility_aad": 10.999500063098024,
+    "water_aad": 12.251339976688023,
+    "salt_selection": {
+      "a4_selection": {
+        "band_pp": 0.5,
+        "best_score": 8.505782099406382,
+        "cutoff": 9.005782099406382,
+        "eligible_rungs": [
+          "RUNG2"
+        ],
+        "guard_demoted": true,
+        "held_out_failed_closed_rungs": [],
+        "in_sample_by_rung": {
+          "RUNG2": 6.788632527413764
+        },
+        "pre_guard_selection": {
+          "band_pp": 0.5,
+          "best_score": 8.505782099406382,
+          "cutoff": 9.005782099406382,
+          "eligible_rungs": [
+            "RUNG3"
+          ],
+          "held_out_failed_closed_rungs": [],
+          "in_sample_by_rung": {
+            "RUNG3": 4.062297510242967
+          },
+          "tie_break": "lowest_in_sample_aad_pct",
+          "winner": "RUNG3",
+          "winner_in_sample_aad_pct": 4.062297510242967,
+          "winner_score": 8.505782099406382
+        },
+        "tie_break": "lowest_in_sample_aad_pct",
+        "winner": "RUNG2",
+        "winner_in_sample_aad_pct": 6.788632527413764,
+        "winner_score": 12.548025128110208
+      },
+      "admitted_rungs": [
+        "RUNG1",
+        "RUNG2"
+      ],
+      "band_pp": 0.5,
+      "best_score": 12.548025128110208,
+      "cutoff": 13.048025128110208,
+      "eligible_rungs": [
+        "RUNG2"
+      ],
+      "guard_excluded_rungs": [
+        "RUNG3Z",
+        "RUNG3"
+      ],
+      "in_sample_by_rung": {
+        "RUNG2": 6.788632527413764
+      },
+      "interval_admission": {
+        "RUNG1": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG2": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3": {
+          "admitted": true,
+          "reason": null
+        },
+        "RUNG3Z": {
+          "admitted": false,
+          "reason": "ZERO_INSIDE: lambda c1, lambda c2, lambda c3"
+        }
+      },
+      "interval_excluded_rungs": [],
+      "physical_admission": {
+        "RUNG1": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.23093801821589302,
+            "n_nonpositive": 0,
+            "n_states": 34,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG2": {
+          "a3_admitted": true,
+          "admitted": true,
+          "s4": {
+            "min_lambda": 0.308825743354106,
+            "n_nonpositive": 0,
+            "n_states": 34,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3": {
+          "a3_admitted": false,
+          "admitted": false,
+          "s4": {
+            "min_lambda": 0.27961116716753587,
+            "n_nonpositive": 0,
+            "n_states": 34,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        },
+        "RUNG3Z": {
+          "a3_admitted": false,
+          "admitted": false,
+          "s4": {
+            "min_lambda": 0.20189619356377086,
+            "n_nonpositive": 0,
+            "n_states": 34,
+            "pass": true,
+            "reason": null
+          },
+          "s4_states": "tournament manifest_rows (the S-4 states of gates.evaluate_settlement)"
+        }
+      },
+      "selection_rule": "Section 3.4 salt-term selection: admit a shape only if lambda > 0 at every registered calibration state, it passes the sign and temperature extrapolation conditions (or the fully matched bounded C2H6 shape-3 temperature exception listed in Section 6.5), and every active coefficient's local conditional linearised 95 % interval excludes zero with the freshwater coefficients held fixed; among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, adopt the lowest calibration AARD",
+      "tie_break": "lowest_in_sample_aad_pct",
+      "winner": "RUNG2",
+      "winner_in_sample_aad_pct": 6.788632527413764,
+      "winner_score": 12.548025128110208
+    },
+    "salt_entries": [
+      {
+        "rung": "RUNG1",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2.3093801821589301e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0002720109367335211,
+            "beta": 13.615127638715002,
+            "eta": -1.08483389179129,
+            "kij": 0.4588214973427198,
+            "tau": -12.046098672246984
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              0.22070981576915247,
+              0.24116622066263357
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 34,
+          "names": [
+            "lambda c1"
+          ],
+          "p": 1,
+          "rank": 1,
+          "reason": null,
+          "rowset_sha256": "0b4120c51df85743d33defddc52ad02067d722e0e0538b11b233cf752cc89776",
+          "s2": 0.02000047205240418,
+          "se": [
+            0.005218470636092117
+          ],
+          "status": "ok",
+          "theta": [
+            0.23093801821589302
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 24.115587479023187,
+        "in_sample_aad_pct": 12.518728689231512,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 0.23093801821589302,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG2",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            3.08825743354106e-07,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0002720109367335211,
+            "beta": 13.615127638715002,
+            "eta": -1.08483389179129,
+            "kij": 0.4588214973427198,
+            "tau": -12.046098672246984
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              0.28783019285978434,
+              0.3298212938484277
+            ],
+            [
+              -0.05756826533236868,
+              -0.033987649195100306
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 34,
+          "names": [
+            "lambda c1",
+            "zeta c1"
+          ],
+          "p": 2,
+          "rank": 2,
+          "reason": null,
+          "rowset_sha256": "0b4120c51df85743d33defddc52ad02067d722e0e0538b11b233cf752cc89776",
+          "s2": 0.007340609737386399,
+          "se": [
+            0.010712015558327374,
+            0.006015463300323565
+          ],
+          "status": "ok",
+          "theta": [
+            0.308825743354106,
+            -0.045777957263734494
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 12.548025128110208,
+        "in_sample_aad_pct": 6.788632527413764,
+        "fit": {
+          "active_lambda": [
+            "c1"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 0.308825743354106,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.045777957263734494,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3Z",
+        "intervals": {
+          "admitted": false,
+          "fd_steps": [
+            3.139793769773391e-05,
+            5.5994546692257734e-08,
+            0.00433303872938485
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0002720109367335211,
+            "beta": 13.615127638715002,
+            "eta": -1.08483389179129,
+            "kij": 0.4588214973427198,
+            "tau": -12.046098672246984
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              -3.810753607046639,
+              66.60662900251447
+            ],
+            [
+              -0.11818655715670359,
+              0.006197463772188112
+            ],
+            [
+              -9313.657589658991,
+              647.5801308892896
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 34,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3"
+          ],
+          "p": 3,
+          "rank": 3,
+          "reason": "ZERO_INSIDE: lambda c1, lambda c2, lambda c3",
+          "rowset_sha256": "0b4120c51df85743d33defddc52ad02067d722e0e0538b11b233cf752cc89776",
+          "s2": 0.015596210079671245,
+          "se": [
+            17.96361801264314,
+            0.031730617583900944,
+            2541.132071568439
+          ],
+          "status": "ok",
+          "theta": [
+            31.397937697733912,
+            -0.055994546692257736,
+            -4333.038729384851
+          ],
+          "zero_crossing": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3"
+          ]
+        },
+        "held_out_score_aad_pct": 21.80884343404304,
+        "in_sample_aad_pct": 10.938430046664319,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [],
+          "best_params": {
+            "lambda": {
+              "c1": 31.397937697733912,
+              "c10": 0.0,
+              "c2": -0.055994546692257736,
+              "c3": -4333.038729384851,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": 0.0,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rung": "RUNG3",
+        "intervals": {
+          "admitted": true,
+          "fd_steps": [
+            2.8979510307284343e-05,
+            5.149461761809102e-08,
+            0.003988011771017206,
+            2e-07
+          ],
+          "freshwater_pair": {
+            "Gamma": 0.0002720109367335211,
+            "beta": 13.615127638715002,
+            "eta": -1.08483389179129,
+            "kij": 0.4588214973427198,
+            "tau": -12.046098672246984
+          },
+          "gamma_mode": "gamma_free",
+          "intervals": [
+            [
+              13.43514161076304,
+              44.52387900380565
+            ],
+            [
+              -0.07895299946534322,
+              -0.02403623577083883
+            ],
+            [
+              -6186.930565696286,
+              -1789.0929763381268
+            ],
+            [
+              -0.05167035921398237,
+              -0.036469494090668575
+            ]
+          ],
+          "method": "standard linearised 95 % interval (R2.12 linearised_from): central-difference Jacobian of the salt log residuals at the shape's own coefficients, SVD covariance, s2 = r.r/(n-p), theta -/+ 1.96 se; local, conditional on the freshwater pair and the active terms, rows independent",
+          "n": 34,
+          "names": [
+            "lambda c1",
+            "lambda c2",
+            "lambda c3",
+            "zeta c1"
+          ],
+          "p": 4,
+          "rank": 4,
+          "reason": null,
+          "rowset_sha256": "0b4120c51df85743d33defddc52ad02067d722e0e0538b11b233cf752cc89776",
+          "s2": 0.0030377549463983075,
+          "se": [
+            7.930800355368012,
+            0.014009378493496016,
+            1121.8973442240203,
+            0.0038777717151310715
+          ],
+          "status": "ok",
+          "theta": [
+            28.979510307284343,
+            -0.05149461761809102,
+            -3988.0117710172067,
+            -0.044069926652325474
+          ],
+          "zero_crossing": []
+        },
+        "held_out_score_aad_pct": 8.505782099406382,
+        "in_sample_aad_pct": 4.062297510242967,
+        "fit": {
+          "active_lambda": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "active_zeta": [
+            "c1"
+          ],
+          "best_params": {
+            "lambda": {
+              "c1": 28.979510307284343,
+              "c10": 0.0,
+              "c2": -0.05149461761809102,
+              "c3": -3988.0117710172067,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            },
+            "zeta": {
+              "c1": -0.044069926652325474,
+              "c10": 0.0,
+              "c2": 0.0,
+              "c3": 0.0,
+              "c4": 0.0,
+              "c5": 0.0,
+              "c6": 0.0,
+              "c7": 0.0,
+              "c8": 0.0,
+              "c9": 0.0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 """
 One command for the routes of the paper: reproduce, refit and validate.
 
-    python run.py reproduce           every computed number, table and figure of
+    python run.py reproduce           every printed table and data figure of
                                       the paper and its Supporting Information,
                                       from the published coefficients (no fit)
     python run.py reproduce --refit   the paper's full procedure: refit the
@@ -26,7 +26,7 @@ One command for the routes of the paper: reproduce, refit and validate.
 Each route runs numbered steps of pipeline/ in order (see ROUTES below):
 
     01_load                      read and check data/ and the coefficient folder
-    02_fit_freshwater            five-step fresh-water fit, 52 fixed starts
+    02_fit_freshwater            settle-until-pass fresh-water fit, 52 fixed starts
     03_gamma_mode_test           five-fold held-out test of both Gamma modes
     03b_nc4h10_override_check    salt-water check of the n-C4H10 Gamma mode
     04_fit_salt                  salt term in the coefficient folder's shape
@@ -35,7 +35,10 @@ Each route runs numbered steps of pipeline/ in order (see ROUTES below):
                                  out at a time, and the shape choice
     08_comparison_models         this work and the published models at every
                                  calibration data point
-    06_tables_and_figures        every other table, the figure data, the figures
+    06_tables_and_figures        result tables and Figures 2-8, S7.1-S14.1
+    09_article_mixture          article mixture calculation, Table 8 and Figure 9
+    10_printed_tables           all 51 printed R1 tables, CPA ranges and S18 intervals
+    11_article_text_results     salt-effect minima and consistent wet-feed sensitivity
 
 Everything is written to the output folder (default output/): the routes
 that fit write their coefficient folder to output/coefficients/ in the format
@@ -45,7 +48,7 @@ one in the same format. No route writes to published/.
 
 Usage
 -----
-  python run.py reproduce                         # full run, about a minute and a half
+  python run.py reproduce                         # full paper and SI, no optimisation
   python run.py reproduce --quick                 # headline tables only, seconds
   python run.py reproduce --coefficients DIR      # another coefficient folder
   python run.py reproduce --refit --workers 32    # the full procedure (hours)
@@ -74,11 +77,11 @@ from pipeline import shared
 #: The steps of each route, in order. A second 01_load reads the coefficient
 #: folder the route has just fitted, so 08 and 06 score the fitted coefficients.
 ROUTES = {
-    "reproduce": ("01_load", "08_comparison_models", "06_tables_and_figures"),
+    "reproduce": ("01_load", "08_comparison_models", "06_tables_and_figures", "09_article_mixture", "10_printed_tables", "11_article_text_results"),
     "reproduce --refit": ("01_load", "02_fit_freshwater", "03_gamma_mode_test", "07_salt_validation",
-                          "05_compare", "01_load", "08_comparison_models", "06_tables_and_figures"),
+                          "05_compare", "01_load", "08_comparison_models", "06_tables_and_figures", "09_article_mixture", "10_printed_tables", "11_article_text_results"),
     "refit": ("01_load", "02_fit_freshwater", "04_fit_salt", "05_compare", "01_load",
-              "08_comparison_models", "06_tables_and_figures"),
+              "08_comparison_models", "06_tables_and_figures", "09_article_mixture", "10_printed_tables", "11_article_text_results"),
     "validate": ("01_load", "02_fit_freshwater", "03_gamma_mode_test", "03b_nc4h10_override_check",
                  "07_salt_validation"),
 }

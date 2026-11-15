@@ -316,6 +316,24 @@ def test_henry_constant_comparison():
         _same(scoring.henry_comparison(r["gas"])[cols[r["quantity"]]], r["value"])
 
 
+@pytest.mark.parametrize("table,gas,model,theirs,ours", [
+    ("table_4_freshwater_deviation", "H2", "wang_2026", 6.39, 5.79),
+    ("table_6_brine_deviation", "H2S", "burgoyne_nielsen_2027", 50.15, 7.68),
+])
+def test_r1_in_range_comparison_scores(table, gas, model, theirs, ours):
+    """Tables 4/6 second lines, within half their printed 0.01 percentage point."""
+    from aquasolx import scoring
+    from pipeline.article_ranges import scores
+    fresh = table == "table_4_freshwater_deviation"
+    medium = scoring.FRESH_WATER if fresh else scoring.NACL_BRINE
+    file = "freshwater_solubility.csv" if fresh else "brine_solubility.csv"
+    rows = [dict(r, m_NaCl_mol_per_kg=0.0) if fresh else r
+            for r in scoring.load_rows(file) if r["gas"] == gas and r["use"] == "fit"]
+    result = scores(gas, medium, model, scoring.point_deviations(gas, rows))
+    assert result[3] == pytest.approx(theirs, rel=0, abs=0.005)
+    assert result[4] == pytest.approx(ours, rel=0, abs=0.005)
+
+
 def test_sechenov_coefficients_h2(quick_run):
     """Table S4, H2: matched pairs and the mean |k_s| deviation of this work and two models."""
     from aquasolx import scoring

@@ -24,11 +24,11 @@ PUBLISHED = parameters.DEFAULT_COEFFICIENTS_DIR
 
 #: The step order of each route, as the paper's procedure runs them.
 EXPECTED_STEPS = {
-    "reproduce": ["01_load", "08_comparison_models", "06_tables_and_figures"],
+    "reproduce": ["01_load", "08_comparison_models", "06_tables_and_figures", "09_article_mixture", "10_printed_tables", "11_article_text_results"],
     "reproduce --refit": ["01_load", "02_fit_freshwater", "03_gamma_mode_test", "07_salt_validation", "05_compare",
-                          "01_load", "08_comparison_models", "06_tables_and_figures"],
+                          "01_load", "08_comparison_models", "06_tables_and_figures", "09_article_mixture", "10_printed_tables", "11_article_text_results"],
     "refit": ["01_load", "02_fit_freshwater", "04_fit_salt", "05_compare", "01_load", "08_comparison_models",
-              "06_tables_and_figures"],
+              "06_tables_and_figures", "09_article_mixture", "10_printed_tables", "11_article_text_results"],
     "validate": ["01_load", "02_fit_freshwater", "03_gamma_mode_test", "03b_nc4h10_override_check",
                  "07_salt_validation"],
 }

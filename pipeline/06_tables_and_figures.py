@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Write every computed number of the paper and its Supporting Information.
+Write single-gas result tables and data figures of the paper and SI.
 
 This step takes the data and coefficients of step 01 and the model scores of
 step 08, scores the remaining data points (validation data points, data
@@ -23,9 +23,9 @@ Method
    the data points of the medium), on the validation data points (inside the
    fitted range only for fresh water; extrapolated for NaCl brine and for the
    H2S data points above the fitted range, which are banded by temperature).
-4. Water content (Table S5): this work on the vapour root against every
+4. Water content (Table S6.1): this work on the vapour root against every
    water-content data point, AAD of 100 (y_calc / y_measured - 1).
-5. The lifted groups of aquasolx.scoring: other chloride salts (Table S8),
+5. The lifted groups of aquasolx.scoring: other chloride salts (Table S17.1),
    the vapour against the stable root (Section 2.1), the misses (Section 6.1).
 6. Text numbers: the pressure bands of H2, the Wiebe and Gaddy points, the
    n-C4H10 two-source pairs, the salting-out ratio of the held-out Aljeban et
@@ -38,24 +38,24 @@ Method
    shipped data, the adopted scores against this run's scores, the median and
    the pooled held-out score against the folds, and the selection rule
    below), and written in the paper's layout. Selection rule of the salt
-   shape: among the shapes the guard keeps, best = the lowest held-out score;
+   shape: among the shapes the guard and interval checks admit, best = the lowest held-out score;
    the shapes within best + band are eligible; the adopted shape is the
    eligible one with the lowest calibration AAD.
-8. k_ij band (SI Table S5, Section 4.5): k_ij is moved over
+8. k_ij band (SI Table S6.1, Section 4.5): k_ij is moved over
        k = k_ij (1 - w) ... k_ij (1 + w)   (grid_points values, plus k_ij)
    with the other fresh-water constants fixed, w from
    published/kij_sweep_width.csv; the AAD of the fresh-water calibration data
    points is computed at each k and its spread (max - min, percentage
    points) is reported per gas and as the largest over the gases.
 9. Cited literature values (published/literature_values.csv):
-   C2H6 (SI Table S3): the over-prediction implied by the two Sechenov
+   C2H6 (SI Table S15.2): the over-prediction implied by the two Sechenov
        constants alone, 100 (10^((k_series - k_smoothed) c) - 1) %, at the
        lowest and highest NaCl molality c of the validation series;
-   Note S1: the Ziabakhsh-Ganji and Kooi (2012) port against the paper's own
+   Note S2: the Ziabakhsh-Ganji and Kooi (2012) port against the paper's own
        Fig. 2a curve (largest |x_port / x_curve - 1|, and that value rounded
        up to one decimal as the printed bound) and Table 6 (mean of the
        printed deviations; AAD of the port, in mole fraction).
-10. Figures 2-8 and S1-S10 (pipeline/figures.py): the model curves and the
+10. Figures 2-8 and the ten revised SI figures (pipeline/figures.py): the model curves and the
    data points as drawn, written as data and drawn as PNG.
 
 Why one table per printed table?
@@ -80,6 +80,7 @@ Usage
 
 from __future__ import annotations
 
+import json
 import math
 import statistics
 import sys
@@ -113,7 +114,7 @@ MEDIUM_BRINE_FIT = "brine, calibration data points"
 MEDIUM_BRINE_VALIDATION = "brine, validation set"
 #: H2S data points above the fitted range, banded by temperature (K): (473.15, 543.15], (543.15, 623.15], above.
 H2S_BAND_EDGES_K = (473.15, 543.15, 623.15)
-#: The source whose data points the last column of Table S7 counts (every one, whether drummond_derived or not).
+#: The source whose data points the last column of Table S11.5 counts (every one, whether drummond_derived or not).
 DRUMMOND_SOURCE = "Drummond1981"
 #: Text numbers of the H2 fresh-water paragraph.
 H2_LOW_BAND_MPA = (0.0, 1.0)
@@ -140,7 +141,7 @@ LITERATURE_FILE = shared.PUBLISHED_DIR / "literature_values.csv"
 #: The shipped validation results must agree with this run's own numbers to this many percentage points.
 CHECK_PP = 1.0e-9
 GAMMA_WORD = {"zero": "fixed at 0", "fitted": "fitted"}
-#: C2H6 validation series whose Sechenov constant the compilation evaluator doubts (SI Table S3).
+#: C2H6 validation series whose Sechenov constant the compilation evaluator doubts (SI Table S15.2).
 SECHENOV_GAS, SECHENOV_SOURCE = "C2H6", "Czerski1962"
 SECHENOV_SERIES_ITEM = "Sechenov constant of the measurement series (Czerski and Czaplinski 1962)"
 SECHENOV_SMOOTHED_ITEM = "Sechenov constant, smoothed value of the evaluator"
@@ -374,7 +375,7 @@ def si_brine_series(ctx: dict, gas: str) -> tuple[list[str], list[list]]:
 
 
 def table_s3(ev: dict) -> tuple[list[str], list[list]]:
-    """Table S3: NaCl validation data points per gas and measurement series (and the gas's held-out set)."""
+    """Table S15.2: NaCl validation data points per gas and measurement series (and the gas's held-out set)."""
     rows = []
     for gas in GASES:
         v = ev["brine_validation"].get(gas)
@@ -398,7 +399,7 @@ def table_s3(ev: dict) -> tuple[list[str], list[list]]:
 
 
 def salting_out_ratio(ctx: dict, ev: dict) -> tuple[tuple, tuple]:
-    """Section 5.3 / Table S3: measured against predicted salting-out ratio of the held-out series.
+    """Section 5.3 / Table S15.2: measured against predicted salting-out ratio of the held-out series.
 
     At each pressure where the series measured both pure water and brine:
         ratio_measured  = mean m_brine / mean m_fresh   (the data)
@@ -443,7 +444,7 @@ def salting_out_ratio(ctx: dict, ev: dict) -> tuple[tuple, tuple]:
 
 
 def table_s5(ctx: dict, ev: dict) -> tuple[list[str], list[list]]:
-    """Table S5: water content per gas and source, this work on the vapour root."""
+    """Table S6.1: water content per gas and source, this work on the vapour root."""
     rows = []
     for gas in GASES:
         data = [r for r in ctx["data"]["water_content"] if r["gas"] == gas]
@@ -463,7 +464,7 @@ def table_s5(ctx: dict, ev: dict) -> tuple[list[str], list[list]]:
 
 
 def table_s6(ctx: dict, ev: dict) -> tuple[list[str], list[list]]:
-    """Table S6: fresh-water validation data points per source and series, inside the fitted range."""
+    """Table S15.1: fresh-water validation data points per source and series, inside the fitted range."""
     rows = []
     for gas in GASES:
         data = [r for r in ctx["data"]["freshwater"] if r["gas"] == gas and r["use"] == "validation"]
@@ -481,7 +482,7 @@ def table_s6(ctx: dict, ev: dict) -> tuple[list[str], list[list]]:
 
 
 def table_s7(ev: dict) -> tuple[list[str], list[list]]:
-    """Table S7: H2S data points set aside above the fitted range, by temperature band, extrapolated; the last column
+    """Table S11.5: H2S data points set aside above the fitted range, by temperature band, extrapolated; the last column
     counts the data points of Drummond (1981), by source key (not the drummond_derived mark)."""
     rows = []
     lo, mid, hi = H2S_BAND_EDGES_K
@@ -491,7 +492,7 @@ def table_s7(ev: dict) -> tuple[list[str], list[list]]:
         # stop on a missing or second Drummond source key: the count below would miss data points
         keys = {r["source"] for r in data if "drummond" in r["source"].lower()}
         if keys != {DRUMMOND_SOURCE}:
-            raise ValueError(f"Table S7 {medium}: Drummond source keys {sorted(keys)}, expected only {DRUMMOND_SOURCE}")
+            raise ValueError(f"Table S11.5 {medium}: Drummond source keys {sorted(keys)}, expected only {DRUMMOND_SOURCE}")
         for band in (1, 2, 3, "all"):
             sel = [(r, s) for r, s in zip(data, res) if band == "all" or band_of(r["T_K"]) == band]
             if not sel:
@@ -506,7 +507,7 @@ def table_s7(ev: dict) -> tuple[list[str], list[list]]:
 
 
 def table_s8(ev: dict) -> tuple[list[str], list[list]]:
-    """Table S8: other chloride salts (prediction with the NaCl-fitted terms)."""
+    """Table S17.1: other chloride salts (prediction with the NaCl-fitted terms)."""
     rows = []
     for c in ev["other_salt"]["cells"]:
         refused = c["refused"][0] if c["refused"] else None
@@ -525,9 +526,13 @@ def table_s8(ev: dict) -> tuple[list[str], list[list]]:
 # =============================================================================
 
 def table_4_6(ctx: dict, medium: str) -> tuple[list[str], list[list]]:
+    from pipeline.article_ranges import scores
     rows = [[r["gas"], r["model"], r["model_key"], r["points"], r["scored"], r["aad_pct"], r["bias_pct"]]
+            + scores(r["gas"], medium, r["model_key"], ctx["calibration"][r["gas"]][medium])
             for r in ctx["deviation_table"] if r["medium"] == medium]
-    return ["Gas", "Model", "Model key", "Calibration data points", "Points scored", "AAD (%)", "Bias (%)"], rows
+    return ["Gas", "Model", "Model key", "Calibration data points", "Points scored", "AAD (%)", "Bias (%)",
+            "In-range basis", "In-range data points", "In-range points scored", "In-range model AARD (%)",
+            "This work on the same in-range points AARD (%)"], rows
 
 
 def table_s2(ctx: dict) -> tuple[tuple, tuple]:
@@ -541,7 +546,7 @@ def table_s2(ctx: dict) -> tuple[tuple, tuple]:
         grid += [[gas, T, a, b, d] for T, a, b, d in zip(h["T_K"], h["model_Pa"], h["compilation_Pa"], h["dev_pct"])]
     return ((["Gas", "Grid temperatures", "Mean signed deviation (%)", "Mean absolute deviation (%)",
               "Largest absolute deviation (%)"], summary),
-            (["Gas", "T (K)", "Henry constant, this work (Pa)", "Henry constant, Fernandez-Prini et al. 2003 (Pa)",
+            (["Gas", "T (K)", "Henry constant, this work (Pa)", "Henry constant, reference (Pa)",
               "Deviation (%)"], grid))
 
 
@@ -557,7 +562,7 @@ def table_s4(ctx: dict, labels: dict, not_in_paper: tuple) -> tuple[list[str], l
             rows.append([gas, s["n_pairs"], labels.get(name, name), name, m["n_scored"], m["mean_abs_dev"],
                          "no" if name in not_in_paper else "yes"])
     return (["Gas", "Matched pairs", "Model", "Model key", "Pairs scored", "Mean absolute deviation (kg/mol)",
-             "In the paper's Table S4"], rows)
+             "In the paper's Table S16.1"], rows)
 
 
 def section_6_1(ctx: dict) -> dict:
@@ -747,9 +752,27 @@ def _salt_shapes(ctx: dict, gas: str, loco: list[dict], contest: list[dict], sel
         folds_of[x["shape"]] = fl
         cal = aad_cal if x["adopted"] == "yes" else _f(x, "calibration_AAD_pct")
         lines.append([int(x["shape"]), n_cal, cal, _f(x, "held_out_score_pct"), len(fl), x["excluded_by_guard"],
+                      x["excluded_by_interval"],
                       x["adopted"]])
+    # Re-apply interval admission to this run's pair, mode and calibration states.
+    from aquasolx import fitting, intervals
+    cs = ctx["coefficients"]
+    gas_c, water_c = cs.components[gas], cs.components[parameters.WATER]
+    points = fitting.salt_points(gas, gas_c, water_c, cs.freshwater[gas], ctx.get("data_dir"))
+    records = json.loads((VALIDATION_DIR / "salt_intervals.json").read_text(encoding="utf-8"))[gas]
+    for x in shapes:
+        saved = records[x["shape"]]
+        ok, reason = intervals.admission(saved["intervals"], intervals.entry_for(int(x["shape"]), saved["coefficients"]),
+                       freshwater_pair=cs.freshwater[gas], gamma_mode=cs.Gamma_mode[gas],
+                       rowset_sha256=intervals.rowset_key(points))
+        if ok != (x["excluded_by_interval"] == "no"):
+            _mismatch(f"{gas}, shape {x['shape']}: interval admission differs: {reason}")
+        if x["adopted"] == "yes":
+            for family in ("lambda", "zeta"):
+                if list(getattr(cs.salt[gas], family + "_c")) != saved["coefficients"][family + "_c"]:
+                    _mismatch(f"{gas}: interval coefficients differ from the adopted salt coefficients")
     # the selection rule, re-applied to the shipped scores
-    kept = [x for x in shapes if x["excluded_by_guard"] == "no"]
+    kept = [x for x in shapes if x["excluded_by_guard"] == "no" and x["excluded_by_interval"] == "no"]
     best = min(_f(x, "held_out_score_pct") for x in kept)
     cutoff = best + _f(sel, "selection_band_pp")
     eligible = [x for x in kept if _f(x, "held_out_score_pct") <= cutoff]
@@ -790,6 +813,7 @@ def validation_results(ctx: dict) -> dict:
         salt = _salt_shapes(ctx, gas, loco, contest, selection[gas])
         tables[f"{p}_salt_shapes"] = (["Shape", "Calibration data points", "Calibration AAD (%)",
                                        "Held-out score (%)", "Measurement series", "Excluded by the guard",
+                                       "Excluded by the interval check",
                                        "Adopted"], salt["shapes"])
         tables[f"{p}_salt_leave_one_series_out"] = (["Measurement series", "Source", "Shares a fresh-water source",
                                                      "Held-out data points", "Held-out AAD (%)"], salt["loco"])
@@ -859,7 +883,7 @@ def kij_band_row(ctx: dict, gas: str, sweep: list[tuple]) -> list:
 
 
 def table_kij_band(ctx: dict, ev: dict) -> tuple[list[str], list[list]]:
-    """SI Table S5 note and Section 4.5: the k_ij band of each gas and how far the fresh-water AAD moves over it."""
+    """SI Table S6.1 note and Section 4.5: the k_ij band of each gas and how far the fresh-water AAD moves over it."""
     rows = [kij_band_row(ctx, gas, ev["kij"][gas]) for gas in GASES]
     rows.append(["largest over the gases"] + [None] * 8 + [max(r[-1] for r in rows)])
     return KIJ_BAND_HEADER, rows
@@ -873,7 +897,7 @@ def _literature(item: str) -> list[dict]:
 
 
 def c2h6_sechenov_excess(ctx: dict) -> tuple[list[str], list[list]]:
-    """SI Table S3, C2H6: the over-prediction the two Sechenov constants alone imply, at the lowest and highest
+    """SI Table S15.2, C2H6: the over-prediction the two Sechenov constants alone imply, at the lowest and highest
     NaCl molality of the validation series."""
     (k_series,), (k_smoothed,) = ([_f(r, "value") for r in _literature(i)]
                                   for i in (SECHENOV_SERIES_ITEM, SECHENOV_SMOOTHED_ITEM))
@@ -945,8 +969,37 @@ def write_all(ctx: dict, ev: dict | None, out: Path) -> dict:
         else:
             print("Validation results not written: published/validation/ holds the results of the published "
                   "coefficients, not of the coefficient folder given.")
+    # Map stable helper keys to the revised Supporting Information table and
+    # section numbers so output filenames match the printed paper.
+    r1_names = {
+        "table_S2_henry_constants": "table_S5.1_henry_constants",
+        "table_S2_henry_constants_by_temperature": "table_S5.1_henry_constants_by_temperature",
+        "table_S3_NaCl_validation": "table_S15.2_NaCl_validation",
+        "table_S3_salting_out_ratio": "table_S15.2_salting_out_ratio",
+        "table_S3_salting_out_ratio_by_pressure": "table_S15.2_salting_out_ratio_by_pressure",
+        "table_S4_sechenov": "table_S16.1_sechenov",
+        "table_S5_water_content": "table_S6.1_water_content",
+        "table_S6_freshwater_validation": "table_S15.1_freshwater_validation",
+        "table_S7_h2s_above_range": "table_S11.5_h2s_above_range",
+        "table_S8_other_chloride_salts": "table_S17.1_other_chloride_salts",
+        "table_S5_kij_band": "table_S6.1_kij_band",
+        "table_S3_c2h6_sechenov_excess": "table_S15.2_c2h6_sechenov_excess",
+        "si_S8_n-C4H10_two_source_pairs": "si_S14_n-C4H10_two_source_pairs",
+    }
+    for gas, old_part in SI_PART.items():
+        new_part = f"S{int(old_part[1:]) + 6}"
+        for stem in tables:
+            prefix = f"si_{old_part}_{gas}_"
+            if stem.startswith(prefix):
+                suffix = stem.removeprefix(prefix)
+                number = {'deviation_by_source':1, 'five_fold':3 if gas=='n-C4H10' else 2,
+                          'salt_shapes':4 if gas=='n-C4H10' else 3,
+                          'salt_leave_one_series_out':5 if gas=='n-C4H10' else 4,
+                          'brine_series':5 if gas=='n-C4H10' else 4,
+                          'two_source_pairs':2}[suffix]
+                r1_names[stem] = f"table_{new_part}.{number}_{gas}_{suffix}"
     for stem, (head, rows) in tables.items():
-        shared.write_table(out / "tables" / f"{stem}.csv", head, rows)
+        shared.write_table(out / "tables" / f"{r1_names.get(stem, stem)}.csv", head, rows)
     return tables
 
 
@@ -982,6 +1035,7 @@ def run(ctx: dict) -> dict:
     (out / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     ctx["tables"] = tables
+    ctx["evaluated"] = ev
     return ctx
 
 

@@ -4,28 +4,13 @@ Fitting the model to the measured data
 
 Scope: the two fits behind the published coefficients.
 
-1. The fresh-water fit of one gas (Henry constant eta, tau, beta, Gamma and
-   the Peng-Robinson interaction parameter k_ij), a five-step fit that
-   alternates between the two kinds of fresh-water data:
-       step 1  k_ij from the water content of the gas-rich phase, with B = 0
-               (the water content alone, before any Henry constant exists)
-       step 2  Henry constant from the gas solubility, k_ij of step 1 fixed
-       step 3  k_ij from the water content, Henry constant of step 2 fixed
-       step 4  Henry constant from the gas solubility, k_ij of step 3 fixed
-       step 5  k_ij from the water content, Henry constant of step 4 fixed
-   The fitted pair is (Henry constant of step 4, k_ij of step 3). Step 5 is a
-   check: the pair is accepted only if refitting k_ij once more moves the
-   predictions by less than set limits (the settling check below), and only
-   if the water-content fixed point of the model is well behaved at every
-   solubility data point with that pair (the fixed-point check below).
-   Each step runs from the same 52 fixed starting points: four anchors and
-   48 points of an unscrambled Sobol sequence, in scaled coordinates
-   z = -1..1 across each parameter's bounds. Each start stops after a set
-   number of evaluations (START_EVALUATION_LIMITS), the same on every
-   computer. A step is accepted only if a
-   second start lands on the best start's point (the agreement rule).
-   Gamma mode "zero" fits eta, tau, beta with Gamma = 0; mode "fitted" fits
-   all four.
+1. The fresh-water fit alternates a Henry fit (even steps) and a water-content
+   interaction-parameter audit (odd steps), following the initial water-only
+   step. From round 2 the pair H[r], K[r-1] must pass all settling checks.
+   Continue until it passes or the 12-round / 25-step cap is reached. The
+   final audit K[r] is recorded but never installed. The accepted pair must
+   also pass the water-content fixed-point check. Each step uses the same
+   52 fixed starts and agreement rule; the evaluation limit is 400 per start.
 
 2. The salt fit of one gas: the coefficients of the salt term
        ln gamma_g = 2 lambda_g m + zeta_g m^2,
@@ -50,7 +35,7 @@ from them.
 
 References:
     Ziabakhsh-Ganji, Z., Kooi, H., 2012. Int. J. Greenh. Gas Control 11, 21-34
-        (the model this work extends, and the terms of salt shape 5).
+        (the model this work extends).
     Akinfiev, N.N., Diamond, L.W., 2003. Geochim. Cosmochim. Acta 67, 613-629
         (the Henry-constant equation).
 """
@@ -109,7 +94,9 @@ N_FRESHWATER_STARTS = 52
 #: Every start the paper's fits finished made at most 335 evaluations, so 400
 #: stops only one slow starting guess for CO2 (Gamma zero, start 14, steps 2
 #: and 4), which the paper's fits stopped after 900 s and which never wins.
-START_EVALUATION_LIMITS = {1: 400, 2: 400, 3: 400, 4: 400, 5: 400}
+MAX_FRESHWATER_ROUNDS = 12
+MAX_FRESHWATER_STEPS = 1 + 2 * MAX_FRESHWATER_ROUNDS
+START_EVALUATION_LIMITS = {step: 400 for step in range(1, MAX_FRESHWATER_STEPS + 1)}
 #: Residual given to a fresh-water data point the model cannot solve.
 FAILED_POINT_RESIDUAL = 50.0
 
@@ -269,10 +256,10 @@ def step_residuals(step: int, theta: Sequence[float], fixed: Sequence[float],
                    gas: eos.Component, water: eos.Component,
                    solubility_points: Sequence[tuple], water_points: Sequence[tuple], *,
                    water_terms_cache: dict | None = None) -> np.ndarray:
-    """Residuals of one step of the five-step fit at the parameters ``theta``.
+    """Residuals of one step of the alternating fit at the parameters ``theta``.
 
     Args:
-        step: 1..5.
+        step: 1..25 (bounded by MAX_FRESHWATER_STEPS).
         theta: the step's free parameters (k_ij for steps 1, 3, 5; eta, tau,
             beta and, in Gamma mode "fitted", Gamma for steps 2 and 4).
         fixed: the values held fixed (none for step 1; k_ij for steps 2 and 4;
@@ -285,17 +272,19 @@ def step_residuals(step: int, theta: Sequence[float], fixed: Sequence[float],
     Returns:
         the residual vector.
     """
+    if not 1 <= step <= MAX_FRESHWATER_STEPS:
+        raise ValueError(f"step must be in 1..{MAX_FRESHWATER_STEPS}; got {step!r}")
     theta = tuple(map(float, theta))
     cache = water_terms_cache
     if step == 1:
         constants = fw.FreshwaterConstants(0.0, 0.0, 0.0, 0.0, theta[0])
         return water_content_residuals(gas, water, constants, water_points, fixed_B=0.0,
                                        water_terms_cache=cache)
-    if step in (2, 4):
+    if step % 2 == 0:
         henry = theta + (0.0,) if len(theta) == 3 else theta
         constants = fw.FreshwaterConstants(*henry, float(fixed[0]))
         return solubility_residuals(gas, water, constants, solubility_points, water_terms_cache=cache)
-    if step in (3, 5):
+    if step > 1 and step % 2 == 1:
         constants = fw.FreshwaterConstants(*map(float, fixed), theta[0])
         return water_content_residuals(gas, water, constants, water_points, water_terms_cache=cache)
     raise ValueError(f"step must be one of [1, 2, 3, 4, 5]; got {step!r}")
@@ -478,7 +467,7 @@ def fit_step(step: int, names: Sequence[str], lower: Sequence[float], upper: Seq
     """Fit one step from the 52 fixed starts and apply the agreement rule.
 
     Args:
-        step: 1..5.
+        step: 1..25 (bounded by MAX_FRESHWATER_STEPS).
         names: the free parameters' names.
         lower, upper: their bounds.
         fixed: the fixed values (see step_residuals).
@@ -740,7 +729,7 @@ def _without_predictions(summary: dict) -> dict:
 
 
 # =============================================================================
-# The five-step fresh-water fit
+# The settle-until-pass fresh-water fit
 # =============================================================================
 
 def freshwater_points(gas: str, data_dir=None) -> tuple[list[tuple], list[tuple]]:
@@ -761,7 +750,7 @@ def freshwater_points(gas: str, data_dir=None) -> tuple[list[tuple], list[tuple]
              for r in scoring.load_rows("water_content.csv", data_dir)
              if r["gas"] == gas and r["use"] == "fit"]
     if not water:
-        raise FitError(f"{gas}: no water-content fit data; the five-step fit needs them")
+        raise FitError(f"{gas}: no water-content fit data; the alternating fit needs them")
     outside = [p for p in solubility + water
                if p[0] > scoring.CALIBRATION_T_MAX_K or p[1] / scoring.PA_PER_MPA > scoring.CALIBRATION_P_MAX_MPA]
     if outside:
@@ -771,7 +760,7 @@ def freshwater_points(gas: str, data_dir=None) -> tuple[list[tuple], list[tuple]
 
 def fit_freshwater(gas: str, gamma_mode: str, coefficients_dir=None, data_dir=None, workers: int = 1,
                    progress: Callable[[str], None] | None = None) -> dict:
-    """The five-step fresh-water fit of one gas in one Gamma mode.
+    """The settle-until-pass fresh-water fit of one gas in one Gamma mode.
 
     Args:
         gas: one of parameters.GASES.
@@ -783,7 +772,7 @@ def fit_freshwater(gas: str, gamma_mode: str, coefficients_dir=None, data_dir=No
 
     Returns:
         {"gas", "Gamma_mode", "constants" (eta, tau, beta, Gamma, kij),
-         "steps" (five step records), "step5_kij", "fixed_point_check",
+         "steps" (all completed step records), "step5_kij", "fixed_point_check",
          "settling_check", "settled", "solubility", "water_content",
          "n_solubility_points", "n_water_content_points"}.
         "settled" is False when the settling check fails; the constants are
@@ -816,36 +805,44 @@ def fit_freshwater(gas: str, gamma_mode: str, coefficients_dir=None, data_dir=No
         say(f"{gas} Gamma {gamma_mode}: step {step} done")
         return record
 
-    step1 = run(1, ("kij",), KIJ_LOWER, KIJ_UPPER)
-    kij1 = step1["best"]["values"]["kij"]
-    step2 = run(2, henry_names, henry_lower, henry_upper, (kij1,))
-    henry2 = henry_of(step2)
-    step3 = run(3, ("kij",), KIJ_LOWER, KIJ_UPPER, henry2)
-    kij3 = step3["best"]["values"]["kij"]
-    step4 = run(4, henry_names, henry_lower, henry_upper, (kij3,))
-    henry4 = henry_of(step4)
-    fitted = fw.FreshwaterConstants(*henry4, kij3)
-
-    fixed_point = fixed_point_check(gas_c, water_c, fitted, sol, water_terms_cache=cache)
-    if not fixed_point["passed"]:
-        raise FitError(f"{gas} Gamma {gamma_mode}: fixed-point check failed at "
-                       f"{fixed_point['n_failed']} of {fixed_point['n_points']} data points")
-
-    step5 = run(5, ("kij",), KIJ_LOWER, KIJ_UPPER, henry4)
-    kij5 = step5["best"]["values"]["kij"]
-
-    sol2 = solubility_summary(gas_c, water_c, fw.FreshwaterConstants(*henry2, kij1), sol, water_terms_cache=cache)
-    sol4 = solubility_summary(gas_c, water_c, fitted, sol, water_terms_cache=cache)
-    wat3 = water_content_summary(gas_c, water_c, fitted, wat, water_terms_cache=cache)
-    wat5 = water_content_summary(gas_c, water_c, fw.FreshwaterConstants(*henry4, kij5), wat,
-                                 water_terms_cache=cache)
-    any_failed = any(s["failed_points"] for s in (sol2, sol4, wat3, wat5))
-    settling = settling_check(kij3, kij5, sol2, sol4, wat3, wat5, any_failed)
+    steps = [run(1, ("kij",), KIJ_LOWER, KIJ_UPPER)]
+    K = [steps[0]["best"]["values"]["kij"]]
+    H = [None]
+    rounds = []
+    for r in range(1, MAX_FRESHWATER_ROUNDS + 1):
+        hs = run(2 * r, henry_names, henry_lower, henry_upper, (K[r - 1],))
+        H.append(henry_of(hs))
+        ks = run(2 * r + 1, ("kij",), KIJ_LOWER, KIJ_UPPER, H[r])
+        K.append(ks["best"]["values"]["kij"])
+        steps.extend((hs, ks))
+        if r < 2:
+            continue
+        fitted = fw.FreshwaterConstants(*H[r], K[r - 1])
+        sol2 = solubility_summary(gas_c, water_c, fw.FreshwaterConstants(*H[r-1], K[r-2]),
+                                 sol, water_terms_cache=cache)
+        sol4 = solubility_summary(gas_c, water_c, fitted, sol, water_terms_cache=cache)
+        wat3 = water_content_summary(gas_c, water_c, fitted, wat, water_terms_cache=cache)
+        wat5 = water_content_summary(gas_c, water_c, fw.FreshwaterConstants(*H[r], K[r]),
+                                    wat, water_terms_cache=cache)
+        any_failed = any(s["failed_points"] for s in (sol2, sol4, wat3, wat5))
+        settling = settling_check(K[r-1], K[r], sol2, sol4, wat3, wat5, any_failed)
+        rounds.append(dict(round=r, candidate=list(fitted), audit_kij=K[r], **settling))
+        if settling["passed"]:
+            break
+    fixed_point = None
+    if settling["passed"]:
+        fixed_point = fixed_point_check(gas_c, water_c, fitted, sol, water_terms_cache=cache)
+        if not fixed_point["passed"]:
+            raise FitError(f"{gas} Gamma {gamma_mode}: fixed-point check failed at "
+                           f"{fixed_point['n_failed']} of {fixed_point['n_points']} data points")
     return {
         "gas": gas, "Gamma_mode": gamma_mode,
         "constants": dict(zip(HENRY_NAMES + ("kij",), map(float, fitted), strict=True)),
-        "steps": [step1, step2, step3, step4, step5],
-        "step5_kij": kij5,
+        "steps": steps, "step5_kij": K[2],
+        "final_audit": {"round": r, "step": 2*r+1, "kij_not_installed": K[r]},
+        "source_steps": {"henry": 2*r, "kij": 2*r-1},
+        "settle_loop": {"rounds_run": r, "steps_run": len(steps), "max_rounds": MAX_FRESHWATER_ROUNDS,
+                        "cap_reached": not settling["passed"], "rounds": rounds},
         "fixed_point_check": fixed_point,
         "settling_check": settling, "settled": settling["passed"],
         "solubility": _without_predictions(sol4), "water_content": _without_predictions(wat3),
@@ -860,10 +857,10 @@ def fit_freshwater(gas: str, gamma_mode: str, coefficients_dir=None, data_dir=No
 def salt_shapes(gas: str) -> dict[int, tuple[tuple, tuple]]:
     """The salt shapes fitted for one gas: shape -> (free lambda terms, free zeta terms).
 
-    Shapes 1-4 are shared (zero-based indices of c1..c10). Shape 5 holds the
-    terms Ziabakhsh-Ganji and Kooi (2012) use for the gas (CO2, CH4, N2, H2S
-    only), read from their printed coefficients. C2H6, C3H8 and n-C4H10 stop
-    at shape 3 (salt-water data near 1 atm only).
+    Shapes 1-4 use zero-based indices of c1..c10. Shape 5 is 3Z:
+    lambda = c1 + c2 T + c3/T, zeta = 0. The printed base-model form is
+    dropped. C2H6, C3H8 and n-C4H10 omit shape 4 because their salt data
+    are near atmospheric pressure. Registered order is 1, 2, 5, 3, 4.
 
     Args:
         gas: one of parameters.GASES.
@@ -872,13 +869,11 @@ def salt_shapes(gas: str) -> dict[int, tuple[tuple, tuple]]:
         dict in shape order.
     """
     gas = parameters.gas_name(gas)
-    shapes = dict(_SHAPES_1_TO_4)
-    printed = zg2012.PRINTED.get(gas.lower())
-    if printed is not None:
-        shapes[5] = (tuple(i for i, c in enumerate(printed["lam"]) if c != 0.0),
-                     tuple(i for i, c in enumerate(printed["zeta"]) if c != 0.0))
-    if gas in LOW_PRESSURE_SALT_GASES:
-        shapes = {k: v for k, v in shapes.items() if k <= LOW_PRESSURE_MAX_SHAPE}
+    # Registered contest order is parameter count, then the original rung number.
+    shapes = {1: _SHAPES_1_TO_4[1], 2: _SHAPES_1_TO_4[2], 5: ((0, 1, 2), ()),
+              3: _SHAPES_1_TO_4[3]}
+    if gas not in LOW_PRESSURE_SALT_GASES:
+        shapes[4] = _SHAPES_1_TO_4[4]
     return shapes
 
 

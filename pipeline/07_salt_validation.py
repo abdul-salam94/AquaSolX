@@ -1,61 +1,13 @@
 #!/usr/bin/env python3
-"""
-Choose the salt shape of each gas by leaving out one measurement series at a time.
+"""Select salt shapes by the article's A-9 contest.
 
-This step fits every salt shape of each gas (paper Section 3.3) to the
-NaCl-brine calibration data, scores each shape on data it was not fitted to
-(each measurement series left out in turn), picks the shape by the paper's
-rule, applies the extrapolation guards of C2H6, C3H8 and n-C4H10, re-scores
-the pick and re-selects among the shapes the guards keep. It writes the
-results in the format of published/validation/ to output/validation/, prints
-how far they are from the published ones, and writes the chosen shape's
-coefficients into the refit coefficient folder output/coefficients/
-(published/ is never written).
-
-Method
-------
-1. Fits: for each shape, the salt term is fitted to all calibration data
-   (calibration AAD) and, for each measurement series, to the other series;
-   every fit runs from the same starts (the coefficient folder's salt
-   coefficients on that shape, then seeded random starts, 10 in total by
-   default), with the folder's fresh-water constants held fixed.
-2. Held-out score of a shape: the AAD pooled over the left-out data points
-   of the series scored (every series for C2H6, C3H8, n-C4H10 and for a gas
-   with fewer than two series without same-lab overlap; otherwise the series
-   with no same-lab overlap). A shape whose fit cannot predict a left-out
-   point has no score and does not compete.
-3. Contest: among the shapes within 0.5 percentage points of the best
-   held-out score, the lowest calibration AAD (ties to the smaller shape).
-4. Guards (C2H6, C3H8, n-C4H10 only): lambda_g >= 0 up to 473.15 K and
-   100 MPa, and ln gamma_g not rising with temperature above the data (up to
-   473.15 K; 373.15 K for C2H6); the contest's shape is lowered by one while
-   it fails. Re-score: the held-out score of that shape, recomputed from its
-   scored points. Re-selection: the contest rule over the shapes that pass
-   both guards; C2H6 shape 3 is kept by the one written exception (a rise of
-   at most 0.00274738 at 371.9 -> 373.15 K, 0.139922 MPa, 6 mol/kg).
-
-Why leave out whole series?
----------------------------
-More flexible shapes always fit the calibration data better. Predicting a
-whole laboratory's series that the fit has not seen shows whether the extra
-terms describe salting-out or the scatter of particular data sets; the band
-then prefers the simpler shape when the held-out scores are close.
-
-Inputs / Outputs
-----------------
-Reads : data/brine_solubility.csv, the coefficient folder (default:
-        output/coefficients/ if present, else published/),
-        published/validation/salt_*.csv (for the gaps)
-Writes: output/validation/salt_leave_one_series_out.csv,
-        salt_shape_contest.csv, salt_shape_selection.csv,
-        salt_guard_breach.csv, salt_validation.json, salt_validation.txt;
-        the chosen shapes into output/coefficients/
-
-Usage
------
-  python pipeline/07_salt_validation.py                    # every gas, every shape
-  python pipeline/07_salt_validation.py --gas H2 --starts 3  # quick: one gas, fewer starts
-  python pipeline/07_salt_validation.py --workers 32
+Fit shapes 1, 2, 5 (3Z), 3 and 4; the heavy gases omit 4. Score whole
+measurement series left out in turn. Before selection, require the physical
+screens and every active coefficient's conditional 95% interval to exclude
+zero. Among admitted shapes within 0.5 pp of the best held-out score, take
+the lowest calibration AAD (exact ties: parameter count, registered order).
+Re-score the chosen shape and write its coefficients, contest CSVs and
+candidate-specific interval records to output/ only.
 """
 
 from __future__ import annotations
@@ -87,7 +39,7 @@ TABLES = {
     "salt_leave_one_series_out.csv": (["gas", "shape", "series_held_out", "same_lab_overlap", "held_out_points",
                                        "held_out_AAD_pct"], ["gas", "shape", "series_held_out"]),
     "salt_shape_contest.csv": (["gas", "shape", "calibration_AAD_pct", "held_out_score_pct", "measurement_series",
-                                "series_with_same_lab_overlap", "points_scored", "excluded_by_guard", "adopted"],
+                                "series_with_same_lab_overlap", "points_scored", "excluded_by_guard", "excluded_by_interval", "adopted"],
                                ["gas", "shape"]),
     "salt_shape_selection.csv": (["gas", "adopted_shape", "series_scored", "best_held_out_score_pct",
                                   "selection_band_pp", "cutoff_pct", "shapes_inside_band"], ["gas"]),
@@ -129,7 +81,8 @@ def table_rows(results: dict) -> dict:
                     [gas, shape, f["series"], f["same_lab_overlap"], f["n_points"], f["held_out_aad_pct"]])
             rows["salt_shape_contest.csv"].append(
                 [gas, shape, e["calibration_aad_pct"], e["held_out_score_pct"], e["n_series"], e["n_overlap_series"],
-                 e["n_points_scored"], shape in final["excluded_by_guard"], shape == choice["shape"]])
+                 e["n_points_scored"], shape in final["excluded_by_guard"],
+                 not final["interval_admission"][shape]["admitted"], shape == choice["shape"]])
         sel = final["selection"]
         rows["salt_shape_selection.csv"].append(
             [gas, choice["shape"], contest["scope"], sel["best_held_out_score_pct"], sel["band_pp"], sel["cutoff_pct"],
@@ -190,6 +143,13 @@ def run(ctx: dict) -> dict:
     val_dir = out / VALIDATION_SUBDIR
     for name, rows in table_rows(results).items():
         shared.write_table(val_dir / name, TABLES[name][0], rows)
+    interval_records = {gas: {str(shape): {
+        "coefficients": {key: entry[key] for key in ("lambda_c", "zeta_c")},
+        "intervals": entry["intervals"],
+        "held_out_score_pct": entry["held_out_score_pct"],
+        "calibration_aad_pct": entry["calibration_aad_pct"]}
+        for shape, entry in result["contest"]["shapes"].items()} for gas, result in results.items()}
+    (val_dir / "salt_intervals.json").write_text(json.dumps(interval_records, indent=2) + "\n", encoding="utf-8")
     (val_dir / "salt_validation.json").write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
     lines = [f"Salt validation, {n_starts} starts per fit, {workers} worker processes"]
     lines += shared.aligned(["gas", "scope", "contest", "after guards", "re-selected", "held-out %", "calibration %"],

@@ -531,14 +531,14 @@ def test_figure_box_isotherms_and_grids():
 
 
 def test_figure_source_cap_and_salinity_groups():
-    """At most four series per panel (the H2 benchmark first); salinity groups at least 0.5 mol/kg apart."""
+    """At most four original sources per panel (H2 benchmarks first); salinity groups stay separated."""
     from pipeline import figures
     def p(row, unit, m=0.0):
         return figures.Point(row, unit.split("/")[0], unit, 300.0, 1.0, m, 0.01)
     pts = [p(i, u) for i, u in enumerate(["X/X-a"] * 5 + ["Y/Y-a"] * 4 + ["Z/Z-a"] * 3 + ["W/W-a"] * 2
-                                         + ["Wiebe1934/Wiebe1934-a"])]
+                                         + ["wiebegaddy1934_water"])]
     shown, kept = figures.panel_sources("H2", pts)
-    assert kept == ["Wiebe1934/Wiebe1934-a", "X/X-a", "Y/Y-a", "Z/Z-a"] and len(shown) == 13
+    assert kept == ["wiebegaddy1934_water", "X/X-a", "Y/Y-a", "Z/Z-a"] and len(shown) == 13
     groups, group_of = figures.merged_groups([p(i, "S/S-a", m) for i, m in enumerate([1.0, 1.02, 1.1, 2.0, 2.2])])
     assert [round(g[1], 6) for g in groups] == [round((1.0 + 1.02 + 1.1) / 3, 6), 2.1] and set(group_of.values()) == {0, 1}
 

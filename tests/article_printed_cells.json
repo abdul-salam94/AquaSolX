@@ -1,0 +1,1073 @@
+[
+  {
+    "label": "Table 1",
+    "file": "table_1_printed.csv",
+    "cells": [
+      {
+        "row": 20,
+        "column": 3,
+        "expected": "273-473"
+      },
+      {
+        "row": 20,
+        "column": 4,
+        "expected": "0.00712-100"
+      },
+      {
+        "row": 20,
+        "column": 5,
+        "expected": "NaCl 0.001-6.28<sup>c</sup>"
+      }
+    ]
+  },
+  {
+    "label": "Table 2",
+    "file": "table_2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "25"
+      },
+      {
+        "row": 4,
+        "column": 5,
+        "expected": "39"
+      },
+      {
+        "row": 8,
+        "column": 8,
+        "expected": "758 (17)"
+      }
+    ]
+  },
+  {
+    "label": "Table 3",
+    "file": "table_3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "0.523910"
+      },
+      {
+        "row": 4,
+        "column": 1,
+        "expected": "0.182564"
+      },
+      {
+        "row": 7,
+        "column": 5,
+        "expected": "0.458821"
+      }
+    ]
+  },
+  {
+    "label": "Table 4",
+    "file": "table_4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "5.80"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "expected": "6.22<br><small>in range, 461 points: 6.06 (ours 3.56)</small>"
+      },
+      {
+        "row": 7,
+        "column": 4,
+        "expected": "34.49<br><small>in range, 228 points: 34.49 (ours 11.04)</small>"
+      }
+    ]
+  },
+  {
+    "label": "Table 5",
+    "file": "table_5_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "1"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "expected": "0.000439"
+      },
+      {
+        "row": 11,
+        "column": 9,
+        "expected": "-0.045778"
+      }
+    ]
+  },
+  {
+    "label": "Table 6",
+    "file": "table_6_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "7.81"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "expected": "7.13<br><small>in range, 156 points: 6.29 (ours 2.41)</small>"
+      },
+      {
+        "row": 7,
+        "column": 4,
+        "expected": "32.48<br><small>in range, 12 points: 46.11 (ours 5.01)</small>"
+      }
+    ]
+  },
+  {
+    "label": "Table 7",
+    "file": "table_7_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 4,
+        "expected": "3.56 (752)"
+      },
+      {
+        "row": 7,
+        "column": 4,
+        "expected": "7.18 (777)"
+      },
+      {
+        "row": 13,
+        "column": 4,
+        "expected": "4.43 (272)"
+      }
+    ]
+  },
+  {
+    "label": "Table 8",
+    "file": "table_8_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 5,
+        "expected": "26 / 3.90"
+      },
+      {
+        "row": 9,
+        "column": 6,
+        "expected": "0 / n/a"
+      },
+      {
+        "row": 18,
+        "column": 7,
+        "expected": "23 / 12.32"
+      }
+    ]
+  },
+  {
+    "label": "Table S7.1",
+    "file": "table_S7.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "16"
+      },
+      {
+        "row": 16,
+        "column": 4,
+        "expected": "1.40"
+      },
+      {
+        "row": 32,
+        "column": 5,
+        "expected": "-4.09"
+      }
+    ]
+  },
+  {
+    "label": "Table S7.2",
+    "file": "table_S7.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "expected": "49"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "9.10"
+      }
+    ]
+  },
+  {
+    "label": "Table S7.3",
+    "file": "table_S7.3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "expected": "7.37"
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "expected": "10.89"
+      }
+    ]
+  },
+  {
+    "label": "Table S7.4",
+    "file": "table_S7.4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "30"
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "expected": "10"
+      },
+      {
+        "row": 5,
+        "column": 3,
+        "expected": "13.21"
+      }
+    ]
+  },
+  {
+    "label": "Table S8.1",
+    "file": "table_S8.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "4"
+      },
+      {
+        "row": 35,
+        "column": 4,
+        "expected": "2.78"
+      },
+      {
+        "row": 70,
+        "column": 5,
+        "expected": "-29.84"
+      }
+    ]
+  },
+  {
+    "label": "Table S8.2",
+    "file": "table_S8.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "expected": "165"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "6.82"
+      }
+    ]
+  },
+  {
+    "label": "Table S8.3",
+    "file": "table_S8.3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "expected": "11.60"
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "expected": "18.39"
+      }
+    ]
+  },
+  {
+    "label": "Table S8.4",
+    "file": "table_S8.4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "15"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "9.15"
+      },
+      {
+        "row": 8,
+        "column": 3,
+        "expected": "16.22"
+      }
+    ]
+  },
+  {
+    "label": "Table S9.1",
+    "file": "table_S9.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "29"
+      },
+      {
+        "row": 83,
+        "column": 4,
+        "expected": "3.03"
+      },
+      {
+        "row": 166,
+        "column": 5,
+        "expected": "0.95"
+      }
+    ]
+  },
+  {
+    "label": "Table S9.2",
+    "file": "table_S9.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "expected": "322"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "3.20"
+      }
+    ]
+  },
+  {
+    "label": "Table S9.3",
+    "file": "table_S9.3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "expected": "4.87"
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "expected": "8.63"
+      }
+    ]
+  },
+  {
+    "label": "Table S9.4",
+    "file": "table_S9.4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "2"
+      },
+      {
+        "row": 23,
+        "column": 3,
+        "expected": "1.72"
+      },
+      {
+        "row": 46,
+        "column": 3,
+        "expected": "2.30"
+      }
+    ]
+  },
+  {
+    "label": "Table S10.1",
+    "file": "table_S10.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "7"
+      },
+      {
+        "row": 19,
+        "column": 2,
+        "expected": "10"
+      },
+      {
+        "row": 37,
+        "column": 5,
+        "expected": "-1.43"
+      }
+    ]
+  },
+  {
+    "label": "Table S10.2",
+    "file": "table_S10.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "expected": "111"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "3.92"
+      }
+    ]
+  },
+  {
+    "label": "Table S10.3",
+    "file": "table_S10.3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "expected": "2.40"
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "expected": "10.46"
+      }
+    ]
+  },
+  {
+    "label": "Table S10.4",
+    "file": "table_S10.4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "119"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "expected": "12"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "expected": "0.35"
+      }
+    ]
+  },
+  {
+    "label": "Table S11.1",
+    "file": "table_S11.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "39"
+      },
+      {
+        "row": 12,
+        "column": 2,
+        "expected": "28"
+      },
+      {
+        "row": 23,
+        "column": 5,
+        "expected": "2.10"
+      }
+    ]
+  },
+  {
+    "label": "Table S11.2",
+    "file": "table_S11.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "expected": "54"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "13.47"
+      }
+    ]
+  },
+  {
+    "label": "Table S11.3",
+    "file": "table_S11.3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "expected": "7.47"
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "expected": "9.69"
+      }
+    ]
+  },
+  {
+    "label": "Table S11.4",
+    "file": "table_S11.4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "238"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "19.10"
+      },
+      {
+        "row": 8,
+        "column": 3,
+        "expected": "4.50"
+      }
+    ]
+  },
+  {
+    "label": "Table S12.1",
+    "file": "table_S12.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "4"
+      },
+      {
+        "row": 11,
+        "column": 4,
+        "expected": "7.07"
+      },
+      {
+        "row": 22,
+        "column": 5,
+        "expected": "39.60"
+      }
+    ]
+  },
+  {
+    "label": "Table S12.2",
+    "file": "table_S12.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "expected": "63"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "11.21"
+      }
+    ]
+  },
+  {
+    "label": "Table S12.3",
+    "file": "table_S12.3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "expected": "3"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "expected": "10.13"
+      }
+    ]
+  },
+  {
+    "label": "Table S12.4",
+    "file": "table_S12.4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "16"
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "expected": "3.68"
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "expected": "10.54"
+      }
+    ]
+  },
+  {
+    "label": "Table S13.1",
+    "file": "table_S13.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "67"
+      },
+      {
+        "row": 10,
+        "column": 2,
+        "expected": "1"
+      },
+      {
+        "row": 19,
+        "column": 5,
+        "expected": "10.45"
+      }
+    ]
+  },
+  {
+    "label": "Table S13.2",
+    "file": "table_S13.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "expected": "33"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "2.19"
+      }
+    ]
+  },
+  {
+    "label": "Table S13.3",
+    "file": "table_S13.3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "expected": "3"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "expected": "no"
+      }
+    ]
+  },
+  {
+    "label": "Table S13.4",
+    "file": "table_S13.4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "110"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "expected": "4"
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "expected": "12.08"
+      }
+    ]
+  },
+  {
+    "label": "Table S14.1",
+    "file": "table_S14.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "1"
+      },
+      {
+        "row": 9,
+        "column": 2,
+        "expected": "1"
+      },
+      {
+        "row": 17,
+        "column": 5,
+        "expected": "-1.79"
+      }
+    ]
+  },
+  {
+    "label": "Table S14.2",
+    "file": "table_S14.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "310.87"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "expected": "377.76"
+      },
+      {
+        "row": 5,
+        "column": 4,
+        "expected": "18"
+      }
+    ]
+  },
+  {
+    "label": "Table S14.3",
+    "file": "table_S14.3_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "expected": "70"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "13.71"
+      }
+    ]
+  },
+  {
+    "label": "Table S14.4",
+    "file": "table_S14.4_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "expected": "1"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "expected": "3"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "expected": "21.81"
+      }
+    ]
+  },
+  {
+    "label": "Table S14.5",
+    "file": "table_S14.5_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "14"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "expected": "20"
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "expected": "15.54"
+      }
+    ]
+  },
+  {
+    "label": "Table S1.1",
+    "file": "table_S1.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "33.19"
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "expected": "8.963"
+      },
+      {
+        "row": 8,
+        "column": 3,
+        "expected": "0.3443"
+      }
+    ]
+  },
+  {
+    "label": "Table S18.1",
+    "file": "table_S18.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "0.5239"
+      },
+      {
+        "row": 17,
+        "column": 4,
+        "expected": "0.1507"
+      },
+      {
+        "row": 34,
+        "column": 5,
+        "expected": "0.5490"
+      }
+    ]
+  },
+  {
+    "label": "Table S18.2",
+    "file": "table_S18.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 3,
+        "expected": "0.09906"
+      },
+      {
+        "row": 12,
+        "column": 5,
+        "expected": "422.0"
+      },
+      {
+        "row": 24,
+        "column": 6,
+        "expected": "-0.03399"
+      }
+    ]
+  },
+  {
+    "label": "Table S5.1",
+    "file": "table_S5.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "273.15-473.15"
+      },
+      {
+        "row": 4,
+        "column": 1,
+        "expected": "273.15-473.15"
+      },
+      {
+        "row": 7,
+        "column": 5,
+        "expected": "17.59"
+      }
+    ]
+  },
+  {
+    "label": "Table S15.2",
+    "file": "table_S15.2_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 3,
+        "expected": "29"
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "expected": "1"
+      },
+      {
+        "row": 10,
+        "column": 7,
+        "expected": "Sechenov constant 0.279 (measurement series) and 0.203 (evaluator) dm³/mol, excess predicts +9 to +44 %<sup>b</sup>"
+      }
+    ]
+  },
+  {
+    "label": "Table S16.1",
+    "file": "table_S16.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "36"
+      },
+      {
+        "row": 3,
+        "column": 7,
+        "expected": "0.0335"
+      },
+      {
+        "row": 7,
+        "column": 11,
+        "expected": "0.0739"
+      }
+    ]
+  },
+  {
+    "label": "Table S6.1",
+    "file": "table_S6.1_printed.csv",
+    "cells": [
+      {
+        "row": 1,
+        "column": 1,
+        "expected": "13"
+      },
+      {
+        "row": 35,
+        "column": 1,
+        "expected": "4"
+      },
+      {
+        "row": 71,
+        "column": 4,
+        "expected": "12.25"
+      }
+    ]
+  },
+  {
+    "label": "Table S15.1",
+    "file": "table_S15.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 3,
+        "expected": "150"
+      },
+      {
+        "row": 19,
+        "column": 3,
+        "expected": "88"
+      },
+      {
+        "row": 36,
+        "column": 6,
+        "expected": "9.20"
+      }
+    ]
+  },
+  {
+    "label": "Table S11.5",
+    "file": "table_S11.5_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 1,
+        "expected": "475-540"
+      },
+      {
+        "row": 4,
+        "column": 1,
+        "expected": "475-542"
+      },
+      {
+        "row": 7,
+        "column": 6,
+        "expected": "109"
+      }
+    ]
+  },
+  {
+    "label": "Table S17.1",
+    "file": "table_S17.1_printed.csv",
+    "cells": [
+      {
+        "row": 0,
+        "column": 2,
+        "expected": "419"
+      },
+      {
+        "row": 7,
+        "column": 4,
+        "expected": "16.59"
+      },
+      {
+        "row": 14,
+        "column": 6,
+        "expected": "1"
+      }
+    ]
+  }
+]

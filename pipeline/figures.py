@@ -1,5 +1,5 @@
 """
-Figures 2-8 and S1-S10: the numbers behind each figure, and the figure
+Figures 2-8 and the revised SI figures: data and drawings
 ======================================================================
 
 Called by step 06. Each figure is built in its own worker process: its data
@@ -39,12 +39,15 @@ panels that print each source's name as the paper prints it, the colour key and 
 figures the symbol and the dash of a model line mean the NaCl level, the
 colour the exact molality. Ties: at the source cap two series with equal
 points go in alphabetical order of their series name; in the thinning of
-Figure 5 points with equal NaCl molality and pressure go in data-row order.
+Figure 5 points with equal NaCl molality and pressure follow their original
+experimental point identifiers.
 """
 
 from __future__ import annotations
 
+import csv
 import math
+import re
 import statistics
 import sys
 import warnings
@@ -70,8 +73,9 @@ N_P = 60                           # log-axis curves: log-spaced samples over th
 N_BAND = 40                        # NaCl band: 41 molality levels from 0 to the fitted maximum
 N_ISOTHERMS, MAX_SOURCES = 3, 4
 STEP_REL_TOL = 1.0e-6
-BENCHMARK = {"H2": ("Wiebe1934", "Chabab2020", "Chabab2024", "TorinOllarves2021")}
-ALWAYS_DRAWN = {"n-C4H10": ("LeBreton1964",)}
+BENCHMARK = {"H2": ("wiebegaddy1934_water", "chabab2020_water", "chabab2024_water", "tot2021_water",
+                     "chabab2020_nacl", "chabab2024_nacl", "tot2021_nacl")}
+ALWAYS_DRAWN = {"n-C4H10": ("lebreton1964",)}
 #: the gas order of the paper's figures and its lower-case sort keys
 ORDER = ("CO2", "H2", "CH4", "N2", "H2S", "C2H6", "C3H8", "n-C4H10")
 KEY = {g: g.lower().replace("-", "") for g in parameters.GASES}
@@ -166,27 +170,41 @@ class Point:
     m_salt: float
     value: float      # measured molality (solubility files) or water mole fraction (water content)
     label: str = ""   # the name in the figure keys: the source, and the part of its series where named
+    point_id: str = ""  # original experimental identity, for tied salting-out samples
 
     @property
     def x_obs(self):
         return as_x(self.value)
 
 
-def points(rows: list[dict], gas: str, use: str = "fit", measured: str = "m_gas_mol_per_kg") -> list[Point]:
-    """The data points of one gas and use; a series whose file names its parts (sub_series) counts per part.
+@lru_cache(maxsize=1)
+def article_point_metadata():
+    """Original source identities and the names printed in the article's SI."""
+    with open(shared.REPO_DIR / "data" / "article_point_metadata.csv", encoding="utf-8", newline="") as f:
+        return {(r["leg"], r["gas"], int(r["data_row"])): r for r in csv.DictReader(f)}
 
-    The key name of a point is the source's printed name (source_name, as in
-    "Wiebe and Gaddy (1934)"), or its short source key where the file gives
-    none, followed by the part of its series where named.
-    """
+
+def printed_names(names):
+    """The approved drawings omit year letters; source identities remain distinct."""
+    return [re.sub(r"\((\d{4})[a-z]\)", r"(\1)", name) for name in names]
+
+
+def points(rows: list[dict], gas: str, use: str = "fit", measured: str = "m_gas_mol_per_kg") -> list[Point]:
+    """Data points with the article's source identity and printed legend name."""
     out = []
     for i, r in enumerate(rows):
         if r["gas"] == gas and r["use"] == use:
             part = r.get("sub_series") or ""
             name = r.get("source_name") or r["source"]
-            out.append(Point(i + 1, r["source"], f"{r['source']}/{r['series']}" + (f"/{part}" if part else ""),
+            leg = "yw" if measured == "y_water" else ("brine" if "m_NaCl_mol_per_kg" in r else "freshwater")
+            meta = article_point_metadata().get((leg, gas, i + 1)) if use == "fit" else None
+            if meta and (abs(float(meta["T_K"]) - r["T_K"]) > 1e-5 or meta["series"] != r["series"]):
+                meta = None
+            unit = meta["source_id"] if meta else f"{r['source']}/{r['series']}" + (f"/{part}" if part else "")
+            label = meta["source_label"] if meta else name + (f", {part}" if part else "")
+            out.append(Point(i + 1, r["source"], unit,
                              r["T_K"], r["P_MPa"], r.get("m_NaCl_mol_per_kg") or 0.0, r[measured],
-                             name + (f", {part}" if part else "")))
+                             label, meta.get("point_id", "") if meta else ""))
     return out
 
 
@@ -406,8 +424,8 @@ def draw_both_phases(fig_rows: list, gases, names: dict, path: Path) -> None:
         ax_y.set_ylim(min(y_vals) / 1.25, max(y_vals) * 1.25)
         ax_x.set_ylabel(ps.x_label(gas, k))
         ax_y.set_ylabel(ps.YW_LABEL)
-        ax_x.set_title(f"{ps.GAS_TEXT[gas]}, liquid", loc="left")
-        ax_y.set_title(f"{ps.GAS_TEXT[gas]}, gas", loc="left")
+        ax_x.set_title(f"{ps.GAS_TEXT[gas]}, aqueous phase", loc="left")
+        ax_y.set_title(f"{ps.GAS_TEXT[gas]}, non-aqueous phase", loc="left")
         if not any(r[1] == "gas" for r in pts):
             ax_y.text(0.5, 0.5, "no water-content data in the box", transform=ax_y.transAxes, ha="center",
                       va="center", color=ps.MUTED)
@@ -420,7 +438,7 @@ def draw_both_phases(fig_rows: list, gases, names: dict, path: Path) -> None:
         for ax, other, ids in ((ax_x, ax_y, keyed[gas][0]), (ax_y, ax_x, keyed[gas][1])):
             hs, ts = fl.symbol_handles(plt, [e for e in row if e[2] in ids], ms=ps.KEY_MARKER_SIZE,
                                        mew=ps.KEY_MARKER_EDGE)
-            fl.inside_key((ax, other), hs, ts)       # its own panel first, the row's other panel if no room
+            fl.inside_key((ax, other), hs, printed_names(ts))
     t_handles = [plt.Line2D([], [], color=cmap(norm(T)), lw=ps.LINE_WIDTH) for T in all_T]
     fl.bottom_key(fig, [(t_handles, [f"{T:.2f} K" for T in all_T], len(all_T),
                          "colour = temperature (lines = model); " + ps.KEY_DATA)])
@@ -523,7 +541,7 @@ SALT_HEADER = ["kind", "gas", "T_iso_K", "T_K", "P_MPa", "P_rep_MPa", "m_NaCl", 
 
 
 def _thin(pts) -> tuple[list, dict]:
-    order = sorted(pts, key=lambda p: (p.m_salt, p.P_MPa, p.row))
+    order = sorted(pts, key=lambda p: (p.m_salt, p.P_MPa, p.point_id or str(p.row)))
     rank = {p.row: i for i, p in enumerate(order)}
     n = len(order)
     if n <= SALT_MAX_PER_T:
@@ -583,7 +601,7 @@ def salting_out(data: dict, preds: dict) -> dict:
             if mg1 is not None:
                 notes.append(["fig5", f"Sechenov coefficient at low salt, {T:.2f} K (kg/mol)", gas,
                               math.log(ref / mg1) / m1])
-            for p in sorted(at[T], key=lambda p: (p.m_salt, p.P_MPa, p.row)):
+            for p in sorted(at[T], key=lambda p: (p.m_salt, p.P_MPa, p.point_id or str(p.row))):
                 pred, fresh = preds[("brine", p.row)], v["fresh_of"].get(p.row)
                 if p.unit not in kept:
                     status, reason = "not_shown", "source_cap"
@@ -661,7 +679,7 @@ def draw_salting_out(fig_rows: list, placed_of: dict, names: dict, path: Path) -
         for ax, gas in zip(axes.flat, ORDER):
             hs, ts = fl.symbol_handles(plt, fl.group_entries(entries, ps.GAS_TEXT[gas]), ms=ps.KEY_MARKER_SIZE,
                                        mew=ps.KEY_MARKER_EDGE)
-            fl.inside_key((ax,), hs, ts)
+            fl.inside_key((ax,), hs, printed_names(ts))
         t_handles = [plt.Line2D([], [], color=cmap(norm(T)), lw=ps.LINE_WIDTH) for T in temps]
         t_handles.append(plt.Line2D([], [], color="0.3", lw=SECHENOV_LW, ls=SECHENOV_DASH))
         fl.bottom_key(fig, [(t_handles, [f"{T:.2f} K" for T in temps] + ["Sechenov line"], SALT_KEY_COLS,
@@ -817,7 +835,7 @@ def draw_brine(fig_rows: list, gas: str, path: Path) -> None:
             for r in drawn:
                 ax.plot([r[6]], [r[16]], ls="none", marker=style[level_of(mean_of[group_of[r[15]]])][0], mfc="none",
                         mec=cmap(mnorm(r[7])), ms=ps.MARKER_SIZE, mew=ps.MARKER_EDGE, zorder=4)
-            ax.text(0.97, 0.04, f"AAD = {sum(abs(r[12]) for r in drawn) / len(drawn):.1f} %",
+            ax.text(0.97, 0.04, f"AARD = {sum(abs(r[12]) for r in drawn) / len(drawn):.1f} %",
                     transform=ax.transAxes, ha="right", va="bottom", color=ps.MUTED)
             p_lo = min(r[6] for r in drawn)
             values = [r[10] for b in band for r in b if r[6] >= p_lo] + [r[16] for r in drawn if r[6] >= p_lo]
@@ -825,6 +843,11 @@ def draw_brine(fig_rows: list, gas: str, path: Path) -> None:
             ax.set_title(f"$T$ = {T:.2f} K", loc="left")
             ax.set_xlabel(ps.P_LABEL)
             ax.set_ylabel(ps.m_label(gas))
+        for ax, T in zip(axes.flat, temps):
+            names = sorted({article_point_metadata()[("brine", gas, r[15])]["source_label"]
+                            for r in panels[T][0]})
+            blank = [plt.Line2D([], [], ls="none", marker="none") for _ in names]
+            fl.inside_key((ax,), blank, printed_names(names))
         if large:
             fl.share_labels(axes, ps.P_LABEL, ps.m_label(gas))
         pairs = [(plt.Line2D([], [], ls="none", marker=style[lv][0], mfc="none", mec=cmap(mnorm(lv)),
@@ -965,14 +988,14 @@ def draw_phase_pair(fig_rows: list, gas: str, inside_of: dict, salt_box: tuple, 
             ax.set_xlabel(ps.P_LABEL)
         ax_x.set_ylabel(ps.x_label(gas))
         ax_y.set_ylabel(ps.YW_LABEL)
-        ax_x.set_title(f"{ps.GAS_TEXT[gas]}, liquid, $T$ = {T:.2f} K", loc="left")
-        ax_y.set_title(f"{ps.GAS_TEXT[gas]}, gas, $T$ = {T:.2f} K", loc="left")
+        ax_x.set_title(f"{ps.GAS_TEXT[gas]}, aqueous phase, $T$ = {T:.2f} K", loc="left")
+        ax_y.set_title(f"{ps.GAS_TEXT[gas]}, non-aqueous phase, $T$ = {T:.2f} K", loc="left")
     for (ax_x, ax_y), T in zip(axes, temps):
         for ax, other, phase in ((ax_x, ax_y, "liquid"), (ax_y, ax_x, "gas")):
             ids = {names[(r[1], r[13])] for r in shown if r[3] == T and r[1] == phase}
             hs, ts = fl.symbol_handles(plt, [e for e in entries if e[2] in ids], filled=True, ms=ps.KEY_MARKER_SIZE,
                                        mew=ps.KEY_MARKER_EDGE * 0.5)
-            fl.inside_key((ax, other), hs, ts)
+            fl.inside_key((ax, other), hs, printed_names(ts))
     handles, texts = [plt.Line2D([], [], color="black", lw=ps.LINE_WIDTH)], ["model, fresh water"]
     if any_outside:
         (T_lo, T_hi), (P_lo, P_hi) = salt_box
@@ -1020,12 +1043,16 @@ def build_figure(name: str, data: dict, preds: dict, coefficients_dir, out: Path
         gas = next(g for g, f in PHASE_PAIR.items() if f == name)
         res = phase_pair(gas, data, preds)
         draw = lambda path: draw_phase_pair(res["rows"], gas, res["inside"], res["salt_box"], key_names(data), path)
-    shared.write_table(out / f"{name}.csv", res["header"], res["rows"])
-    draw(out / f"{name}.png")
+    stem = PRINTED_NAMES.get(name, name)
+    shared.write_table(out / f"{stem}.csv", res["header"], res["rows"])
+    draw(out / f"{stem}.png")
     return {"name": name, "rows": len(res["rows"]), "notes": res["notes"]}
 
 
 FIGURES = (["fig2", "fig3", "fig4", "fig5"] + list(BRINE_FIGURE.values()) + list(PHASE_PAIR.values()))
+PRINTED_NAMES = dict(zip(
+    ['figS1','figS2','figS3','figS4','figS5','figS6','figS7','figS8','figS9','figS10'],
+    ['figS7.1','figS8.1','figS8.2','figS9.1','figS10.1','figS10.2','figS11.1','figS12.1','figS13.1','figS14.1']))
 
 
 def run(ctx: dict, out: Path) -> list:
@@ -1041,6 +1068,7 @@ def run(ctx: dict, out: Path) -> list:
     tasks = [(name, data, preds, ctx["coefficients_dir"], out) for name in FIGURES]
     results = shared.run_tasks(build_figure, tasks, ctx.get("workers", 1))
     notes = [n for r in results for n in r["notes"]]
+    notes = [[PRINTED_NAMES.get(n[0], n[0]), *n[1:]] for n in notes]
     shared.write_table(out.parent / "tables" / "figure_notes.csv", ["Figure", "Quantity", "Gas or panel", "Value"],
                        notes)
     print(f"Figures written: {len(results)} ({sum(r['rows'] for r in results)} data rows)")

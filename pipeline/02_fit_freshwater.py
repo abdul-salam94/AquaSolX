@@ -1,70 +1,16 @@
 #!/usr/bin/env python3
-"""
-Fit the fresh-water constants of each gas: the five-step fit.
+"""Fit freshwater constants by the article's settle-until-pass procedure.
 
-This step refits, for each gas, the Henry constant (eta, tau, beta and, in
-Gamma mode "fitted", Gamma) and the Peng-Robinson interaction parameter k_ij
-from the shipped calibration data in pure water: the gas solubility
-(data/freshwater_solubility.csv) and the water content of the gas-rich phase
-(data/water_content.csv). It writes a coefficient folder in the format of
-published/ to output/coefficients/ (published/ is never written) and one
-record per gas and Gamma mode to output/fits/.
+The initial water-content fit is followed by alternating Henry fits and
+interaction-parameter audits. From round 2, all settling checks must pass;
+otherwise continue up to 12 rounds / 25 steps. Adopt H[r], K[r-1], record the
+uninstalled K[r] audit, and run the final fixed-point checks. An unsettled
+mode is recorded and cannot be installed. Each step uses 52 fixed starts.
 
-Method
-------
-1. Data: every calibration (use = fit) data point of the gas, in file order;
-   pressures in Pa (P = 1e6 P_MPa).
-2. Residuals, unweighted:
-       solubility:     r = ln m_model - ln m_measured        (stable root)
-       water content:  r = ln y_w,model - ln y_w,measured    (vapour root)
-   a data point the model cannot solve counts as r = 50.
-3. Five steps, each a least-squares fit (trust-region reflective, tolerances
-   1e-12, at most 1000 evaluations as least_squares counts them, without the
-   derivative ones) from the same 52 fixed starts in scaled coordinates
-   z = -1..1 over the bounds
-       eta -2..2, tau -20..10, beta -10..20, Gamma -0.005..0.005, k_ij -1..2:
-       1. k_ij from the water content with B = 0
-       2. Henry constant from the solubility, k_ij of step 1 fixed
-       3. k_ij from the water content, Henry constant of step 2 fixed
-       4. Henry constant from the solubility, k_ij of step 3 fixed
-       5. k_ij from the water content, Henry constant of step 4 fixed
-   Each start stops after 400 evaluations of the model's error, the same on
-   every computer, and then counts as not converged; this stops only one slow
-   starting guess for CO2, which never wins.
-   A step is accepted when a second converged start lands on the best one
-   (cost within 1e-8 relative, every scaled coordinate within 1e-4).
-4. The fitted pair is (Henry constant of step 4, k_ij of step 3). It must
-   pass the fixed-point check at every solubility data point (the model's
-   water-content solver converges, agrees with plain substitution within 2 %,
-   and the map contracts, |dF/dy| <= 0.6) and the settling check (refitting
-   k_ij in step 5 moves k_ij, the solubility AAD and sum of squares, and every
-   prediction by less than set limits; see aquasolx/fitting.py).
-
-Why five steps?
----------------
-The two kinds of data pin down different constants: the water content fixes
-k_ij once the Henry constant is known, the solubility fixes the Henry
-constant once k_ij is known. Alternating the two, from a start where the
-water content is fitted alone (B = 0), avoids a joint fit in which each
-constant could trade against the other. Step 5 shows the alternation has
-settled. The 52 fixed starts make the fit a search from scratch, not a polish
-of the published values: the same starts serve every gas.
-
-Inputs / Outputs
-----------------
-Reads : data/freshwater_solubility.csv, data/water_content.csv, the
-        coefficient folder (default published/: critical properties, Gamma
-        mode, the constants of gases not refitted)
-Writes: output/coefficients/ (the four coefficient files, fitted gases
-        replaced), output/fits/freshwater_<gas>_<mode>.json,
-        output/fits/freshwater_fit_report.txt
-
-Usage
------
-  python pipeline/02_fit_freshwater.py                     # every gas, its published Gamma mode
-  python pipeline/02_fit_freshwater.py --gas H2 --gas N2   # quick: fewer gases
-  python pipeline/02_fit_freshwater.py --both-gamma-modes  # both modes (for the held-out mode test)
-  python pipeline/02_fit_freshwater.py --workers 32
+Reads the shipped calibration data and coefficient properties. Writes
+output/coefficients/ and output/fits/ only. No published coefficients or
+experimental inputs are changed. See aquasolx/fitting.py for the numerical
+criteria and README.md for the command routes.
 """
 
 from __future__ import annotations
@@ -188,7 +134,7 @@ def run(ctx: dict) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Refit the fresh-water constants (five-step fit).")
+    parser = argparse.ArgumentParser(description="Refit the fresh-water constants (settle-until-pass fit).")
     parser.add_argument("--gas", action="append", choices=parameters.GASES, help="gas to fit (repeatable; default all)")
     parser.add_argument("--both-gamma-modes", action="store_true", help="fit Gamma modes zero and fitted")
     parser.add_argument("--coefficients", type=Path, default=None, help="coefficient folder (default published/)")

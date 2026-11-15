@@ -5,7 +5,7 @@ Choose the Gamma mode of each gas by the five-fold held-out test.
 This step runs the five-fold test of the fresh-water fit (paper Section 3.4)
 for both Gamma modes of each gas, chooses the mode by the paper's rule
 (Section 3.2) and applies the salt-water check of n-C4H10. It reads the
-five-step fits of both modes written by step 02 (run with --both-gamma-modes),
+settle-until-pass fits of both modes written by step 02 (run with --both-gamma-modes),
 writes the fold results in the format of published/validation/ to
 output/validation/, prints how far they are from the published ones, and puts
 the chosen mode's constants into the refit coefficient folder
@@ -14,7 +14,8 @@ output/coefficients/ (published/ is never written).
 Method
 ------
 1. Folds: the measurement series of the gas's fresh-water solubility
-   calibration data (the series column), in first-appearance order, are
+   calibration data (the series column), in the source-group encounter order
+   recorded by data/freshwater_series_order.csv, are
    shuffled with random.Random(20260901) and dealt into 5 folds.
 2. For each fold and mode, the Henry constant (eta, tau, beta; and Gamma in
    mode "fitted") is refitted on the other four folds from the mode's fitted
@@ -23,7 +24,7 @@ Method
        AAD = 100 mean |m_model / m_measured - 1|
    over the fold's data points. The held-out error of a mode is the median
    over the folds.
-3. Mode "fitted" is chosen only if its five-step fit settled, its median
+3. Mode "fitted" is chosen only if its freshwater fit settled, its median
    held-out AAD is strictly lower than mode "zero"'s, and it wins at least 4
    of the 5 folds (strictly lower fold AAD); otherwise mode "zero".
 4. n-C4H10: the salt-water check (step 03b) found that the fresh-water choice

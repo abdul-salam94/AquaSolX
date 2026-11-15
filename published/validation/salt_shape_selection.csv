@@ -1,9 +1,9 @@
 gas,adopted_shape,series_scored,best_held_out_score_pct,selection_band_pp,cutoff_pct,shapes_inside_band
-H2,1,all measurement series,10.197230694589889,0.5,10.697230694589889,1 2
-CH4,3,all measurement series,20.77481848574274,0.5,21.27481848574274,3
-CO2,5,measurement series with no same-lab overlap,6.256285957613843,0.5,6.756285957613843,4 5
+H2,1,all measurement series,10.197230692345702,0.5,10.697230692345702,1
+CH4,5,all measurement series,18.391120240296225,0.5,18.891120240296225,5
+CO2,4,measurement series with no same-lab overlap,6.256285967550236,0.5,6.756285967550236,4
 N2,3,all measurement series,8.881800705584718,0.5,9.381800705584718,2 3
-H2S,5,measurement series with no same-lab overlap,6.243546416298076,0.5,6.743546416298076,4 5
-C2H6,3,all measurement series,9.51726359130337,0.5,10.01726359130337,3
+H2S,3,measurement series with no same-lab overlap,7.856157583716184,0.5,8.356157583716184,2 3
+C2H6,3,all measurement series,9.517263588261056,0.5,10.017263588261056,3
 C3H8,1,all measurement series,19.99182299938375,0.5,20.49182299938375,1
 n-C4H10,2,all measurement series,12.548025128110208,0.5,13.048025128110208,2

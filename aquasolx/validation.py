@@ -22,7 +22,7 @@ salt fit of aquasolx.fitting on part of the calibration data.
    gas and mode is the median over the five folds.
 
 2. The Gamma mode (paper Section 3.2). Gamma mode "fitted" is chosen only if
-   its five-step fit settled, its median held-out AAD is strictly lower than
+   its alternating fit settled, its median held-out AAD is strictly lower than
    that of mode "zero", and its fold held-out AAD is strictly lower in at
    least 4 of the 5 folds (a tied fold is not won). A tie, a missing number,
    a failed fold fit or an unsettled "fitted" fit gives mode "zero".
@@ -42,7 +42,7 @@ salt fit of aquasolx.fitting on part of the calibration data.
    the fresh-water constants).
    The shape contest keeps the shapes whose held-out score lies within 0.5
    percentage points of the best one and takes, among them, the shape with
-   the lowest calibration AAD (ties to the smaller shape number).
+   the lowest calibration AAD (exact ties follow parameter count and registered rung order).
 
 4. Extrapolation guards for C2H6, C3H8 and n-C4H10 (salt-water data near
    1 atm only, so the salt term is used far outside its data):
@@ -54,14 +54,13 @@ salt fit of aquasolx.fitting on part of the calibration data.
                       and 100 MPa, and at NaCl molalities 0.5, 1, 2, 4, 6
                       mol/kg up to the highest data molality; a rise of at
                       most 1e-9 counts as none
-   The contest's shape is lowered by one while it fails a guard. The
-   re-score recomputes the held-out score of that shape from its scored
-   data points. The re-selection then checks every shape, excludes the
-   shapes that fail a guard, and applies the contest rule to the rest. One
-   written exception (C2H6_SHAPE3_EXCEPTION): C2H6 shape 3, which passes the
-   sign guard and breaks the monotonicity guard only at 371.9 -> 373.15 K,
-   0.139922 MPa and 6 mol/kg, above the data's highest temperature 348.15 K,
-   by a rise of at most 0.00274738, is kept in the re-selection.
+   All candidates are screened before selection, including the strict
+   positive-lambda condition at observed states. The documented C2H6 shape-3
+   exception remains. Each candidate must also pass every-term-needed local
+   conditional 95% intervals at its own coefficients and freshwater pair.
+   Missing, stale, rank-deficient or unavailable records fail closed. Among
+   admitted shapes within 0.5 pp of the best held-out score, take the lowest
+   calibration AAD; exact ties use parameter count and registered rung order.
 
 References:
     Ziabakhsh-Ganji, Z., Kooi, H., 2012. Int. J. Greenh. Gas Control 11, 21-34
@@ -155,7 +154,8 @@ class HeldOutFailure(RuntimeError):
 # Five-fold test: folds
 # =============================================================================
 
-def five_fold_split(series: Sequence[str], seed: int = FIVE_FOLD_SEED, n_folds: int = N_FOLDS) -> dict:
+def five_fold_split(series: Sequence[str], seed: int = FIVE_FOLD_SEED, n_folds: int = N_FOLDS,
+                    gas: str | None = None) -> dict:
     """Shuffle the measurement series and deal them into folds.
 
     Args:
@@ -168,6 +168,12 @@ def five_fold_split(series: Sequence[str], seed: int = FIVE_FOLD_SEED, n_folds: 
          list, "folds": n_folds lists of series}.
     """
     order = list(dict.fromkeys(str(s) for s in series))
+    if gas is not None:
+        rows = scoring.load_rows("freshwater_series_order.csv")
+        registered = [r["series"] for r in sorted((r for r in rows if r["gas"] == parameters.gas_name(gas)),
+                                                  key=lambda r: r["fit_order"])]
+        if set(registered) == set(order):
+            order = registered
     shuffled = list(order)
     random.Random(seed).shuffle(shuffled)
     folds = [[] for _ in range(n_folds)]
@@ -203,7 +209,7 @@ def fit_henry_fixed_kij(gas_c: eos.Component, water_c: eos.Component, points: Se
                         start_henry: Sequence[float], gamma_mode: str) -> dict:
     """Refit the Henry constant with k_ij fixed, from one start, inside the fit bounds.
 
-    The fit runs in the scaled coordinates of the five-step fit
+    The fit runs in the scaled coordinates of the alternating fit
     (fitting.FRESHWATER_OPTIMIZER), from the start clipped into the bounds.
 
     Args:
@@ -310,7 +316,7 @@ def five_fold_test(gas_c: eos.Component, water_c: eos.Component, points: Sequenc
         constants: the fitted constants of this mode (start and fixed k_ij).
         gamma_mode: "zero" or "fitted".
         full_fit_aad_pct: AAD of the fit to all calibration data (for the pass line).
-        fit_converged: the five-step fit converged in every step.
+        fit_converged: the alternating fit converged in every step.
         workers: worker processes (one fold each); the result does not depend on it.
 
     Returns:
@@ -319,7 +325,7 @@ def five_fold_test(gas_c: eos.Component, water_c: eos.Component, points: Sequenc
          "fold_held_out_aad_pct", "median_held_out_aad_pct", "full_fit_aad_pct",
          "fit_success", "passed", "verdict"}.
     """
-    split = five_fold_split(series)
+    split = five_fold_split(series, gas=gas_c.name)
     henry = (constants.eta, constants.tau, constants.beta, constants.Gamma)
     tasks = []
     for held_series in split["folds"]:
@@ -381,10 +387,12 @@ def select_gamma_mode(zero: dict | None, fitted: dict | None) -> tuple[str, str]
     Returns:
         (mode, plain reason).
     """
+    if isinstance(zero, dict) and zero.get("settled") is not True:
+        raise ValueError("Gamma-zero fit did not settle; no fallback may be adopted")
     if not isinstance(fitted, dict) or not isinstance(zero, dict):
         return "zero", "a measurement is missing"
     if fitted.get("settled") is not True:
-        return "zero", "the Gamma-fitted five-step fit did not settle"
+        return "zero", "the Gamma-fitted fit did not settle"
     if fitted.get("fit_success") is not True or zero.get("fit_success") is not True:
         return "zero", "a held-out fold fit failed"
     hz, hf = zero.get("median_held_out_aad_pct"), fitted.get("median_held_out_aad_pct")
@@ -539,6 +547,8 @@ def select_shape(entries: Sequence[dict]) -> dict:
     """
     if not entries:
         raise ValueError("no shape to select from")
+    order = {s: i for i,s in enumerate((1,2,5,3,4))}
+    entries = sorted(entries, key=lambda e: order[int(e['shape'])])
     best = min(float(e["held_out_score_pct"]) for e in entries)
     inside = [e for e in entries if float(e["held_out_score_pct"]) <= best + SELECTION_BAND_PP]
     winner = inside[0]
@@ -546,7 +556,7 @@ def select_shape(entries: Sequence[dict]) -> dict:
         gap = abs(float(e["calibration_aad_pct"]) - float(winner["calibration_aad_pct"]))
         if float(e["calibration_aad_pct"]) < float(winner["calibration_aad_pct"]) - SELECTION_TIE_PP:
             winner = e
-        elif gap < SELECTION_TIE_PP and int(e["shape"]) < int(winner["shape"]):
+        elif gap < SELECTION_TIE_PP and order[int(e["shape"])] < order[int(winner["shape"])]:
             winner = e
     return {"shape": int(winner["shape"]), "best_held_out_score_pct": best, "band_pp": SELECTION_BAND_PP,
             "cutoff_pct": best + SELECTION_BAND_PP, "shapes_inside_band": [int(e["shape"]) for e in inside],
@@ -586,6 +596,7 @@ def salt_contest(gas: str, shapes: Sequence[int], points: Sequence[tuple], serie
         fitting.FitError: a fit on training data failed (the whole contest stops).
         RuntimeError: no shape could be scored.
     """
+    from . import intervals
     gas = parameters.gas_name(gas)
     if len(points) != len(series) or len(series) != len(overlap):
         raise ValueError("points, series and overlap must have the same length")
@@ -632,12 +643,17 @@ def salt_contest(gas: str, shapes: Sequence[int], points: Sequence[tuple], serie
                         "n_series": len(fold_records),
                         "n_overlap_series": sum(f["same_lab_overlap"] for f in fold_records),
                         "n_points_scored": len(pooled)}
+    for shape, entry in table.items():
+        entry["intervals"] = intervals.for_shape(shape, entry, points, constants, gas_c, water_c)
     if not table:
         raise RuntimeError(f"{gas}: every shape failed on a left-out data point ({failed})")
     selection = select_shape([{"shape": s, "held_out_score_pct": e["held_out_score_pct"],
                                "calibration_aad_pct": e["calibration_aad_pct"]} for s, e in table.items()])
     return {"gas": gas, "scope": scope, "n_starts": int(n_starts), "shapes": table, "failed_shapes": failed,
-            "selection": selection}
+            "selection": selection, "freshwater_pair": dict(constants._asdict()),
+            "gamma_mode": "zero" if constants.Gamma == 0 else "fitted",
+            "rowset_sha256": intervals.rowset_key(points),
+            "physical_states": [(p[0], p[1]) for p in points]}
 
 
 # =============================================================================
@@ -789,8 +805,17 @@ def reselect(gas: str, contest: dict, spans: dict) -> dict:
     Raises:
         RuntimeError: no shape is admitted.
     """
+    from . import intervals
     guards = {s: guard_shape(gas, s, e, spans) for s, e in contest["shapes"].items()}
-    admitted = [s for s in contest["shapes"] if guards[s]["admitted"]]
+    checks = {s: intervals.admission(e.get("intervals"), intervals.entry_for(s, e),
+              freshwater_pair=contest.get("freshwater_pair", {}), gamma_mode=contest.get("gamma_mode"),
+              rowset_sha256=contest.get("rowset_sha256")) for s, e in contest["shapes"].items()}
+    for shape, entry in contest["shapes"].items():
+        salt = parameters.SaltCoefficients(shape, tuple(entry["lambda_c"]), tuple(entry["zeta_c"]))
+        states = contest.get("physical_states", [])
+        guards[shape]["s4_passed"] = bool(states) and all(sm.par_TP(T, P, salt.lambda_c) > 0 for T, P in states)
+        guards[shape]["admitted"] &= guards[shape]["s4_passed"]
+    admitted = [s for s in contest["shapes"] if guards[s]["admitted"] and checks[s][0]]
     if not admitted:
         raise RuntimeError(f"{gas}: every shape fails an extrapolation guard")
     selection = select_shape([{"shape": s, "held_out_score_pct": contest["shapes"][s]["held_out_score_pct"],
@@ -799,11 +824,12 @@ def reselect(gas: str, contest: dict, spans: dict) -> dict:
     return {"shape": selection["shape"], "guards": guards,
             "excluded_by_guard": sorted(s for s in contest["shapes"] if not guards[s]["admitted"]),
             "kept_by_exception": sorted(s for s in contest["shapes"] if guards[s]["admitted"] and not guards[s]["passed"]),
+            "interval_admission": {s: {"admitted": ok, "reason": why} for s, (ok, why) in checks.items()},
             "selection": selection}
 
 
 def choose_salt_shape(gas: str, contest: dict, spans: dict) -> dict:
-    """The three steps after the contest: guard demotion, re-score of that shape, re-selection.
+    """Screen candidates, select among admitted shapes, and re-score the chosen shape.
 
     Args:
         gas: one of parameters.GASES.
@@ -813,9 +839,10 @@ def choose_salt_shape(gas: str, contest: dict, spans: dict) -> dict:
     Returns:
         {"contest_shape", "after_guard" (guard_demotion), "rescore", "reselection", "shape" (the chosen shape)}.
     """
-    demotion = guard_demotion(gas, contest, spans)
-    score = rescore(contest, demotion["shape"])
     final = reselect(gas, contest, spans)
+    # A-9 selects directly among shapes passing physical and interval checks.
+    demotion = {"shape":final["shape"], "demoted":False,"exhausted":False,"checked":list(final["guards"].values())}
+    score = rescore(contest, final["shape"])
     return {"contest_shape": int(contest["selection"]["shape"]), "after_guard": demotion, "rescore": score,
             "reselection": final, "shape": final["shape"], "spans": spans}
 

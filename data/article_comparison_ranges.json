@@ -1,0 +1,1253 @@
+[
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "CO2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": [
+      "BN_VLLE"
+    ]
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "CO2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": [
+      "BN_VLLE"
+    ]
+  },
+  {
+    "model": "duan_sun_2003",
+    "gas": "CO2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "533"
+        ],
+        "p": [
+          "0",
+          "200000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "duan_sun_2003",
+    "gas": "CO2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "533"
+        ],
+        "p": [
+          "0",
+          "200000000"
+        ],
+        "m": [
+          "0",
+          "4.3"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "CO2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "CO2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "yan_2011",
+    "gas": "CO2",
+    "medium": "fresh water",
+    "limit_class": "data_range",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "0",
+          "200000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "yan_2011",
+    "gas": "CO2",
+    "medium": "NaCl brine",
+    "limit_class": "data_range",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "0",
+          "200000000"
+        ],
+        "m": [
+          "0.17109",
+          "5.999"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "zg_kooi_2012",
+    "gas": "CO2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "278.15",
+          "383.15"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "zg_kooi_2012",
+    "gas": "CO2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "278.15",
+          "383.15"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "CH4",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "CH4",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "duan_mao_2006_ch4",
+    "gas": "CH4",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "523"
+        ],
+        "p": [
+          "100000",
+          "200000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "duan_mao_2006_ch4",
+    "gas": "CH4",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "523"
+        ],
+        "p": [
+          "100000",
+          "200000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "CH4",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "CH4",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "zg_kooi_2012",
+    "gas": "CH4",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "278.15",
+          "383.15"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "zg_kooi_2012",
+    "gas": "CH4",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "278.15",
+          "383.15"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "H2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "H2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "chabab_2024",
+    "gas": "H2",
+    "medium": "fresh water",
+    "limit_class": "data_range",
+    "rects": [
+      {
+        "t": [
+          "298",
+          "373"
+        ],
+        "p": [
+          "0",
+          "20000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "chabab_2024",
+    "gas": "H2",
+    "medium": "NaCl brine",
+    "limit_class": "data_range",
+    "rects": [
+      {
+        "t": [
+          "298",
+          "373"
+        ],
+        "p": [
+          "0",
+          "20000000"
+        ],
+        "m": [
+          "0",
+          "4"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "torin_ollarves_trusler_2021",
+    "gas": "H2",
+    "medium": "fresh water",
+    "limit_class": "data_range",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "423"
+        ],
+        "p": [
+          "0",
+          "101000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "torin_ollarves_trusler_2021",
+    "gas": "H2",
+    "medium": "NaCl brine",
+    "limit_class": "data_range",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "423"
+        ],
+        "p": [
+          "0",
+          "101000000"
+        ],
+        "m": [
+          "0",
+          "2.5"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "H2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "H2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "N2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "N2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "mao_duan_2006",
+    "gas": "N2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "590"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "mao_duan_2006",
+    "gas": "N2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "400"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "N2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "N2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "zg_kooi_2012",
+    "gas": "N2",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "278.15",
+          "383.15"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "zg_kooi_2012",
+    "gas": "N2",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "278.15",
+          "383.15"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "H2S",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": [
+      "BN_VLLE"
+    ]
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "H2S",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "283",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": [
+      "BN_VLLE",
+      "BN_H2S_SALT_T283"
+    ]
+  },
+  {
+    "model": "duan_sun_liu_zhu_2007_h2s",
+    "gas": "H2S",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "500"
+        ],
+        "p": [
+          "0",
+          "20000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "duan_sun_liu_zhu_2007_h2s",
+    "gas": "H2S",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "500"
+        ],
+        "p": [
+          "0",
+          "20000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "H2S",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "H2S",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "zg_kooi_2012",
+    "gas": "H2S",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "278.15",
+          "383.15"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "zg_kooi_2012",
+    "gas": "H2S",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "278.15",
+          "383.15"
+        ],
+        "p": [
+          "100000",
+          "60000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "C2H6",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "C2H6",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "C2H6",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "C2H6",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "C3H8",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "C3H8",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "C3H8",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "C3H8",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "n-C4H10",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "burgoyne_nielsen_2027",
+    "gas": "n-C4H10",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "473"
+        ],
+        "p": [
+          "100000",
+          "100000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "n-C4H10",
+    "medium": "fresh water",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "rules": []
+  },
+  {
+    "model": "wang_2026",
+    "gas": "n-C4H10",
+    "medium": "NaCl brine",
+    "limit_class": "stated_validity",
+    "rects": [
+      {
+        "t": [
+          "273",
+          "474"
+        ],
+        "p": [
+          "0",
+          "70000000"
+        ],
+        "m": [
+          "0",
+          "6"
+        ]
+      }
+    ],
+    "rules": []
+  }
+]

@@ -15,7 +15,7 @@ table_3_freshwater_coefficients,H2,,k_ij,0.5514495609484242
 table_5_salt_coefficients,H2,,Shape,1
 model_scores,CH4,"fresh water, calibration data points",AAD (%),7.435127181120133
 model_scores,CH4,"fresh water, calibration data points",Points,818
-model_scores,CH4,"NaCl brine, calibration data points",AAD (%),11.596517917822329
+model_scores,CH4,"NaCl brine, calibration data points",AAD (%),11.59339077173448
 model_scores,CH4,"NaCl brine, calibration data points",Points,672
 table_2_experimental_data,CH4,,"Calibration data points, fresh water",818
 table_2_experimental_data,CH4,,"Calibration data points, NaCl brine",672
@@ -26,10 +26,10 @@ table_3_freshwater_coefficients,CH4,,eta,-0.01555239183004975
 table_3_freshwater_coefficients,CH4,,tau (cm3/g),-5.006208231344566
 table_3_freshwater_coefficients,CH4,,beta (cm3 K^0.5/g),6.616068576976666
 table_3_freshwater_coefficients,CH4,,k_ij,0.47615363522203036
-table_5_salt_coefficients,CH4,,Shape,3
+table_5_salt_coefficients,CH4,,Shape,5
 model_scores,CO2,"fresh water, calibration data points",AAD (%),4.513094714083122
 model_scores,CO2,"fresh water, calibration data points",Points,2185
-model_scores,CO2,"NaCl brine, calibration data points",AAD (%),4.508524337785031
+model_scores,CO2,"NaCl brine, calibration data points",AAD (%),4.8019445839366774
 model_scores,CO2,"NaCl brine, calibration data points",Points,1804
 table_2_experimental_data,CO2,,"Calibration data points, fresh water",2185
 table_2_experimental_data,CO2,,"Calibration data points, NaCl brine",1804
@@ -40,7 +40,7 @@ table_3_freshwater_coefficients,CO2,,eta,-0.19973633154172377
 table_3_freshwater_coefficients,CO2,,tau (cm3/g),-5.8716315223252025
 table_3_freshwater_coefficients,CO2,,beta (cm3 K^0.5/g),6.76211852176613
 table_3_freshwater_coefficients,CO2,,k_ij,0.17245246226570732
-table_5_salt_coefficients,CO2,,Shape,5
+table_5_salt_coefficients,CO2,,Shape,4
 model_scores,N2,"fresh water, calibration data points",AAD (%),3.5570475873387104
 model_scores,N2,"fresh water, calibration data points",Points,465
 model_scores,N2,"NaCl brine, calibration data points",AAD (%),2.404179327652385
@@ -55,23 +55,23 @@ table_3_freshwater_coefficients,N2,,tau (cm3/g),-4.466900619597325
 table_3_freshwater_coefficients,N2,,beta (cm3 K^0.5/g),6.258741144210724
 table_3_freshwater_coefficients,N2,,k_ij,0.43462399555279907
 table_5_salt_coefficients,N2,,Shape,3
-model_scores,H2S,"fresh water, calibration data points",AAD (%),5.343938650496727
+model_scores,H2S,"fresh water, calibration data points",AAD (%),3.796909521998813
 model_scores,H2S,"fresh water, calibration data points",Points,610
-model_scores,H2S,"NaCl brine, calibration data points",AAD (%),7.417578882561247
+model_scores,H2S,"NaCl brine, calibration data points",AAD (%),7.474018990447272
 model_scores,H2S,"NaCl brine, calibration data points",Points,465
 table_2_experimental_data,H2S,,"Calibration data points, fresh water",610
 table_2_experimental_data,H2S,,"Calibration data points, NaCl brine",465
 table_2_experimental_data,H2S,,"Validation data points, fresh water",39
 table_2_experimental_data,H2S,,"Sources, fresh water",14
 table_2_experimental_data,H2S,,"Sources, NaCl brine",9
-table_3_freshwater_coefficients,H2S,,eta,0.27597405401257014
-table_3_freshwater_coefficients,H2S,,tau (cm3/g),-3.2279142468207453
-table_3_freshwater_coefficients,H2S,,beta (cm3 K^0.5/g),3.6216369494662253
-table_3_freshwater_coefficients,H2S,,k_ij,0.11426503104499752
-table_5_salt_coefficients,H2S,,Shape,5
+table_3_freshwater_coefficients,H2S,,eta,0.1825640456756168
+table_3_freshwater_coefficients,H2S,,tau (cm3/g),-3.7830674138581983
+table_3_freshwater_coefficients,H2S,,beta (cm3 K^0.5/g),4.2003659005930984
+table_3_freshwater_coefficients,H2S,,k_ij,0.10924572164416357
+table_5_salt_coefficients,H2S,,Shape,3
 model_scores,C2H6,"fresh water, calibration data points",AAD (%),8.336410328447615
 model_scores,C2H6,"fresh water, calibration data points",Points,228
-model_scores,C2H6,"NaCl brine, calibration data points",AAD (%),2.7481533411729733
+model_scores,C2H6,"NaCl brine, calibration data points",AAD (%),2.748153340285739
 model_scores,C2H6,"NaCl brine, calibration data points",Points,176
 table_2_experimental_data,C2H6,,"Calibration data points, fresh water",228
 table_2_experimental_data,C2H6,,"Calibration data points, NaCl brine",176
@@ -126,34 +126,34 @@ table_S4_sechenov,H2,wang_2026_ks,Mean absolute deviation (kg/mol),0.04341227002
 table_S4_sechenov,H2,this_work,Matched pairs,36
 table_S5_water_content,N2,all sources,AAD (%),5.574097358786131
 table_S5_water_content,H2,all sources,AAD (%),3.9903557829319833
-table_S7_h2s_above_range,H2S,fresh water,AAD (%),15.774220450161522
+table_S7_h2s_above_range,H2S,fresh water,AAD (%),8.317679047435014
 table_S7_h2s_above_range,H2S,fresh water,Data points,83
-table_S7_h2s_above_range,H2S,NaCl brine,AAD (%),18.152783103292393
+table_S7_h2s_above_range,H2S,NaCl brine,AAD (%),16.084525795592373
 table_S7_h2s_above_range,H2S,NaCl brine,Data points,123
-figure_notes,all,fresh water,share inside +/-10 % (%),84.52932098765432
-figure_notes,all,NaCl brine,share inside +/-10 % (%),80.23059617547807
+figure_notes,all,fresh water,share inside +/-10 % (%),85.47453703703704
+figure_notes,all,NaCl brine,share inside +/-10 % (%),79.94938132733408
 held_out_scores,H2,,Five-fold median held-out AAD (%),7.269785415262543
-held_out_scores,H2,,Leave-one-series-out score (%),10.197230694589889
-held_out_scores,H2,,Its AAD (%),20.127609262581093
+held_out_scores,H2,,Leave-one-series-out score (%),10.197230692345702
+held_out_scores,H2,,Its AAD (%),20.127609246407804
 held_out_scores,H2,,Its data points,31
 held_out_scores,CH4,,Five-fold median held-out AAD (%),8.678930973181652
-held_out_scores,CH4,,Leave-one-series-out score (%),20.77481848574274
-held_out_scores,CH4,,Its AAD (%),24.176090488644125
+held_out_scores,CH4,,Leave-one-series-out score (%),18.391120240296225
+held_out_scores,CH4,,Its AAD (%),24.140923197565606
 held_out_scores,CH4,,Its data points,97
 held_out_scores,CO2,,Five-fold median held-out AAD (%),4.446653754951741
-held_out_scores,CO2,,Leave-one-series-out score (%),6.5193904414736386
-held_out_scores,CO2,,Its AAD (%),20.393677231207608
+held_out_scores,CO2,,Leave-one-series-out score (%),6.256285967550236
+held_out_scores,CO2,,Its AAD (%),18.101855977900563
 held_out_scores,CO2,,Its data points,38
 held_out_scores,N2,,Five-fold median held-out AAD (%),3.9177101451929643
 held_out_scores,N2,,Leave-one-series-out score (%),8.964166227218854
 held_out_scores,N2,,Its AAD (%),10.54462630462886
 held_out_scores,N2,,Its data points,119
-held_out_scores,H2S,,Five-fold median held-out AAD (%),6.335946001342717
-held_out_scores,H2S,,Leave-one-series-out score (%),6.243546416298076
-held_out_scores,H2S,,Its AAD (%),17.23696153197243
+held_out_scores,H2S,,Five-fold median held-out AAD (%),5.64634235347633
+held_out_scores,H2S,,Leave-one-series-out score (%),8.050499297065674
+held_out_scores,H2S,,Its AAD (%),21.137762117963053
 held_out_scores,H2S,,Its data points,5
 held_out_scores,C2H6,,Five-fold median held-out AAD (%),9.533429534943664
-held_out_scores,C2H6,,Leave-one-series-out score (%),9.51726359130337
+held_out_scores,C2H6,,Leave-one-series-out score (%),9.517263588261056
 held_out_scores,C2H6,,Its AAD (%),10.543537249658085
 held_out_scores,C2H6,,Its data points,154
 held_out_scores,C3H8,,Five-fold median held-out AAD (%),4.945627869961394
@@ -164,18 +164,18 @@ held_out_scores,n-C4H10,,Five-fold median held-out AAD (%),9.69915395653273
 held_out_scores,n-C4H10,,Leave-one-series-out score (%),12.548025128110208
 held_out_scores,n-C4H10,,Its AAD (%),15.537581608880114
 held_out_scores,n-C4H10,,Its data points,20
-salt_shape_selection,H2,,Best held-out score (%),10.197230694589889
-salt_shape_selection,H2,,Cutoff (%),10.697230694589889
-salt_shape_selection,CH4,,Best held-out score (%),20.77481848574274
-salt_shape_selection,CH4,,Cutoff (%),21.27481848574274
-salt_shape_selection,CO2,,Best held-out score (%),6.256285957613843
-salt_shape_selection,CO2,,Cutoff (%),6.756285957613843
+salt_shape_selection,H2,,Best held-out score (%),10.197230692345702
+salt_shape_selection,H2,,Cutoff (%),10.697230692345702
+salt_shape_selection,CH4,,Best held-out score (%),18.391120240296225
+salt_shape_selection,CH4,,Cutoff (%),18.891120240296225
+salt_shape_selection,CO2,,Best held-out score (%),6.256285967550236
+salt_shape_selection,CO2,,Cutoff (%),6.756285967550236
 salt_shape_selection,N2,,Best held-out score (%),8.881800705584718
 salt_shape_selection,N2,,Cutoff (%),9.381800705584718
-salt_shape_selection,H2S,,Best held-out score (%),6.243546416298076
-salt_shape_selection,H2S,,Cutoff (%),6.743546416298076
-salt_shape_selection,C2H6,,Best held-out score (%),9.51726359130337
-salt_shape_selection,C2H6,,Cutoff (%),10.01726359130337
+salt_shape_selection,H2S,,Best held-out score (%),7.856157583716184
+salt_shape_selection,H2S,,Cutoff (%),8.356157583716184
+salt_shape_selection,C2H6,,Best held-out score (%),9.517263588261056
+salt_shape_selection,C2H6,,Cutoff (%),10.017263588261056
 salt_shape_selection,C3H8,,Best held-out score (%),19.99182299938375
 salt_shape_selection,C3H8,,Cutoff (%),20.49182299938375
 salt_shape_selection,n-C4H10,,Best held-out score (%),12.548025128110208

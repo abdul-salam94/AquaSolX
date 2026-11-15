@@ -1,5 +1,7 @@
 # Data
 
+The reviewer-response update adds `article_mixture/` for Figure 9 and Table 8, `article_point_metadata.csv` for original source identities and the final article's figure labels, and `freshwater_series_order.csv` for the source-group order before the seeded cross-validation shuffle. These supplementary inputs do not alter the single-gas experimental CSVs below. Figure labels omit the extra words `experimental table`, `smoothed table` and year-letter suffixes as in the approved R1 drawings. Named Kobayashi-Katz phase and measurement subsets remain distinct; the original source identity remains explicit. `henry_reference.csv` supplies the 15 experimental propane Henry constants of Rettich et al. (2024), Table 3, and nine recommended n-butane mole fractions of Hayduk (1986), IUPAC SDS-24, Table 1. The butane conversion uses 101325 Pa gas partial pressure, pure-gas Peng-Robinson fugacity and the 76.6 cm3/mol infinite-dilution volume of Moore and Battino (1982), as in SI Table S5.1.
+
 The measured data points behind the paper and its Supporting Information: every calibration (fit) data point, every
 validation data point and every data point set aside before fitting, because it lies outside the range of the fit or
 for another reason (Table 2 of the paper counts both). The values come
@@ -403,3 +405,5 @@ temperature range of the water model`. No step fits or scores these data points;
 - `Zelvenskii1937`: Zel'venskii YD. Zh. Khim. Prom. 14 (1937) 1250-1257.
 - `Zhao2015`: Zhao H, Fedkin MV, Dilmore RM, Lvov SN. Geochim. Cosmochim. Acta 149 (2015) 165-189. https://doi.org/10.1016/j.gca.2014.11.004
 - `Zhao2015b`: Zhao H, Fedkin MV, Dilmore RM, Lvov SN. Geochim. Cosmochim. Acta 149 (2015) 165-189. https://doi.org/10.1016/j.gca.2014.11.004
+
+`article_comparison_ranges.json` supplies the range bounds used for the second lines of article Tables 4 and 6. Stated validity takes priority; where none is stated, the fitted-data range is used. Closed decimal bounds form a union, with no rounding or tolerance. The Burgoyne-Nielsen CO2/H2S comparison omits states within 10% of pure-gas saturation pressure. Range limits and the phase screen follow the article comparison protocol.

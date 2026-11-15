@@ -1,0 +1,373 @@
+[
+  {
+    "key": "bian_co2_nacl",
+    "gas": "CO2",
+    "medium": "NaCl brine",
+    "quantity": "xsf",
+    "box": [
+      [
+        303.15,
+        413.15
+      ],
+      [
+        5,
+        40
+      ],
+      [
+        0.17,
+        5.0
+      ]
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Bian 2019 (CPA-WS)",
+    "printed_range": "303.15-413.15 K; 5-40 MPa; 0.17-5 mol/kg",
+    "literature_error": "3.56 (n not printed; 72 listed in Table 2)"
+  },
+  {
+    "key": "x25_H2S_nacl",
+    "gas": "H2S",
+    "medium": "NaCl brine",
+    "quantity": "xsf",
+    "box": [
+      [
+        296.15,
+        428.46
+      ],
+      [
+        0.1,
+        32.3
+      ],
+      [
+        0.92,
+        5.95
+      ]
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Xiong 2025 (ePR-CPA)",
+    "printed_range": "296.15-428.46 K; 0.1-32.3 MPa; 0.92-5.95 mol/kg",
+    "literature_error": "8.13 (255)"
+  },
+  {
+    "key": "x25_N2_nacl",
+    "gas": "N2",
+    "medium": "NaCl brine",
+    "quantity": "xsf",
+    "box": [
+      [
+        278.2,
+        398.15
+      ],
+      [
+        0.1,
+        61.61
+      ],
+      [
+        0.12,
+        6.12
+      ]
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Xiong 2025 (ePR-CPA)",
+    "printed_range": "278.2-398.15 K; 0.1-61.61 MPa; 0.12-6.12 mol/kg",
+    "literature_error": "5.31 (229)"
+  },
+  {
+    "key": "x25_H2_nacl",
+    "gas": "H2",
+    "medium": "NaCl brine",
+    "quantity": "xsf",
+    "box": [
+      [
+        298.15,
+        423.15
+      ],
+      [
+        1.99,
+        45.81
+      ],
+      [
+        0,
+        5.0
+      ]
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Xiong 2025 (ePR-CPA)",
+    "printed_range": "298.15-423.15 K; 1.99-45.81 MPa; 0-5 mol/kg",
+    "literature_error": "9.42 (98)"
+  },
+  {
+    "key": "x25_C3H8_water",
+    "gas": "C3H8",
+    "medium": "fresh water",
+    "quantity": "xsf",
+    "box": [
+      [
+        310.93,
+        422.04
+      ],
+      [
+        0.15,
+        19.22
+      ],
+      null
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Xiong 2025 (ePR-CPA)",
+    "printed_range": "310.93-422.04 K; 0.15-19.22 MPa; 0 mol/kg",
+    "literature_error": "4.24 (162)"
+  },
+  {
+    "key": "chabab19_co2_nacl_storage",
+    "gas": "CO2",
+    "medium": "NaCl brine",
+    "quantity": "xsf",
+    "box": [
+      [
+        297,
+        433.08
+      ],
+      [
+        5,
+        60
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Chabab 2019 (ePR-CPA), storage conditions",
+    "printed_range": "297.00-433.08 K; 5-60 MPa; 0-6.00 mol/kg",
+    "literature_error": "6.6 (506)"
+  },
+  {
+    "key": "s19_co2_water",
+    "gas": "CO2",
+    "medium": "fresh water",
+    "quantity": "m",
+    "box": [
+      [
+        273.75,
+        473.15
+      ],
+      [
+        0.095,
+        82.88
+      ],
+      null
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Sun 2019 (eCPA)",
+    "printed_range": "273.75-473.15 K; 0.095-82.88 MPa; 0 mol/kg",
+    "literature_error": "8.3 (328)"
+  },
+  {
+    "key": "s19_ch4_water",
+    "gas": "CH4",
+    "medium": "fresh water",
+    "quantity": "m",
+    "box": [
+      [
+        274.19,
+        444.26
+      ],
+      [
+        0.101,
+        100.0
+      ],
+      null
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Sun 2019 (eCPA)",
+    "printed_range": "274.19-444.26 K; 0.101-100 MPa; 0 mol/kg",
+    "literature_error": "12.2 (206)"
+  },
+  {
+    "key": "sl21_c2h6_nacl",
+    "gas": "C2H6",
+    "medium": "NaCl brine",
+    "quantity": "xsf",
+    "box": [
+      [
+        273.15,
+        348.15
+      ],
+      [
+        0.1,
+        1.6
+      ],
+      [
+        0.25,
+        5.4
+      ]
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Sun and Liang 2021 (eCPA)",
+    "printed_range": "273.15-348.15 K; 0.1-1.6 MPa; 0.25-5.4 mol/kg",
+    "literature_error": "5.8 (not printed)"
+  },
+  {
+    "key": "m2_n2_water",
+    "gas": "N2",
+    "medium": "fresh water",
+    "quantity": "m",
+    "box": [
+      [
+        324.65,
+        398.15
+      ],
+      [
+        10.13,
+        61.6
+      ],
+      null
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Moortgat 2026 Part II (ms-eCPA)",
+    "printed_range": "324.65-398.15 K; 10.13-61.6 MPa; 0 mol/kg",
+    "literature_error": "1.09 (18)"
+  },
+  {
+    "key": "m2_n2_nacl",
+    "gas": "N2",
+    "medium": "NaCl brine",
+    "quantity": "m",
+    "box": [
+      [
+        324.65,
+        398.15
+      ],
+      [
+        10.13,
+        61.6
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Moortgat 2026 Part II (ms-eCPA)",
+    "printed_range": "324.65-398.15 K; 10.13-61.6 MPa; 1-4 mol/kg",
+    "literature_error": "3.66 (33)"
+  },
+  {
+    "key": "m2_h2_nacl",
+    "gas": "H2",
+    "medium": "NaCl brine",
+    "quantity": "m",
+    "box": [
+      [
+        298,
+        423
+      ],
+      [
+        0,
+        45.8
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "tolerance": [
+      0.06,
+      0.011,
+      0.006
+    ],
+    "paper": "Moortgat 2026 Part II (ms-eCPA)",
+    "printed_range": "298-423 K; P \u226445.8 MPa, lower bound not printed; 1-5 mol/kg",
+    "literature_error": "9.13 (71)"
+  },
+  {
+    "key": "m2_c2h6_water",
+    "gas": "C2H6",
+    "medium": "fresh water",
+    "quantity": "m",
+    "box": [
+      [
+        283,
+        444
+      ],
+      [
+        0.4,
+        68.5
+      ],
+      null
+    ],
+    "tolerance": [
+      0.6,
+      0.06,
+      0.006
+    ],
+    "paper": "Moortgat 2026 Part II (ms-eCPA)",
+    "printed_range": "283-444 K; 0.4-68.5 MPa; 0 mol/kg",
+    "literature_error": "7.3 (104)"
+  },
+  {
+    "key": "m2_c3h8_water",
+    "gas": "C3H8",
+    "medium": "fresh water",
+    "quantity": "m",
+    "box": [
+      [
+        288,
+        428
+      ],
+      null,
+      null
+    ],
+    "tolerance": [
+      0.6,
+      0.06,
+      0.006
+    ],
+    "paper": "Moortgat 2026 Part II (ms-eCPA)",
+    "printed_range": "288-428 K; P not printed; 0 mol/kg",
+    "literature_error": "2.4 (175)"
+  }
+]

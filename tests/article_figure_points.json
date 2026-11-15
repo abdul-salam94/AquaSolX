@@ -1,0 +1,5190 @@
+[
+  {
+    "label": "Figure 2",
+    "file": "fig2.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.008211,
+            "atol": 5e-07
+          },
+          "x_model": {
+            "value": 3.0738572e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.38626879,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 85,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 1.666,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 0.0090498952,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0088699976,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 1566,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 34.48,
+            "atol": 0.005
+          },
+          "y_w_model": {
+            "value": 0.008701336,
+            "atol": 5e-10
+          },
+          "y_w_measured": {
+            "value": 0.0075,
+            "atol": 5e-05
+          }
+        }
+      },
+      {
+        "row": 2601,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 29.35,
+            "atol": 0.005
+          },
+          "x_model": {
+            "value": 0.071677874,
+            "atol": 5e-10
+          },
+          "y_w_model": {
+            "value": 0.07053587,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 3660,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 81.1614,
+            "atol": 5e-05
+          },
+          "x_model": {
+            "value": 0.0040621418,
+            "atol": 5e-11
+          },
+          "y_w_model": {
+            "value": 0.00052745771,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 3785,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 60.795,
+            "atol": 0.0005
+          },
+          "y_w_model": {
+            "value": 0.00060453726,
+            "atol": 5e-12
+          },
+          "y_w_measured": {
+            "value": 0.000582408,
+            "atol": 5e-10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure 3",
+    "file": "fig3.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.097,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 4.2940063e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.0063338092,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 81,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101937,
+            "atol": 5e-07
+          },
+          "x_model": {
+            "value": 4.5129367e-05,
+            "atol": 5e-13
+          },
+          "x_measured": {
+            "value": 4.4211315e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 876,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 324.65,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 20.265,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 0.0023258782,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0022789974,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 1431,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.050677377,
+            "atol": 5e-10
+          },
+          "x_model": {
+            "value": 1.2814993e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.062523299,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 2219,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00041960194,
+            "atol": 5e-12
+          },
+          "y_w_model": {
+            "value": 0.014694357,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 2268,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 410.928,
+            "atol": 0.0005
+          },
+          "P_MPa": {
+            "value": 3.3887731,
+            "atol": 5e-08
+          },
+          "y_w_model": {
+            "value": 0.079971677,
+            "atol": 5e-10
+          },
+          "y_w_measured": {
+            "value": 0.0746,
+            "atol": 5e-05
+          },
+          "model_at_panel_T": {
+            "value": 0.12573117,
+            "atol": 5e-09
+          },
+          "plotted": {
+            "value": 0.11728584,
+            "atol": 5e-09
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure 4",
+    "file": "fig4.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_K": {
+            "value": 328.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 6.89,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.015571687,
+            "atol": 5e-10
+          },
+          "x_measured": {
+            "value": 0.01609999,
+            "atol": 5e-09
+          },
+          "m_model": {
+            "value": 0.8780324,
+            "atol": 5e-08
+          },
+          "m_measured": {
+            "value": 0.908309,
+            "atol": 5e-07
+          },
+          "deviation_pct": {
+            "value": -3.33329,
+            "atol": 5e-06
+          }
+        }
+      },
+      {
+        "row": 4370,
+        "values": {
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 24.88,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0044947056,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0045289917,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.25062054,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.252541,
+            "atol": 5e-07
+          },
+          "deviation_pct": {
+            "value": -0.760454,
+            "atol": 5e-07
+          }
+        }
+      },
+      {
+        "row": 8739,
+        "values": {
+          "T_K": {
+            "value": 293.2,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 0.099079,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 4.224,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 4.2977212e-06,
+            "atol": 5e-14
+          },
+          "x_measured": {
+            "value": 5.0699686e-06,
+            "atol": 5e-14
+          },
+          "m_model": {
+            "value": 0.0002385608,
+            "atol": 5e-11
+          },
+          "m_measured": {
+            "value": 0.00028142745,
+            "atol": 5e-12
+          },
+          "deviation_pct": {
+            "value": -15.2319,
+            "atol": 5e-05
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure 5",
+    "file": "fig5.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 11.0,
+            "atol": 0.5
+          },
+          "P_rep_MPa": {
+            "value": 11.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "m_model_fresh": {
+            "value": 1.4480531,
+            "atol": 5e-08
+          },
+          "m_model_brine": {
+            "value": 1.4480531,
+            "atol": 5e-08
+          },
+          "ratio_model": {
+            "value": 1.0,
+            "atol": 0.5
+          }
+        }
+      },
+      {
+        "row": 41,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.1,
+            "atol": 0.05
+          },
+          "P_rep_MPa": {
+            "value": 11.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 0.00100289,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.0336504,
+            "atol": 5e-08
+          },
+          "m_model_brine": {
+            "value": 0.032584224,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 1901,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.19,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 36.62,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 0.353389,
+            "atol": 5e-07
+          },
+          "m_measured": {
+            "value": 1.31256,
+            "atol": 5e-06
+          },
+          "m_model_brine": {
+            "value": 1.3387274,
+            "atol": 5e-08
+          }
+        }
+      },
+      {
+        "row": 3161,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.126366,
+            "atol": 5e-07
+          },
+          "P_rep_MPa": {
+            "value": 0.126366,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "m_model_fresh": {
+            "value": 0.0004105371,
+            "atol": 5e-11
+          },
+          "m_model_brine": {
+            "value": 0.0004105371,
+            "atol": 5e-11
+          },
+          "ratio_model": {
+            "value": 1.0,
+            "atol": 0.5
+          }
+        }
+      },
+      {
+        "row": 4445,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.0989675,
+            "atol": 5e-08
+          },
+          "P_rep_MPa": {
+            "value": 0.0989675,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 4.224,
+            "atol": 0.0005
+          },
+          "m_model_fresh": {
+            "value": 0.0012032927,
+            "atol": 5e-11
+          },
+          "m_model_brine": {
+            "value": 0.00020151257,
+            "atol": 5e-12
+          },
+          "ratio_model": {
+            "value": 0.16746762,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 4457,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 293.2,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 0.099079,
+            "atol": 5e-07
+          },
+          "P_rep_MPa": {
+            "value": 0.0989675,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 4.224,
+            "atol": 0.0005
+          },
+          "m_measured": {
+            "value": 0.00028142745,
+            "atol": 5e-12
+          },
+          "m_model_fresh": {
+            "value": 0.0014265151,
+            "atol": 5e-11
+          },
+          "m_model_brine": {
+            "value": 0.0002385608,
+            "atol": 5e-11
+          },
+          "ratio_measured": {
+            "value": 0.19728319,
+            "atol": 5e-09
+          },
+          "ratio_model": {
+            "value": 0.16723329,
+            "atol": 5e-09
+          },
+          "sort_rank": {
+            "value": 11.0,
+            "atol": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure 6",
+    "file": "fig6.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101976,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.375724e-05,
+            "atol": 5e-12
+          },
+          "m_model": {
+            "value": 0.00076365339,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2460,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101976,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.280473,
+            "atol": 5e-07
+          },
+          "x_model": {
+            "value": 1.3019285e-05,
+            "atol": 5e-13
+          },
+          "m_model": {
+            "value": 0.00072268954,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2820,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.2,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 10.071,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0010984642,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0010701196,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.06104108,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.0594643,
+            "atol": 5e-08
+          },
+          "deviation_pct": {
+            "value": 2.65164,
+            "atol": 5e-06
+          },
+          "m_plotted": {
+            "value": 0.059472918,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 5499,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101976,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 3.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 6.7520203e-06,
+            "atol": 5e-14
+          },
+          "m_model": {
+            "value": 0.00037479661,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 5692,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.2,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 14.99,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 5.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00070847111,
+            "atol": 5e-12
+          },
+          "x_measured": {
+            "value": 0.00066199953,
+            "atol": 5e-12
+          },
+          "m_model": {
+            "value": 0.039354004,
+            "atol": 5e-10
+          },
+          "m_measured": {
+            "value": 0.0367709,
+            "atol": 5e-08
+          },
+          "deviation_pct": {
+            "value": 7.02486,
+            "atol": 5e-06
+          },
+          "m_plotted": {
+            "value": 0.036769899,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 5711,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101976,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 8.8675492e-06,
+            "atol": 5e-14
+          },
+          "m_model": {
+            "value": 0.00049222814,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 10695,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 45.81,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 5.34824,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.0021330072,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.11865298,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 10995,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 45.81,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0027856128,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.15505694,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 11024,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 45.81,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 2.5,
+            "atol": 0.05
+          },
+          "x_model": {
+            "value": 0.0037487853,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.004242002,
+            "atol": 5e-10
+          },
+          "m_model": {
+            "value": 0.20887222,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.23647,
+            "atol": 5e-06
+          },
+          "deviation_pct": {
+            "value": -11.6707,
+            "atol": 5e-05
+          },
+          "m_plotted": {
+            "value": 0.23647,
+            "atol": 5e-06
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure 7",
+    "file": "fig7.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.0071216,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 2.4097569e-05,
+            "atol": 5e-13
+          },
+          "m_model": {
+            "value": 0.0013376506,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 2460,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.0071216,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.375,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 2.2307546e-05,
+            "atol": 5e-13
+          },
+          "m_model": {
+            "value": 0.0012382846,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 2820,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 288.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.103031,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.2,
+            "atol": 0.05
+          },
+          "x_model": {
+            "value": 0.00077473574,
+            "atol": 5e-12
+          },
+          "x_measured": {
+            "value": 0.0007794536,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.043037711,
+            "atol": 5e-10
+          },
+          "m_measured": {
+            "value": 0.0433,
+            "atol": 5e-05
+          },
+          "deviation_pct": {
+            "value": -0.605748,
+            "atol": 5e-07
+          },
+          "m_plotted": {
+            "value": 0.032212458,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 6310,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 4.795,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 1.794,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 0.009094871,
+            "atol": 5e-10
+          },
+          "x_measured": {
+            "value": 0.0093834785,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.50947567,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.525796,
+            "atol": 5e-07
+          },
+          "deviation_pct": {
+            "value": -3.10393,
+            "atol": 5e-06
+          }
+        }
+      },
+      {
+        "row": 6553,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.0071216,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          }
+        }
+      },
+      {
+        "row": 9013,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.0071216,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.14451,
+            "atol": 5e-06
+          }
+        }
+      },
+      {
+        "row": 12090,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 6.16946,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.01558477,
+            "atol": 5e-09
+          },
+          "m_model": {
+            "value": 0.87878179,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 12450,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 6.0045,
+            "atol": 5e-05
+          },
+          "x_model": {
+            "value": 0.015895089,
+            "atol": 5e-10
+          },
+          "m_model": {
+            "value": 0.89656245,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 12620,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 413.2,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 40.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 5.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.012673326,
+            "atol": 5e-10
+          },
+          "x_measured": {
+            "value": 0.012681996,
+            "atol": 5e-10
+          },
+          "m_model": {
+            "value": 0.71250629,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.713,
+            "atol": 0.0005
+          },
+          "deviation_pct": {
+            "value": -0.0692434,
+            "atol": 5e-08
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure 8",
+    "file": "fig8.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.024644,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00014409033,
+            "atol": 5e-12
+          },
+          "m_model": {
+            "value": 0.0079993814,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 2460,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.024644,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00012780113,
+            "atol": 5e-12
+          },
+          "m_model": {
+            "value": 0.0070949475,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 2820,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 313.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.3429,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 4.007,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 0.0026022505,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0023185828,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.14482372,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.129,
+            "atol": 0.0005
+          },
+          "deviation_pct": {
+            "value": 12.2664,
+            "atol": 5e-05
+          },
+          "m_plotted": {
+            "value": 0.11018094,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 5688,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.024644,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 5.97009,
+            "atol": 5e-06
+          }
+        }
+      },
+      {
+        "row": 5773,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 359.35,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 1.295947,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0077286018,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0075273423,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.432344,
+            "atol": 5e-07
+          },
+          "m_measured": {
+            "value": 0.421,
+            "atol": 0.0005
+          },
+          "deviation_pct": {
+            "value": 2.69454,
+            "atol": 5e-06
+          },
+          "m_plotted": {
+            "value": 0.47587967,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 5837,
+        "values": {
+          "T_iso_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.024644,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          }
+        }
+      },
+      {
+        "row": 11098,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 32.3,
+            "atol": 0.05
+          },
+          "m_NaCl": {
+            "value": 6.02,
+            "atol": 0.005
+          },
+          "x_model": {
+            "value": 0.040064187,
+            "atol": 5e-10
+          },
+          "m_model": {
+            "value": 2.3167178,
+            "atol": 5e-08
+          }
+        }
+      },
+      {
+        "row": 11398,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 32.3,
+            "atol": 0.05
+          },
+          "m_NaCl": {
+            "value": 6.01,
+            "atol": 0.005
+          },
+          "x_model": {
+            "value": 0.040102167,
+            "atol": 5e-10
+          },
+          "m_model": {
+            "value": 2.3190057,
+            "atol": 5e-08
+          }
+        }
+      },
+      {
+        "row": 11426,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 434.65,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 2.303117,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 6.01,
+            "atol": 0.005
+          },
+          "x_model": {
+            "value": 0.0037519371,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.003715308,
+            "atol": 5e-10
+          },
+          "m_model": {
+            "value": 0.2090485,
+            "atol": 5e-08
+          },
+          "m_measured": {
+            "value": 0.207,
+            "atol": 0.0005
+          },
+          "deviation_pct": {
+            "value": 0.989612,
+            "atol": 5e-07
+          },
+          "m_plotted": {
+            "value": 0.23691886,
+            "atol": 5e-09
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S7.1",
+    "file": "figS7.1.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101938,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.636254e-05,
+            "atol": 5e-12
+          },
+          "y_w_model": {
+            "value": 0.0060098872,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 60,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101938,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.636254e-05,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2520,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101938,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.34248e-05,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 2820,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 277.7,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 0.102171,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.5739237e-05,
+            "atol": 5e-13
+          },
+          "x_measured": {
+            "value": 1.6669981e-05,
+            "atol": 5e-13
+          },
+          "model_at_panel_T": {
+            "value": 1.6400141e-05,
+            "atol": 5e-13
+          },
+          "plotted": {
+            "value": 1.7369969e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 5711,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.104495,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.4107799e-05,
+            "atol": 5e-13
+          },
+          "x_measured": {
+            "value": 1.418712e-05,
+            "atol": 5e-12
+          },
+          "model_at_panel_T": {
+            "value": 1.4107799e-05,
+            "atol": 5e-13
+          },
+          "plotted": {
+            "value": 1.418712e-05,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 5720,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101938,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.2067548e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.12147874,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 5780,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101938,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.2067548e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 8240,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101938,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 9.9485977e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 8626,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 81.1614,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.010265961,
+            "atol": 5e-10
+          },
+          "y_w_model": {
+            "value": 0.0020297287,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 11086,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 81.1614,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 5.34824,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.0035597379,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 11386,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 81.1614,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 5.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0038139379,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 11422,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 367.6,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 13.79,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "y_w_model": {
+            "value": 0.0069225343,
+            "atol": 5e-11
+          },
+          "y_w_measured": {
+            "value": 0.0065,
+            "atol": 5e-05
+          },
+          "model_at_panel_T": {
+            "value": 0.0084402763,
+            "atol": 5e-11
+          },
+          "plotted": {
+            "value": 0.0079251028,
+            "atol": 5e-11
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S8.1",
+    "file": "figS8.1.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.097,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 4.2940063e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.0063338092,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 60,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.097,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 4.2940063e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 2520,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.097,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 3.0758957e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 2880,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.95,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101973,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 4.4124299e-05,
+            "atol": 5e-13
+          },
+          "x_measured": {
+            "value": 4.504995e-05,
+            "atol": 5e-12
+          },
+          "model_at_panel_T": {
+            "value": 4.5145328e-05,
+            "atol": 5e-13
+          },
+          "plotted": {
+            "value": 4.6092398e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 3020,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 3.3030998,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00076116797,
+            "atol": 5e-12
+          },
+          "y_w_model": {
+            "value": 0.0011065646,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 4280,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 3.3030998,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 3.1101,
+            "atol": 5e-05
+          },
+          "x_model": {
+            "value": 0.0003096936,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 5690,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.097,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 7.6617349e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 5933,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 295.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 20.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0029298507,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0031427659,
+            "atol": 5e-11
+          },
+          "model_at_panel_T": {
+            "value": 0.0028303761,
+            "atol": 5e-11
+          },
+          "plotted": {
+            "value": 0.0030360624,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 6070,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0054507887,
+            "atol": 5e-11
+          },
+          "y_w_model": {
+            "value": 0.00060849218,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 8530,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 6.2202,
+            "atol": 5e-05
+          },
+          "x_model": {
+            "value": 0.0011172653,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 8890,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 6.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0011817458,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 8986,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 313.0,
+            "atol": 0.5
+          },
+          "P_MPa": {
+            "value": 89.63,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "y_w_model": {
+            "value": 0.0004216928,
+            "atol": 5e-11
+          },
+          "y_w_measured": {
+            "value": 0.000467,
+            "atol": 5e-07
+          },
+          "model_at_panel_T": {
+            "value": 0.00064179692,
+            "atol": 5e-12
+          },
+          "plotted": {
+            "value": 0.00071075238,
+            "atol": 5e-12
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S8.2",
+    "file": "figS8.2.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101937,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.7038611e-05,
+            "atol": 5e-13
+          },
+          "m_model": {
+            "value": 0.00094580274,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2460,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101937,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.939899,
+            "atol": 5e-07
+          },
+          "x_model": {
+            "value": 1.3473772e-05,
+            "atol": 5e-13
+          },
+          "m_model": {
+            "value": 0.0007479181,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 2760,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 324.65,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 10.1325,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0011253423,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.001095362,
+            "atol": 5e-10
+          },
+          "m_model": {
+            "value": 0.062536366,
+            "atol": 5e-10
+          },
+          "m_measured": {
+            "value": 0.060868504,
+            "atol": 5e-10
+          },
+          "deviation_pct": {
+            "value": 2.74011,
+            "atol": 5e-06
+          },
+          "m_plotted": {
+            "value": 0.061357001,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 5821,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.0,
+            "atol": 0.5
+          },
+          "P_MPa": {
+            "value": 29.5,
+            "atol": 0.05
+          },
+          "m_NaCl": {
+            "value": 1.05939,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.0022854413,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0022588813,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.12715187,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.12567084,
+            "atol": 5e-09
+          },
+          "deviation_pct": {
+            "value": 1.1785,
+            "atol": 5e-05
+          }
+        }
+      },
+      {
+        "row": 5822,
+        "values": {
+          "T_iso_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101937,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          }
+        }
+      },
+      {
+        "row": 8312,
+        "values": {
+          "T_iso_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 3.2656341,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.055034,
+            "atol": 5e-07
+          },
+          "x_model": {
+            "value": 0.00046465497,
+            "atol": 5e-12
+          },
+          "m_model": {
+            "value": 0.02580426,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 11252,
+        "values": {
+          "T_iso_K": {
+            "value": 448.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 448.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 93.199878,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 6.2202,
+            "atol": 5e-05
+          },
+          "x_model": {
+            "value": 0.0028667585,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.15958678,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 11612,
+        "values": {
+          "T_iso_K": {
+            "value": 448.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 448.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 93.199878,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 5.4052,
+            "atol": 5e-05
+          },
+          "x_model": {
+            "value": 0.003311656,
+            "atol": 5e-10
+          },
+          "m_model": {
+            "value": 0.18443563,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 11701,
+        "values": {
+          "T_iso_K": {
+            "value": 448.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 443.65,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 24.399856,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 5.39107,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.0013469157,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0015794723,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.074866022,
+            "atol": 5e-10
+          },
+          "m_measured": {
+            "value": 0.087812731,
+            "atol": 5e-10
+          },
+          "deviation_pct": {
+            "value": -14.7435,
+            "atol": 5e-05
+          },
+          "m_plotted": {
+            "value": 0.090934694,
+            "atol": 5e-10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S9.1",
+    "file": "figS9.1.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.008211,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 3.0738572e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.38626879,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 64,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.008211,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 3.0738572e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 2524,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.008211,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 2.4832532e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 2884,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 297.0,
+            "atol": 0.5
+          },
+          "P_MPa": {
+            "value": 12.41,
+            "atol": 0.005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.026073779,
+            "atol": 5e-10
+          },
+          "x_measured": {
+            "value": 0.022195433,
+            "atol": 5e-10
+          },
+          "model_at_panel_T": {
+            "value": 0.025758945,
+            "atol": 5e-10
+          },
+          "plotted": {
+            "value": 0.021927428,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 3162,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.71338954,
+            "atol": 5e-09
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0024121911,
+            "atol": 5e-11
+          },
+          "y_w_model": {
+            "value": 0.018355458,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 4424,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.98134517,
+            "atol": 5e-09
+          },
+          "m_NaCl": {
+            "value": 3.08473,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.0018220263,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 5834,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.008211,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          }
+        }
+      },
+      {
+        "row": 6086,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 328.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 12.2,
+            "atol": 0.05
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.019998045,
+            "atol": 5e-10
+          },
+          "x_measured": {
+            "value": 0.020568984,
+            "atol": 5e-10
+          },
+          "model_at_panel_T": {
+            "value": 0.020733265,
+            "atol": 5e-10
+          },
+          "plotted": {
+            "value": 0.021325194,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 6307,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.035996863,
+            "atol": 5e-10
+          },
+          "y_w_model": {
+            "value": 0.015262049,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 8767,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 6.16946,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.015907892,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 9127,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 6.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.01611153,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 9287,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 358.16,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 70.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "y_w_model": {
+            "value": 0.019154868,
+            "atol": 5e-10
+          },
+          "y_w_measured": {
+            "value": 0.01653,
+            "atol": 5e-06
+          },
+          "model_at_panel_T": {
+            "value": 0.015688526,
+            "atol": 5e-10
+          },
+          "plotted": {
+            "value": 0.013538665,
+            "atol": 5e-10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S10.1",
+    "file": "figS10.1.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.045891,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 8.3853075e-06,
+            "atol": 5e-14
+          },
+          "y_w_model": {
+            "value": 0.013349673,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 60,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.045891,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 8.3853075e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 2520,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.045891,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 5.8147566e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 2880,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 275.01,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.102024,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.7930028e-05,
+            "atol": 5e-13
+          },
+          "x_measured": {
+            "value": 1.8459917e-05,
+            "atol": 5e-13
+          },
+          "model_at_panel_T": {
+            "value": 1.8756712e-05,
+            "atol": 5e-13
+          },
+          "plotted": {
+            "value": 1.9311032e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 2972,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 2.0561782,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00023288727,
+            "atol": 5e-12
+          },
+          "y_w_model": {
+            "value": 0.0016698546,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 4232,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 2.0561782,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 3.12996,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.00010095959,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 5642,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.045891,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.7872132e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 5864,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 288.11,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 4.042,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00051207829,
+            "atol": 5e-12
+          },
+          "x_measured": {
+            "value": 0.0005169999,
+            "atol": 5e-11
+          },
+          "model_at_panel_T": {
+            "value": 0.00044340266,
+            "atol": 5e-12
+          },
+          "plotted": {
+            "value": 0.00044766424,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 5951,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 81.1614,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0040621418,
+            "atol": 5e-11
+          },
+          "y_w_model": {
+            "value": 0.00052745771,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 8411,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 81.1614,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 6.25993,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.0011411598,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 8771,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 81.1614,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 6.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0011893031,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 8847,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 60.795,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "y_w_model": {
+            "value": 0.00060453726,
+            "atol": 5e-12
+          },
+          "y_w_measured": {
+            "value": 0.000582408,
+            "atol": 5e-10
+          },
+          "model_at_panel_T": {
+            "value": 0.00060453726,
+            "atol": 5e-12
+          },
+          "plotted": {
+            "value": 0.000582408,
+            "atol": 5e-10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S10.2",
+    "file": "figS10.2.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.102553,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 8.3542195e-06,
+            "atol": 5e-14
+          },
+          "m_model": {
+            "value": 0.00046373353,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2460,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.102553,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.863982,
+            "atol": 5e-07
+          },
+          "x_model": {
+            "value": 6.8063295e-06,
+            "atol": 5e-14
+          },
+          "m_model": {
+            "value": 0.00037781127,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2760,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.102553,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 4.85585,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 3.0450245e-06,
+            "atol": 5e-14
+          },
+          "m_model": {
+            "value": 0.00016902506,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2820,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 324.65,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 10.1325,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00064301694,
+            "atol": 5e-12
+          },
+          "x_measured": {
+            "value": 0.00060367508,
+            "atol": 5e-12
+          },
+          "m_model": {
+            "value": 0.03571583,
+            "atol": 5e-09
+          },
+          "m_measured": {
+            "value": 0.0335293,
+            "atol": 5e-08
+          },
+          "deviation_pct": {
+            "value": 6.52125,
+            "atol": 5e-06
+          },
+          "m_plotted": {
+            "value": 0.033746491,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 2870,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 328.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.117086,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 3.82687,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 4.0661428e-06,
+            "atol": 5e-14
+          },
+          "x_measured": {
+            "value": 4.1322558e-06,
+            "atol": 5e-14
+          },
+          "m_model": {
+            "value": 0.00022570614,
+            "atol": 5e-12
+          },
+          "m_measured": {
+            "value": 0.000229376,
+            "atol": 5e-10
+          },
+          "deviation_pct": {
+            "value": -1.59993,
+            "atol": 5e-06
+          },
+          "m_plotted": {
+            "value": 0.00023899395,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 4123,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 2.653581,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 3.12996,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.00010110005,
+            "atol": 5e-12
+          },
+          "m_model": {
+            "value": 0.0056124729,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 7949,
+        "values": {
+          "T_iso_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 61.6056,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 6.25993,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.00077362694,
+            "atol": 5e-12
+          },
+          "m_model": {
+            "value": 0.042976068,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 8069,
+        "values": {
+          "T_iso_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 61.6056,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0012844438,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.071389163,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 8080,
+        "values": {
+          "T_iso_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 398.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 61.6056,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0012844438,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0013153018,
+            "atol": 5e-11
+          },
+          "m_model": {
+            "value": 0.071389163,
+            "atol": 5e-10
+          },
+          "m_measured": {
+            "value": 0.0731065,
+            "atol": 5e-08
+          },
+          "deviation_pct": {
+            "value": -2.34909,
+            "atol": 5e-06
+          },
+          "m_plotted": {
+            "value": 0.0731065,
+            "atol": 5e-08
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S11.1",
+    "file": "figS11.1.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.013139,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00018420238,
+            "atol": 5e-12
+          },
+          "y_w_model": {
+            "value": 0.24152094,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 64,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.013139,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00018420238,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2524,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.013139,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00015740476,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2884,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 300.65,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101325,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0017011069,
+            "atol": 5e-11
+          },
+          "x_measured": {
+            "value": 0.0016539451,
+            "atol": 5e-11
+          },
+          "model_at_panel_T": {
+            "value": 0.0018025759,
+            "atol": 5e-11
+          },
+          "plotted": {
+            "value": 0.001752601,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 3032,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.79706495,
+            "atol": 5e-09
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0088198678,
+            "atol": 5e-11
+          },
+          "y_w_model": {
+            "value": 0.016670668,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 4295,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.69819992,
+            "atol": 5e-09
+          },
+          "m_NaCl": {
+            "value": 3.01,
+            "atol": 0.005
+          },
+          "x_model": {
+            "value": 0.0050577052,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 5705,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.013139,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.7734245e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 5960,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.1,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 2.8084,
+            "atol": 5e-05
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.027921775,
+            "atol": 5e-10
+          },
+          "x_measured": {
+            "value": 0.02741997,
+            "atol": 5e-09
+          },
+          "model_at_panel_T": {
+            "value": 0.027902792,
+            "atol": 5e-10
+          },
+          "plotted": {
+            "value": 0.027401328,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 6127,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 32.5,
+            "atol": 0.05
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.077805845,
+            "atol": 5e-10
+          },
+          "y_w_model": {
+            "value": 0.070715611,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 8587,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 32.5,
+            "atol": 0.05
+          },
+          "m_NaCl": {
+            "value": 6.02,
+            "atol": 0.005
+          },
+          "x_model": {
+            "value": 0.038650237,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 8947,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 32.5,
+            "atol": 0.05
+          },
+          "m_NaCl": {
+            "value": 6.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.03871056,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 9033,
+        "values": {
+          "T_iso_K": {
+            "value": 373.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 373.95,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.744,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "y_w_model": {
+            "value": 0.14649378,
+            "atol": 5e-09
+          },
+          "y_w_measured": {
+            "value": 0.145864,
+            "atol": 5e-07
+          },
+          "model_at_panel_T": {
+            "value": 0.1424347,
+            "atol": 5e-08
+          },
+          "plotted": {
+            "value": 0.14182236,
+            "atol": 5e-09
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S12.1",
+    "file": "figS12.1.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101325,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 8.0634159e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.0060457863,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 64,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101325,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 8.0634159e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 2524,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101325,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 4.8750636e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 2884,
+        "values": {
+          "T_iso_K": {
+            "value": 273.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 274.26,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.393,
+            "atol": 0.0005
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00028819055,
+            "atol": 5e-12
+          },
+          "x_measured": {
+            "value": 0.00022369974,
+            "atol": 5e-12
+          },
+          "model_at_panel_T": {
+            "value": 0.00030233181,
+            "atol": 5e-12
+          },
+          "plotted": {
+            "value": 0.00023467649,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 2971,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 3.3746877,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00079933921,
+            "atol": 5e-12
+          },
+          "y_w_model": {
+            "value": 0.00094906733,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 4235,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 3.3746877,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 3.13977,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.00024511958,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 5645,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.101325,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 7.8151247e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 5860,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 308.16,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.106957,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 2.7577073e-05,
+            "atol": 5e-13
+          },
+          "x_measured": {
+            "value": 2.6866969e-05,
+            "atol": 5e-13
+          },
+          "model_at_panel_T": {
+            "value": 3.5537858e-05,
+            "atol": 5e-13
+          },
+          "plotted": {
+            "value": 3.4622766e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 5962,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0013187598,
+            "atol": 5e-11
+          },
+          "y_w_model": {
+            "value": 0.00051229682,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 8422,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 6.27954,
+            "atol": 5e-06
+          },
+          "x_model": {
+            "value": 0.00023059121,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 8782,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 6.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.0002441622,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 8831,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 310.928,
+            "atol": 0.0005
+          },
+          "P_MPa": {
+            "value": 13.633003,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "y_w_model": {
+            "value": 0.00063692842,
+            "atol": 5e-12
+          },
+          "y_w_measured": {
+            "value": 0.000802,
+            "atol": 5e-07
+          },
+          "model_at_panel_T": {
+            "value": 0.0011308524,
+            "atol": 5e-11
+          },
+          "plotted": {
+            "value": 0.0014239334,
+            "atol": 5e-11
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S13.1",
+    "file": "figS13.1.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.010172,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.9032226e-06,
+            "atol": 5e-14
+          },
+          "y_w_model": {
+            "value": 0.31169521,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 64,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.010172,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.9032226e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 2524,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.010172,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.2804608e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 2824,
+        "values": {
+          "T_iso_K": {
+            "value": 298.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 288.2,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 0.010453,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 3.3466996e-06,
+            "atol": 5e-14
+          },
+          "x_measured": {
+            "value": 2.6859898e-06,
+            "atol": 5e-14
+          },
+          "model_at_panel_T": {
+            "value": 1.9795022e-06,
+            "atol": 5e-14
+          },
+          "plotted": {
+            "value": 1.5887063e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 2921,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.63343592,
+            "atol": 5e-09
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 8.6262018e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.019278354,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 4183,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.48928192,
+            "atol": 5e-09
+          },
+          "m_NaCl": {
+            "value": 2.6575,
+            "atol": 5e-05
+          },
+          "x_model": {
+            "value": 2.2695216e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 5563,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.48928192,
+            "atol": 5e-09
+          },
+          "m_NaCl": {
+            "value": 3.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.9709186e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 5726,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 310.9,
+            "atol": 0.05
+          },
+          "P_MPa": {
+            "value": 0.983644,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00015927402,
+            "atol": 5e-12
+          },
+          "x_measured": {
+            "value": 0.00015669983,
+            "atol": 5e-12
+          },
+          "model_at_panel_T": {
+            "value": 0.00012730412,
+            "atol": 5e-12
+          },
+          "plotted": {
+            "value": 0.00012524663,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 5815,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 20.684271,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00026885747,
+            "atol": 5e-12
+          },
+          "y_w_model": {
+            "value": 0.0027080788,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 8275,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 20.684271,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 5.315,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 3.000485e-05,
+            "atol": 5e-12
+          }
+        }
+      },
+      {
+        "row": 8575,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 20.684271,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 5.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 3.4169478e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 8627,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 344.261,
+            "atol": 0.0005
+          },
+          "P_MPa": {
+            "value": 20.684271,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00026037513,
+            "atol": 5e-12
+          },
+          "x_measured": {
+            "value": 0.00025419971,
+            "atol": 5e-12
+          },
+          "model_at_panel_T": {
+            "value": 0.00026885747,
+            "atol": 5e-12
+          },
+          "plotted": {
+            "value": 0.00026248087,
+            "atol": 5e-12
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure S14.1",
+    "file": "figS14.1.csv",
+    "points": [
+      {
+        "row": 0,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.069782,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 7.3742776e-06,
+            "atol": 5e-14
+          },
+          "y_w_model": {
+            "value": 0.17679067,
+            "atol": 5e-09
+          }
+        }
+      },
+      {
+        "row": 64,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.069782,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 7.3742776e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 2524,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.069782,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 1.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 4.1951259e-06,
+            "atol": 5e-14
+          }
+        }
+      },
+      {
+        "row": 2764,
+        "values": {
+          "T_iso_K": {
+            "value": 323.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 313.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.10871,
+            "atol": 5e-06
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 1.5536619e-05,
+            "atol": 5e-13
+          },
+          "x_measured": {
+            "value": 1.4519984e-05,
+            "atol": 5e-13
+          },
+          "model_at_panel_T": {
+            "value": 1.2254471e-05,
+            "atol": 5e-13
+          },
+          "plotted": {
+            "value": 1.1452603e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 2832,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 1.941476,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 7.4337514e-05,
+            "atol": 5e-13
+          },
+          "y_w_model": {
+            "value": 0.0045362343,
+            "atol": 5e-11
+          }
+        }
+      },
+      {
+        "row": 4095,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 2.8094392,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 2.112,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 2.4967005e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 5445,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 0.069782,
+            "atol": 5e-07
+          },
+          "m_NaCl": {
+            "value": 3.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 8.0144605e-07,
+            "atol": 1e-14
+          }
+        }
+      },
+      {
+        "row": 5589,
+        "values": {
+          "T_iso_K": {
+            "value": 348.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 344.261,
+            "atol": 0.0005
+          },
+          "P_MPa": {
+            "value": 5.5158056,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 7.3428391e-05,
+            "atol": 5e-13
+          },
+          "x_measured": {
+            "value": 8.8999902e-05,
+            "atol": 5e-13
+          },
+          "model_at_panel_T": {
+            "value": 7.6977214e-05,
+            "atol": 5e-13
+          },
+          "plotted": {
+            "value": 9.3301302e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 5662,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 0.00041960194,
+            "atol": 5e-12
+          },
+          "y_w_model": {
+            "value": 0.014694357,
+            "atol": 5e-10
+          }
+        }
+      },
+      {
+        "row": 8122,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 4.224,
+            "atol": 0.0005
+          },
+          "x_model": {
+            "value": 7.0070552e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 8362,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "P_MPa": {
+            "value": 100.0,
+            "atol": 0.5
+          },
+          "m_NaCl": {
+            "value": 4.0,
+            "atol": 0.5
+          },
+          "x_model": {
+            "value": 7.3946289e-05,
+            "atol": 5e-13
+          }
+        }
+      },
+      {
+        "row": 8411,
+        "values": {
+          "T_iso_K": {
+            "value": 423.15,
+            "atol": 0.005
+          },
+          "T_K": {
+            "value": 410.928,
+            "atol": 0.0005
+          },
+          "P_MPa": {
+            "value": 3.3887731,
+            "atol": 5e-08
+          },
+          "m_NaCl": {
+            "value": 0.0,
+            "atol": 0.5
+          },
+          "y_w_model": {
+            "value": 0.079971677,
+            "atol": 5e-10
+          },
+          "y_w_measured": {
+            "value": 0.0746,
+            "atol": 5e-05
+          },
+          "model_at_panel_T": {
+            "value": 0.12573117,
+            "atol": 5e-09
+          },
+          "plotted": {
+            "value": 0.11728584,
+            "atol": 5e-09
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Figure 9",
+    "file": "fig9.csv",
+    "points": [
+      {
+        "row": 5,
+        "values": {
+          "P": {
+            "value": 75.0,
+            "atol": 1e-14
+          },
+          "T": {
+            "value": 344.15,
+            "atol": 1e-14
+          },
+          "xo": {
+            "value": 0.002229,
+            "atol": 1e-14
+          },
+          "xc": {
+            "value": 0.0023503326413369745,
+            "atol": 1e-14
+          },
+          "y": {
+            "value": 0.48200000000000004,
+            "atol": 1e-14
+          },
+          "out": {
+            "value": false,
+            "atol": 1e-14
+          }
+        }
+      },
+      {
+        "row": 17,
+        "values": {
+          "P": {
+            "value": 20.0,
+            "atol": 1e-14
+          },
+          "T": {
+            "value": 344.15,
+            "atol": 1e-14
+          },
+          "xo": {
+            "value": 0.000799,
+            "atol": 1e-14
+          },
+          "xc": {
+            "value": 0.0008644711194510982,
+            "atol": 1e-14
+          },
+          "y": {
+            "value": 0.23,
+            "atol": 1e-14
+          },
+          "out": {
+            "value": false,
+            "atol": 1e-14
+          }
+        }
+      },
+      {
+        "row": 29,
+        "values": {
+          "P": {
+            "value": 50.0,
+            "atol": 1e-14
+          },
+          "T": {
+            "value": 344.15,
+            "atol": 1e-14
+          },
+          "xo": {
+            "value": 0.00319,
+            "atol": 1e-14
+          },
+          "xc": {
+            "value": 0.0031077990888025834,
+            "atol": 1e-14
+          },
+          "y": {
+            "value": 0.8205,
+            "atol": 1e-14
+          },
+          "out": {
+            "value": false,
+            "atol": 1e-14
+          }
+        }
+      },
+      {
+        "row": 38,
+        "values": {
+          "P": {
+            "value": 12.87,
+            "atol": 1e-14
+          },
+          "T": {
+            "value": 333.25,
+            "atol": 1e-14
+          },
+          "xo": {
+            "value": 0.00079700055,
+            "atol": 1e-14
+          },
+          "xc": {
+            "value": 0.0007710852008885686,
+            "atol": 1e-14
+          },
+          "y": {
+            "value": 0.4349,
+            "atol": 1e-14
+          },
+          "out": {
+            "value": false,
+            "atol": 1e-14
+          }
+        }
+      },
+      {
+        "row": 53,
+        "values": {
+          "P": {
+            "value": 29.0,
+            "atol": 1e-14
+          },
+          "T": {
+            "value": 373.15,
+            "atol": 1e-14
+          },
+          "xo": {
+            "value": 0.002047,
+            "atol": 1e-14
+          },
+          "xc": {
+            "value": 0.002201426707729007,
+            "atol": 1e-14
+          },
+          "out": {
+            "value": true,
+            "atol": 1e-14
+          }
+        }
+      },
+      {
+        "row": 73,
+        "values": {
+          "P": {
+            "value": 13.49,
+            "atol": 1e-14
+          },
+          "T": {
+            "value": 283.15,
+            "atol": 1e-14
+          },
+          "xo": {
+            "value": 0.0044,
+            "atol": 1e-14
+          },
+          "xc": {
+            "value": 0.0044370234799891535,
+            "atol": 1e-14
+          },
+          "out": {
+            "value": false,
+            "atol": 1e-14
+          }
+        }
+      }
+    ]
+  }
+]

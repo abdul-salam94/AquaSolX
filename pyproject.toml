@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aquasolx"
-version = "0.1.0"
+version = "0.2.0"
 description = "Solubility of H2, CH4, CO2, N2, H2S, C2H6, C3H8 and n-C4H10 in water and NaCl brine"
 requires-python = ">=3.10"
 dependencies = ["numpy", "scipy", "CoolProp", "matplotlib"]
@@ -13,7 +13,7 @@ dependencies = ["numpy", "scipy", "CoolProp", "matplotlib"]
 test = ["pytest"]
 
 [tool.setuptools]
-packages = ["aquasolx", "aquasolx.comparison", "aquasolx.third_party", "aquasolx.third_party.sw_refresh"]
+packages = ["aquasolx", "aquasolx.comparison", "aquasolx.third_party", "aquasolx.third_party.sw_refresh", "aquasolx.article_mixture", "aquasolx.article_mixture.vendor"]
 
 [tool.setuptools.package-data]
 "aquasolx.comparison" = ["*.csv"]

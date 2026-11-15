@@ -19,7 +19,7 @@ from pipeline import shared
 VALIDATION_DIR = shared.PUBLISHED_DIR / "validation"
 #: The Gamma-fitted five-step fit of H2S does not settle (its settling check
 #: fails), so mode "fitted" cannot be chosen for it; every other fit settles.
-UNSETTLED_FITTED = {"H2S"}
+UNSETTLED_FITTED = set()  # A-9's H2S fitted mode settles in round 3.
 REL_TOL = 1e-12
 
 
@@ -39,7 +39,7 @@ def _fresh_series(gas: str) -> list[str]:
 def test_five_fold_split_gives_the_shipped_folds(gas):
     """Shuffling the data's series with seed 20260901 gives the shipped folds and fold sizes (both modes)."""
     series = _fresh_series(gas)
-    split = validation.five_fold_split(series)
+    split = validation.five_fold_split(series, gas=gas)
     sizes = [sum(series.count(s) for s in fold) for fold in split["folds"]]
     rows = [r for r in _table("five_fold_folds.csv") if r["gas"] == gas]
     assert len(rows) == 2 * validation.N_FOLDS
@@ -159,7 +159,8 @@ def test_pooled_score_and_contest_rule_give_the_shipped_shape(gas):
         assert n == int(c["points_scored"])
         assert math.isclose(pooled, float(c["held_out_score_pct"]), rel_tol=1e-12)
     kept = [{"shape": int(c["shape"]), "held_out_score_pct": float(c["held_out_score_pct"]),
-             "calibration_aad_pct": float(c["calibration_AAD_pct"])} for c in contest if c["excluded_by_guard"] == "no"]
+             "calibration_aad_pct": float(c["calibration_AAD_pct"])} for c in contest
+            if c["excluded_by_guard"] == "no" and c["excluded_by_interval"] == "no"]
     sel = validation.select_shape(kept)
     shipped = next(r for r in _table("salt_shape_selection.csv") if r["gas"] == gas)
     assert sel["shape"] == int(shipped["adopted_shape"]) == parameters.load_coefficients().salt[gas].shape

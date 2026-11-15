@@ -1,2 +1,2 @@
 gas,shape,guard,T_K,T_next_K,P_MPa,m_NaCl_mol_per_kg,ln_gamma_rise
-C2H6,3,ln gamma rises with temperature,371.9,373.15,0.139922,6.0,0.0020449331198539866
+C2H6,3,ln gamma rises with temperature,371.9,373.15,0.139922,6.0,0.002044932955694634

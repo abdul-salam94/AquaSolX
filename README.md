@@ -3,7 +3,7 @@
 [![tests](https://github.com/abdul-salam94/AquaSolX/actions/workflows/tests.yml/badge.svg)](https://github.com/abdul-salam94/AquaSolX/actions/workflows/tests.yml) [![Python 3.14](https://img.shields.io/badge/python-3.14-blue)](https://www.python.org/) [![Licence: code MIT, data CC-BY-4.0](https://img.shields.io/badge/licence-code%20MIT%20%7C%20data%20CC--BY--4.0-green)](LICENSE) [![Data: AquaSolDB v2.1](https://img.shields.io/badge/data-AquaSolDB%20v2.1-orange)](https://doi.org/10.5281/zenodo.23470595)
 
 AquaSolX is the code and data for the paper "Solubility of CO2, H2 and six other gases in water and NaCl brine: an
-extended Peng–Robinson–Henry model" (Abd and Abushaikha, in preparation).
+extended Peng–Robinson–Henry model" (Abd and Abushaikha, in preparation). This reviewer-response release is version 0.2.0 and uses the revised article's adopted A-9 coefficients and R1 numbering.
 It gives the solubility of eight gases in fresh water and NaCl brine, and the water content of the gas phase.
 
 AquaSolX computes; AquaSolDB holds the measurements.
@@ -19,11 +19,11 @@ content of the gas phase uses the largest root.
 
 ## Component properties
 
-Table S1 of the paper's Supporting Information: critical constants and acentric factors of the Peng-Robinson
-equation, by gas.
+Table S1.1 of the paper's Supporting Information: critical constants and acentric factors of the Peng-Robinson
+equation, by component.
 
-| Gas | $T_c$ (K) | $P_c$ (MPa) | $\omega$ | Source<sup>a</sup> |
-|---|---:|---:|---:|---|
+| Component | $T_c$ (K) | $P_c$ (MPa) | $\omega$ | Source<sup>a</sup> |
+|---|---|---|---|---|
 | H2 | 33.19 | 1.313 | -0.216 | Poling et al. (2001), Appendix A |
 | CH4 | 190.56 | 4.599 | 0.01142 | Poling et al. (2001), Appendix A |
 | CO2 | 304.13 | 7.377 | 0.22394 | Poling et al. (2001), Appendix A |
@@ -32,11 +32,12 @@ equation, by gas.
 | C2H6 | 305.4 | 4.88 | 0.0998 | Søreide and Whitson (1992) |
 | C3H8 | 369.8 | 4.25 | 0.1517 | Søreide and Whitson (1992) |
 | n-C4H10 | 425.2 | 3.8 | 0.1931 | Søreide and Whitson (1992) |
+| H2O | 647.096 | 22.064 | 0.3443 | $T_c$ and $P_c$: IAPWS critical point, Wagner et al. (2000); $\omega$: NIST / CoolProp standard value Bell et al. (2014) |
 
-<sup>a</sup> Values as printed by the source.
+<sup>a</sup> Values as printed by the source. Water uses the same alpha function as the gases (Section 2.1).
 
 These are the critical temperature, critical pressure and acentric factor that set the Peng-Robinson constants $a$
-and $b$ of each gas. Water, which stays in the mixing rule, uses $T_c$ = 647.096 K, $P_c$ = 22.064 MPa and $\omega$ = 0.3443. The engine reads all nine rows from
+and $b$ of each component, including water in the mixing rule. The engine reads all nine rows from
 `published/critical_properties.csv` (pressure there in Pa).
 
 ## Model equations
@@ -49,7 +50,8 @@ paper, $T$ is in K, $P$ in bar and the water density in g/cm³; the engine takes
 $$P = \frac{RT}{v - b} - \frac{a}{v\,(v + b) + b\,(v - b)}$$
 
 Pressure from temperature and molar volume $v$; $a$ and $b$ come from the component properties above, with the alpha
-function of Peng and Robinson (1976).
+function of Peng and Robinson (1976). Water uses the same alpha function, with the critical point of the IAPWS
+formulation (Wagner et al., 2000) and the acentric factor given in Table S1.1.
 
 $$a_{ij} = \sqrt{a_i\,a_j}\,\left(1 - k_{ij}\right)$$
 
@@ -60,8 +62,9 @@ restated by Ziabakhsh-Ganji and Kooi (2012):
 
 $$\ln k_{H,g} = (1-\eta_g)\ln f_w^0 + \eta_g \ln\left(\frac{RT}{M_w}\rho_w^0\right) + 2\rho_w^0\,\Delta B_g$$
 
-$k_{H,g}$ is the Henry constant of gas $g$ in bar, $f_w^0$ the fugacity of pure liquid water in bar, $\rho_w^0$ the
-density of pure water (IAPWS-IF97) and $M_w$ the molar mass of water.
+$k_{H,g}$ is the Henry constant of gas $g$ in bar. $f_w^0$ is the fugacity of pure liquid water in bar, computed
+with IAPWS-IF97 (Wagner et al., 2000) with a Poynting correction. $\rho_w^0$ is the density of pure water in g/cm³,
+$M_w$ the molar mass of water in g/mol and $R$ the gas constant in cm³ bar mol⁻¹ K⁻¹.
 
 $$\Delta B_g = \tau_g + \Gamma_g P + \beta_g\sqrt{1000/T}$$
 
@@ -72,7 +75,8 @@ each gas.
 
 $$x_g = B_g\,(1-y_w), \qquad B_g = \frac{P\,\phi_g}{k_{H,g}\,\gamma_g}$$
 
-Henry's law: $x_g$ is the mole fraction of gas in the liquid, $y_w$ the mole fraction of water in the gas, $\phi_g$ the
+Henry's law: $x_g$ is the mole fraction of gas in the liquid (salt-free in brine), $y_w$ the mole fraction of water in
+the gas, $\phi_g$ the
 Peng-Robinson fugacity coefficient of the pure gas and $\gamma_g$ the activity coefficient of the dissolved gas (1 in
 pure water).
 
@@ -94,43 +98,47 @@ The reported solubility is the molality of the dissolved gas, with $N_w$ = 55.50
 $$\ln\gamma_g = 2\,\lambda_g(T,P)\,m + \zeta_g(T,P)\,m^2$$
 
 with $m$ the NaCl molality in mol per kilogram of water. Salt also lowers the water activity $a_w$, and through it
-the water content of the gas.
+the water content of the gas. In NaCl brine, $a_w$ is computed from the vapour pressure of the brine from Shibue (2003)
+relative to that of pure water.
 
-$$\lambda_g(T,P) = c_1 + c_2\,T + \frac{c_3}{T} + c_4\,P + \frac{c_5}{P} + c_6\,\frac{P}{T} + c_7\,\frac{T}{P^2} + c_8\,\frac{P}{630-T} + c_9\,T\ln P + c_{10}\,\frac{P}{T^2}$$
+The salt term of each gas takes one of five shapes. Here $T$ is in K and $P$ in bar;
+$\lambda_g$ is in kg mol⁻¹ and $\zeta_g$ in kg² mol⁻². Each constant $\zeta_g$ has its own fitted coefficient.
 
-Each salt term depends on temperature and pressure; $\zeta_g$ has the same form with its own $c_1$ to $c_{10}$.
-
-The salt term of each gas takes one of five shapes:
-
-- Shape 1: $\lambda_g = c_1$, with no $\zeta_g$ term.
+- Shape 1: $\lambda_g = c_1$, with $\zeta_g = 0$.
 - Shape 2: $\lambda_g = c_1$, with a constant $\zeta_g$ term.
 - Shape 3: $\lambda_g = c_1 + c_2\,T + c_3/T$, with a constant $\zeta_g$ term.
 - Shape 4: $\lambda_g = c_1 + c_2\,T + c_3/T + c_4\,P + c_6\,P/T$, with a constant $\zeta_g$ term.
-- Shape 5: the terms of $\lambda_g$ and $\zeta_g$ that Ziabakhsh-Ganji and Kooi (2012) use for the gas, all fitted
-  again (CH4, CO2, N2 and H2S only).
+- Shape 5: $\lambda_g = c_1 + c_2\,T + c_3/T$, with $\zeta_g = 0$.
+
+Shape 5 is tried for CH4, CO2, N2, H2S, C2H6, C3H8 and n-C4H10. Shape 4 is omitted for C2H6, C3H8 and n-C4H10 because their salt data are
+near atmospheric pressure. The base model's printed salt form is no longer a candidate. The admission and selection
+rules are given under "Reproduce, refit and validate" below.
 
 ## Recommended coefficients
 
 ### Fresh water
 
-Table 3 of the paper: fitted freshwater coefficients per gas. The coefficients $\eta_g$, $\tau_g$, $\beta_g$ and
-$\Gamma_g$ belong to the Henry constant, and $k_{ij}$ to the Peng-Robinson equation of state. The calibration range of
-each gas is in Table 2 below.
+Table 3 of the paper: fitted freshwater coefficients per gas. The coefficients $\eta_g$, $\tau_g$, $\beta_g$ and $\Gamma_g$ belong to
+the Henry constant, and $k_{ij}$ to the Peng-Robinson equation of state (Section 2). The calibration
+range of each gas is in Table 2. The last column lists the published values of Burgoyne and Nielsen (2027).
 
-| Gas | $\eta_g$ (dimensionless) | $\tau_g$ (cm³ g⁻¹) | $\beta_g$ (cm³ K½ g⁻¹) | $\Gamma_g$ (cm³ g⁻¹ bar⁻¹) | $k_{ij}$ (dimensionless) |
-|---|---:|---:|---:|---:|---:|
-| H2 | 0.523910 | -2.776051 | 3.991324 | 0 | 0.551450 |
-| CH4 | -0.015552 | -5.006208 | 6.616069 | 0 | 0.476154 |
-| CO2 | -0.199736 | -5.871632 | 6.762119 | -0.000097 | 0.172452 |
-| N2 | 0.080050 | -4.466901 | 6.258741 | 0 | 0.434624 |
-| H2S | 0.275974 | -3.227914 | 3.621637 | 0 | 0.114265 |
-| C2H6 | -0.619543 | -8.842218 | 10.397173 | 0 | 0.532078 |
-| C3H8 | -1.115087 | -12.527576 | 13.923948 | 0 | 0.512822 |
-| n-C4H10 | -1.084834 | -12.046099 | 13.615128 | 0.000272 | 0.458821 |
+| Gas | $\eta_g$ (dimensionless) | $\tau_g$ (cm³ g⁻¹) | $\beta_g$ (cm³ K½ g⁻¹) | $\Gamma_g$ (cm³ g⁻¹ bar⁻¹) | $k_{ij}$ (dimensionless) | Burgoyne and Nielsen (2027) $k_{ij}$ (dimensionless) |
+|---|---|---|---|---|---|---|
+| H2 | 0.523910 | -2.776051 | 3.991324 | 0 | 0.551450 | 0.468 |
+| CH4 | -0.015552 | -5.006208 | 6.616069 | 0 | 0.476154 | 0.485 |
+| CO2 | -0.199736 | -5.871632 | 6.762119 | -0.000097 | 0.172452 | 0.190 |
+| N2 | 0.080050 | -4.466901 | 6.258741 | 0 | 0.434624 | 0.478 |
+| H2S | 0.182564 | -3.783067 | 4.200366 | -0.000936 | 0.109246 | 0.161 |
+| C2H6 | -0.619543 | -8.842218 | 10.397173 | 0 | 0.532078 | 0.492 |
+| C3H8 | -1.115087 | -12.527576 | 13.923948 | 0 | 0.512822 | 0.553 |
+| n-C4H10 | -1.084834 | -12.046099 | 13.615128 | 0.000272 | 0.458821 | 0.509 |
 
-P enters in bar, as in Ziabakhsh-Ganji and Kooi (2012). $k_{ij}$ is fitted to the water content of the gas, and the
-Henry coefficients to the dissolved gas. $\Gamma_g$ is fitted for CO2 and n-C4H10 and held at 0 for the other six
-gases.
+P enters in bar, as in Ziabakhsh-Ganji and Kooi (2012).
+
+For six gases, the values of Burgoyne and Nielsen (2027) carry over those of Søreide and Whitson (1992). The published values are fitted with a different temperature function, so they are not directly transferable.
+
+$k_{ij}$ is fitted to the water content of the gas, and the
+Henry coefficients to the dissolved gas. $\Gamma_g$ is fitted for CO2, H2S and n-C4H10 and held at zero for the other gases.
 
 ### NaCl brine
 
@@ -140,22 +148,22 @@ $\lambda_g$ is in kg mol⁻¹ and $\zeta_g$ in kg² mol⁻². The unit column gi
 a coefficient fixed at zero, and every coefficient not shown is zero.
 
 | Coefficient | Unit | H2 | CH4 | CO2 | N2 | H2S | C2H6 | C3H8 | n-C4H10 |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Shape |  | 1 | 3 | 5 | 3 | 5 | 3 | 1 | 2 |
+|---|---|---|---|---|---|---|---|---|---|
+| Shape |  | 1 | 5 | 4 | 3 | 3 | 3 | 1 | 2 |
 | $\lambda_g$ |  |  |  |  |  |  |  |  |  |
-| $c_1$ | kg mol⁻¹ | 0.099055 | -0.350648 | -0.565041 | -2.495520 | -0.351650 | -2.168646 | 0.206337 | 0.308826 |
-| $c_2$ | kg mol⁻¹ K⁻¹ | – | 0.000439 | 0.000924 | 0.003820 | 0.000632 | 0.003195 | – | – |
-| $c_3$ | kg mol⁻¹ K | – | 108.557536 | 122.648893 | 447.732887 | 75.635468 | 424.425374 | – | – |
-| $c_4$ | kg mol⁻¹ bar⁻¹ | – | – | – | – | -0.0000440 | – | – | – |
-| $c_6$ | kg mol⁻¹ K bar⁻¹ | – | – | 0.010972 | – | – | – | – | – |
-| $c_8$ | kg mol⁻¹ K bar⁻¹ | – | – | 0.006196 | – | – | – | – | – |
-| $c_9$ | kg mol⁻¹ K⁻¹ | – | – | -0.00000793 | – | – | – | – | – |
-| $c_{10}$ | kg mol⁻¹ K² bar⁻¹ | – | – | – | – | -10.889804 | – | – | – |
+| $c_1$ | kg mol⁻¹ | 0.099055 | -0.350315 | -0.582635 | -2.495520 | -0.524258 | -2.168646 | 0.206337 | 0.308826 |
+| $c_2$ | kg mol⁻¹ K⁻¹ | – | 0.000439 | 0.000885 | 0.003820 | 0.000852 | 0.003195 | – | – |
+| $c_3$ | kg mol⁻¹ K | – | 108.524703 | 131.626189 | 447.732887 | 106.753630 | 424.425371 | – | – |
+| $c_4$ | kg mol⁻¹ bar⁻¹ | – | – | 0.000123 | – | – | – | – | – |
+| $c_6$ | kg mol⁻¹ K bar⁻¹ | – | – | -0.045441 | – | – | – | – | – |
+| $c_8$ | kg mol⁻¹ K bar⁻¹ | – | – | – | – | – | – | – | – |
+| $c_9$ | kg mol⁻¹ K⁻¹ | – | – | – | – | – | – | – | – |
+| $c_{10}$ | kg mol⁻¹ K² bar⁻¹ | – | – | – | – | – | – | – | – |
 | $\zeta_g$ |  |  |  |  |  |  |  |  |  |
-| $c_1$ | kg² mol⁻² | – | 0.0000694 | -0.002083 | -0.007310 | -0.007379 | -0.012188 | – | -0.045778 |
-| $c_2$ | kg² mol⁻² K⁻¹ | – | – | -0.0000167 | – | – | – | – | – |
-| $c_6$ | kg² mol⁻² K bar⁻¹ | – | – | -0.007550 | – | – | – | – | – |
-| $c_8$ | kg² mol⁻² K bar⁻¹ | – | – | 0.000892 | – | – | – | – | – |
+| $c_1$ | kg² mol⁻² | – | – | -0.009604 | -0.007310 | -0.006701 | -0.012188 | – | -0.045778 |
+| $c_2$ | kg² mol⁻² K⁻¹ | – | – | – | – | – | – | – | – |
+| $c_6$ | kg² mol⁻² K bar⁻¹ | – | – | – | – | – | – | – | – |
+| $c_8$ | kg² mol⁻² K bar⁻¹ | – | – | – | – | – | – | – | – |
 
 P enters in bar, as in Ziabakhsh-Ganji and Kooi (2012).
 
@@ -164,11 +172,7 @@ The tables above are rounded as the paper prints them. The full-precision values
 
 ## Main results
 
-The freshwater coefficients are fitted to 5184 data points from 252 sources. The NaCl terms are fitted to 3556 data
-points from 73 sources. In fresh water, the average absolute relative deviation (AARD) of the model from the fitted
-data runs from 3.56 % for N2 to 11.00 % for n-C4H10. In cross-validation, the median AARD of the five folds runs from
-3.92 % for N2 to 9.70 % for n-C4H10. In NaCl brine, the cross-validation AARD runs from 6.24 % for H2S to 20.77 % for
-CH4. The water content of the gas phase is fitted with an AARD from 3.99 % for H2 to 17.13 % for C2H6.
+The freshwater coefficients are fitted to 5184 data points from 252 sources. The NaCl terms are fitted to 3556 data points from 73 sources. In fresh water, the average absolute relative deviation (AARD) of the model from the fitted data runs from 3.56 % to 11.00 %. In cross-validation, the median AARD of the five folds runs from 3.92 % to 9.70 %. In NaCl brine, the adopted shapes' cross-validation AARD runs from 6.26 % to 19.99 %. The water content of the gas phase is fitted with an AARD from 3.99 % to 17.13 %.
 
 ### Data and calibration ranges
 
@@ -178,7 +182,7 @@ The excluded-data columns count data points outside the fitted temperature and p
 counts those excluded for other reasons, given in note b. T, P and m are calibration ranges.
 
 | Gas | Sources, fresh water | Sources, NaCl brine | Calibration data points, fresh water | Calibration data points, NaCl brine | Validation data points, fresh water | Validation data points, NaCl brine | Excluded data points, fresh water | Excluded data points, NaCl brine | T, fresh water (K) | P, fresh water (MPa) | T, NaCl brine (K) | P, NaCl brine (MPa) | m NaCl (mol/kg) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | H2 | 25 | 6 | 328 | 122 | 289 | 45 | 48 | 0 | 273-471 | 0.102-81.2 | 274-423 | 0.102-45.8 | 0.19-5.35 |
 | CH4 | 59 | 9 | 818 | 672 | 51 | 28 | 155 | 345 | 273-473 | 0.097-100 | 273-473 | 0.102-93.2 | 0.0516-6.22 |
 | CO2 | 118 | 45 | 2185 | 1804 | 88 | 14 | 355 (61) | 290 (17) | 273-473 | 0.00821-100 | 273-473 | 0.00712-100 | 0.001-6.17 |
@@ -194,50 +198,49 @@ counts those excluded for other reasons, given in note b. T, P and m are calibra
 <sup>b</sup> Other reasons: a third component, a hydrate phase present or undersaturation (fresh water); no positive
 dissolved-gas value (both media); temperature below the range of the water model (NaCl brine).
 
-The model is meant for use inside these ranges.
+The model is meant for use inside these ranges. Section 6.5 of the paper gives further limits of use.
 
 ### Fresh water: AARD in solubility (molality, %) of each model on the full data set
 
-Table 4 of the paper: freshwater deviations of each model on the full data set of this work. This work is fitted to
-these data. The published models were fitted to smaller data sets and are applied here as published. Each cell gives
-the average absolute relative deviation (AARD) of the gas solubility, as molality, in percent over the calibration data
-points of the gas (Table 2). Every published model is evaluated over the full data range, including conditions outside
-the range that its authors state. A single-gas model is evaluated on its home gas only, and n/a marks a gas that a
-model does not cover. In each row, the lowest deviation is in bold.
+Table 4 of the paper: AARD (%) of the gas solubility in fresh water over the calibration data of this work (Table 2). The first
+line of each cell is the full data set. The second line is the data inside the range stated by the authors of each
+model, or the range of their fitted data where none is stated, with this work on the same points. The lowest full-data value in each row is in bold. n/a: the model does not
+cover the gas.
 
+|  | AARD in solubility (molality, %) |
 | Gas | This work | Ziabakhsh-Ganji and Kooi (2012) | Wang et al. (2026) | Burgoyne and Nielsen (2027) | Single-gas model on its home gas |
 |---|---|---|---|---|---|
-| H2 | 5.80 | n/a | 6.77 | 11.56 | Torín-Ollarves and Trusler (2021): **4.67**; Chabab et al. (2024): 10.66 |
-| CH4 | 7.44 | 7.75 | 11.77 | 9.12 | Duan and Mao (2006): **6.98** |
-| CO2 | 4.51 | 5.27 | 7.47 | 12.42 | Duan and Sun (2003): **4.48**; Yan et al. (2011): 14.66 |
-| N2 | **3.56** | 3.97 | 6.22 | 8.14 | Mao and Duan (2006): 3.82 |
-| H2S | 5.34 | 9.96 | 9.45 | 15.04 | Duan et al. (2007): **3.04** |
-| C2H6 | **8.34** | n/a | 9.88 | 16.23 | n/a |
-| C3H8 | **5.19** | n/a | 6.35 | 12.66 | n/a |
-| n-C4H10 | **11.00** | n/a | 14.45 | 34.49 | n/a |
+| H2 | 5.80 | n/a | 6.77<br><small>in range, 323 points: 6.39 (ours 5.79)</small> | 11.56<br><small>in range, 328 points: 11.56 (ours 5.80)</small> | Torín-Ollarves and Trusler (2021): **4.67**<br><small>in range, 296 points: 4.34 (ours 5.78)</small><br>Chabab et al. (2024): 10.66<br><small>in range, 122 points: 7.10 (ours 4.41)</small> |
+| CH4 | 7.44 | 7.75<br><small>in range, 620 points: 6.62 (ours 6.51)</small> | 11.77<br><small>in range, 794 points: 11.11 (ours 7.35)</small> | 9.12<br><small>in range, 809 points: 9.06 (ours 7.33)</small> | Duan and Mao (2006): **6.98**<br><small>in range, 817 points: 6.98 (ours 7.44)</small> |
+| CO2 | 4.51 | 5.27<br><small>in range, 1631 points: 3.87 (ours 3.87)</small> | 7.47<br><small>in range, 2129 points: 6.86 (ours 4.49)</small> | 12.42<br><small>in range, 1952 points: 10.90 (ours 4.23)</small> | Duan and Sun (2003): **4.48**<br><small>in range, 2185 points: 4.48 (ours 4.51)</small><br>Yan et al. (2011): 14.66<br><small>in range, 2107 points: 12.83 (ours 4.38)</small> |
+| N2 | **3.56** | 3.97<br><small>in range, 360 points: 3.69 (ours 3.22)</small> | 6.22<br><small>in range, 461 points: 6.06 (ours 3.56)</small> | 8.14<br><small>in range, 454 points: 8.23 (ours 3.61)</small> | Mao and Duan (2006): 3.82<br><small>in range, 447 points: 3.83 (ours 3.61)</small> |
+| H2S | 3.80 | 9.96<br><small>in range, 410 points: 9.82 (ours 3.91)</small> | 9.45<br><small>in range, 610 points: 9.45 (ours 3.80)</small> | 15.04<br><small>in range, 535 points: 15.42 (ours 3.92)</small> | Duan et al. (2007): **3.04**<br><small>in range, 606 points: 2.94 (ours 3.64)</small> |
+| C2H6 | **8.34** | n/a | 9.88<br><small>in range, 225 points: 9.61 (ours 8.42)</small> | 16.23<br><small>in range, 225 points: 16.23 (ours 8.15)</small> | n/a |
+| C3H8 | **5.19** | n/a | 6.35<br><small>in range, 321 points: 6.35 (ours 5.19)</small> | 12.66<br><small>in range, 282 points: 11.04 (ours 4.09)</small> | n/a |
+| n-C4H10 | **11.00** | n/a | 14.45<br><small>in range, 227 points: 14.35 (ours 10.99)</small> | 34.49<br><small>in range, 228 points: 34.49 (ours 11.04)</small> | n/a |
 
-The cross-validation AARD of this work, the median fold of a five-fold test (Section 4 of the paper): H2 7.27,
-CH4 8.68, CO2 4.45, N2 3.92, H2S 6.34, C2H6 9.53, C3H8 4.95 and n-C4H10 9.70 %.
+The cross-validation AARD of this work, the median fold of a five-fold test (Section 4 of the paper): H2 7.27, CH4 8.68, CO2 4.45, N2 3.92, H2S 5.65, C2H6 9.53, C3H8 4.95, n-C4H10 9.70 %.
 
 ### NaCl brine: AARD in solubility (molality, %) of each model on the full data set
 
-Table 6 of the paper: as Table 4, for the NaCl brine calibration data points.
+Table 6 of the paper: As Table 4, for NaCl brine.
 
+|  | AARD in solubility (molality, %) |
 | Gas | This work | Ziabakhsh-Ganji and Kooi (2012) | Wang et al. (2026) | Burgoyne and Nielsen (2027) | Single-gas model on its home gas |
 |---|---|---|---|---|---|
-| H2 | 7.81 | n/a | 9.68 | 9.67 | Torín-Ollarves and Trusler (2021): 11.83; Chabab et al. (2024): **7.68** |
-| CH4 | **11.60** | 11.67 | 21.05 | 18.65 | Duan and Mao (2006): 12.75 |
-| CO2 | **4.51** | 10.99 | 6.66 | 12.54 | Duan and Sun (2003): 5.42; Yan et al. (2011): 8.56 |
-| N2 | **2.40** | 9.58 | 7.13 | 16.52 | Mao and Duan (2006): 3.46 |
-| H2S | 7.42 | 15.79 | 9.76 | 48.48 | Duan et al. (2007): **6.62** |
-| C2H6 | **2.75** | n/a | 6.78 | 15.56 | n/a |
-| C3H8 | 9.99 | n/a | 14.04 | **9.73** | n/a |
-| n-C4H10 | **6.79** | n/a | 18.75 | 32.48 | n/a |
+| H2 | 7.81 | n/a | 9.68<br><small>in range, 122 points: 9.68 (ours 7.81)</small> | 9.67<br><small>in range, 122 points: 9.67 (ours 7.81)</small> | Torín-Ollarves and Trusler (2021): 11.83<br><small>in range, 93 points: 7.79 (ours 6.61)</small><br>Chabab et al. (2024): **7.68**<br><small>in range, 50 points: 9.50 (ours 7.47)</small> |
+| CH4 | **11.59** | 11.67<br><small>in range, 330 points: 10.21 (ours 10.85)</small> | 21.05<br><small>in range, 530 points: 19.09 (ours 11.80)</small> | 18.65<br><small>in range, 629 points: 18.61 (ours 10.91)</small> | Duan and Mao (2006): 12.75<br><small>in range, 629 points: 11.01 (ours 10.91)</small> |
+| CO2 | **4.80** | 10.99<br><small>in range, 1388 points: 9.70 (ours 4.53)</small> | 6.66<br><small>in range, 1769 points: 6.49 (ours 4.72)</small> | 12.54<br><small>in range, 1698 points: 12.13 (ours 4.63)</small> | Duan and Sun (2003): 5.42<br><small>in range, 1563 points: 4.98 (ours 4.56)</small><br>Yan et al. (2011): 8.56<br><small>in range, 1621 points: 8.03 (ours 4.73)</small> |
+| N2 | **2.40** | 9.58<br><small>in range, 139 points: 9.39 (ours 2.09)</small> | 7.13<br><small>in range, 156 points: 6.29 (ours 2.41)</small> | 16.52<br><small>in range, 156 points: 14.76 (ours 2.41)</small> | Mao and Duan (2006): 3.46<br><small>in range, 148 points: 3.18 (ours 2.31)</small> |
+| H2S | 7.47 | 15.79<br><small>in range, 364 points: 16.63 (ours 8.08)</small> | 9.76<br><small>in range, 454 points: 9.73 (ours 7.62)</small> | 48.48<br><small>in range, 448 points: 50.15 (ours 7.68)</small> | Duan et al. (2007): **6.62**<br><small>in range, 448 points: 6.50 (ours 7.07)</small> |
+| C2H6 | **2.75** | n/a | 6.78<br><small>in range, 162 points: 6.85 (ours 2.75)</small> | 15.56<br><small>in range, 162 points: 14.78 (ours 2.75)</small> | n/a |
+| C3H8 | 9.99 | n/a | 14.04<br><small>in range, 114 points: 14.04 (ours 9.99)</small> | **9.73**<br><small>in range, 4 points: 18.86 (ours 12.01)</small> | n/a |
+| n-C4H10 | **6.79** | n/a | 18.75<br><small>in range, 34 points: 18.75 (ours 6.79)</small> | 32.48<br><small>in range, 12 points: 46.11 (ours 5.01)</small> | n/a |
 
 The cross-validation AARD of this work leaves out one measurement series at a time and is taken over all left-out
-data points together; for H2S it is taken only over the series that share no source with the freshwater fit
-(Section 5 of the paper): H2 10.20, CH4 20.77, CO2 6.52, N2 8.96, H2S 6.24, C2H6 9.52, C3H8 19.99 and n-C4H10
-12.55 %.
+data points together. In the code, for CO2 and H2S, the test uses only the series with no same-lab overlap with the
+freshwater fit (the adopted contest scope in `published/validation/salt_shape_selection.csv`).
+The cross-validation AARDs are H2 10.20, CH4 18.39, CO2 6.26, N2 8.96, H2S 8.05, C2H6 9.52, C3H8 19.99, n-C4H10 12.55 %.
 
 The fitted coefficients of every gas are in `published/` (paper Tables 3 and 5).
 
@@ -284,12 +287,13 @@ Run the tests:
 
 ```bash
 pip install -e ".[test]"
-pytest
+python -m pytest -q
 ```
 
 Other computers differ in the last digits.
 
-GitHub runs the tests and the full reproduce on every change; refits are run by hand.
+GitHub runs the Linux tests and the full reproduce on every push and pull request. The full reproduce runs with
+the tested library versions. The Windows job runs monthly or by hand. Refits are run by hand.
 
 ## Reproduce, refit and validate
 
@@ -320,61 +324,193 @@ What each route does:
   the n-C4H10 Gamma mode and the salt-shape test. It writes its results in the format of `published/validation/` and
   prints how far they are from the shipped ones.
 
-The salt fit starts from a set of starting points that includes the published salt coefficients, so a salt refit
-polishes the published values. The test that the fit finds its values from scratch is the fresh-water fit, which
-runs 52 fixed starts. Each fresh-water start stops after 400 evaluations of the model's error, the same on every
-computer, so a slow computer gets the same result, only later. A start that stops there is recorded as not converged
-and is never chosen. In the paper's fits this limit stops only one slow starting guess for CO2 (Gamma fixed at zero);
-every other start finished within 335 evaluations.
+The routes run the following numbered steps. Their execution order is set by the route, rather than the filename:
 
-Options: `--gas NAME` fits and validates one gas only (repeatable; routes that fit only; the tables and figures
-always cover every gas). `--salt-starts N` sets the starts per salt fit of `refit` (default 10). `--coefficients DIR`
-starts from another coefficient folder in the format of `published/`, for example one a refit wrote. `--out DIR`
-sets the output folder (default `output/`). `--workers N` sets the number of worker processes; the results do not
-depend on it. By default it uses the computer's cores minus four, at least 1 and at most 16; use `--workers` to
-choose another number, and lower it if memory runs short. On Windows a `--workers` above 61, the most Python's
-process pool takes there, is lowered to 61 with a note. `python run.py --help` lists all options.
+| Step | Work |
+|---|---|
+| `01_load` | Read data and the coefficient folder; read again after fitting |
+| `02_fit_freshwater` | Settle the alternating freshwater fit |
+| `03_gamma_mode_test` | Five-fold held-out test of both Gamma modes |
+| `03b_nc4h10_override_check` | NaCl check of the n-C4H10 Gamma mode, on the validate route |
+| `04_fit_salt` | Fit the coefficient folder's adopted salt shape, on the refit route |
+| `05_compare` | Compare fitted coefficients with published values |
+| `06_tables_and_figures` | Single-gas results and drawings |
+| `07_salt_validation` | Leave-one-series-out salt contests and shape selection |
+| `08_comparison_models` | Score this work and the comparison models; precedes step 06 |
+| `09_article_mixture` | Article mixture calculation and its figure and table |
+| `10_printed_tables` | Printed table layouts, CPA-range scores and conditional intervals |
+| `11_article_text_results` | Salt-effect minima and consistent wet-feed diagnostics |
 
-Every route writes to the output folder only: tables in `tables/`, figures and their data in `figures/`, and, for
-the routes that fit, the fitted coefficients in `coefficients/`, in the format of `published/`. No route writes to
-`published/`.
+`--gas NAME` selects gases on fitting routes (repeatable); tables and figures always cover every gas.
+`--salt-starts N` changes the salt starts on the direct refit route. `--coefficients DIR` reads another coefficient
+folder; `--out DIR` changes the output destination. `--workers N` changes the number of worker processes.
+`python run.py --help` lists the defaults and restrictions.
 
-Run times, measured on one machine (Windows 11, the tested library versions below):
+Every route writes to the output folder only: tables in `tables/`, figures and plotted data in `figures/`, article
+mixture results in `article_mixture/`, validation and fit records in their route folders, and fitted coefficients in
+`coefficients/`. No route writes to `published/` or the experimental input files.
+
+The full command regenerates all 51 printed tables and all 18 data figures in the revised paper and SI. It reads the adopted A-9 coefficients without fitting. Step 06 calculates single-gas results and draws the figures using `pipeline/figures.py` and `article_style.py`; step 09 calculates the mixtures; step 10 adds CPA-range scores, conditional coefficient intervals and every printed table layout; step 11 calculates the salt-effect minima and consistent wet-feed sensitivity. Literature values and published validation outcomes are shipped under `published/`.
+
+| Prose results | Output | Precision |
+|---|---|---|
+| Sections 2.3 and 6.5: wet-feed changes and salt-effect minimum temperatures | `output/tables/text_results.csv` | Full-precision values and ranges, rounded results, paper values and match flags |
+
+The A-9 salt-effect minima round to 340 K for N2, 350 K for H2S and 350 to 390 K for CO2, with the lower CO2 value at higher pressure. All three temperature diagnostics and both wet-feed summaries match the revised paper at its printed precision. Temperature scans evaluate the salt term directly; they do not claim equilibrium solutions at every scan node.
+
+Each table below has both a Markdown file (caption, headers and printed digits) and a CSV with the same printed cells. Paths are relative to `output/tables/`. The underlying full-precision result CSVs remain beside them.
+
+| Paper table | Markdown | Printed-cell CSV |
+|---|---|---|
+| Table 1 | `table_1.md` | `table_1_printed.csv` |
+| Table 2 | `table_2.md` | `table_2_printed.csv` |
+| Table 3 | `table_3.md` | `table_3_printed.csv` |
+| Table 4 | `table_4.md` | `table_4_printed.csv` |
+| Table 5 | `table_5.md` | `table_5_printed.csv` |
+| Table 6 | `table_6.md` | `table_6_printed.csv` |
+| Table 7 | `table_7.md` | `table_7_printed.csv` |
+| Table 8 | `table_8.md` | `table_8_printed.csv` |
+| Table S1.1 | `table_S1.1.md` | `table_S1.1_printed.csv` |
+| Table S5.1 | `table_S5.1.md` | `table_S5.1_printed.csv` |
+| Table S6.1 | `table_S6.1.md` | `table_S6.1_printed.csv` |
+| Table S7.1 | `table_S7.1.md` | `table_S7.1_printed.csv` |
+| Table S7.2 | `table_S7.2.md` | `table_S7.2_printed.csv` |
+| Table S7.3 | `table_S7.3.md` | `table_S7.3_printed.csv` |
+| Table S7.4 | `table_S7.4.md` | `table_S7.4_printed.csv` |
+| Table S8.1 | `table_S8.1.md` | `table_S8.1_printed.csv` |
+| Table S8.2 | `table_S8.2.md` | `table_S8.2_printed.csv` |
+| Table S8.3 | `table_S8.3.md` | `table_S8.3_printed.csv` |
+| Table S8.4 | `table_S8.4.md` | `table_S8.4_printed.csv` |
+| Table S9.1 | `table_S9.1.md` | `table_S9.1_printed.csv` |
+| Table S9.2 | `table_S9.2.md` | `table_S9.2_printed.csv` |
+| Table S9.3 | `table_S9.3.md` | `table_S9.3_printed.csv` |
+| Table S9.4 | `table_S9.4.md` | `table_S9.4_printed.csv` |
+| Table S10.1 | `table_S10.1.md` | `table_S10.1_printed.csv` |
+| Table S10.2 | `table_S10.2.md` | `table_S10.2_printed.csv` |
+| Table S10.3 | `table_S10.3.md` | `table_S10.3_printed.csv` |
+| Table S10.4 | `table_S10.4.md` | `table_S10.4_printed.csv` |
+| Table S11.1 | `table_S11.1.md` | `table_S11.1_printed.csv` |
+| Table S11.2 | `table_S11.2.md` | `table_S11.2_printed.csv` |
+| Table S11.3 | `table_S11.3.md` | `table_S11.3_printed.csv` |
+| Table S11.4 | `table_S11.4.md` | `table_S11.4_printed.csv` |
+| Table S11.5 | `table_S11.5.md` | `table_S11.5_printed.csv` |
+| Table S12.1 | `table_S12.1.md` | `table_S12.1_printed.csv` |
+| Table S12.2 | `table_S12.2.md` | `table_S12.2_printed.csv` |
+| Table S12.3 | `table_S12.3.md` | `table_S12.3_printed.csv` |
+| Table S12.4 | `table_S12.4.md` | `table_S12.4_printed.csv` |
+| Table S13.1 | `table_S13.1.md` | `table_S13.1_printed.csv` |
+| Table S13.2 | `table_S13.2.md` | `table_S13.2_printed.csv` |
+| Table S13.3 | `table_S13.3.md` | `table_S13.3_printed.csv` |
+| Table S13.4 | `table_S13.4.md` | `table_S13.4_printed.csv` |
+| Table S14.1 | `table_S14.1.md` | `table_S14.1_printed.csv` |
+| Table S14.2 | `table_S14.2.md` | `table_S14.2_printed.csv` |
+| Table S14.3 | `table_S14.3.md` | `table_S14.3_printed.csv` |
+| Table S14.4 | `table_S14.4.md` | `table_S14.4_printed.csv` |
+| Table S14.5 | `table_S14.5.md` | `table_S14.5_printed.csv` |
+| Table S15.1 | `table_S15.1.md` | `table_S15.1_printed.csv` |
+| Table S15.2 | `table_S15.2.md` | `table_S15.2_printed.csv` |
+| Table S16.1 | `table_S16.1.md` | `table_S16.1_printed.csv` |
+| Table S17.1 | `table_S17.1.md` | `table_S17.1_printed.csv` |
+| Table S18.1 | `table_S18.1.md` | `table_S18.1_printed.csv` |
+| Table S18.2 | `table_S18.2.md` | `table_S18.2_printed.csv` |
+
+Each figure has its plotted inputs in CSV and its rendered drawing in PNG. Paths are relative to `output/figures/`. Figure 9 also has `fig9.pdf`; its full mixture rows and JSON Table 8 are under `output/article_mixture/`. Figure annotations are in `output/tables/figure_notes.csv`.
+
+| Paper figure | Data | Drawing |
+|---|---|---|
+| Figure 2 | `fig2.csv` | `fig2.png` |
+| Figure 3 | `fig3.csv` | `fig3.png` |
+| Figure 4 | `fig4.csv` | `fig4.png` |
+| Figure 5 | `fig5.csv` | `fig5.png` |
+| Figure 6 | `fig6.csv` | `fig6.png` |
+| Figure 7 | `fig7.csv` | `fig7.png` |
+| Figure 8 | `fig8.csv` | `fig8.png` |
+| Figure 9 | `fig9.csv` | `fig9.png` |
+| Figure S7.1 | `figS7.1.csv` | `figS7.1.png` |
+| Figure S8.1 | `figS8.1.csv` | `figS8.1.png` |
+| Figure S8.2 | `figS8.2.csv` | `figS8.2.png` |
+| Figure S9.1 | `figS9.1.csv` | `figS9.1.png` |
+| Figure S10.1 | `figS10.1.csv` | `figS10.1.png` |
+| Figure S10.2 | `figS10.2.csv` | `figS10.2.png` |
+| Figure S11.1 | `figS11.1.csv` | `figS11.1.png` |
+| Figure S12.1 | `figS12.1.csv` | `figS12.1.png` |
+| Figure S13.1 | `figS13.1.csv` | `figS13.1.png` |
+| Figure S14.1 | `figS14.1.csv` | `figS14.1.png` |
+
+Figure 1 is the hand-drawn workflow, with no numerical data to regenerate. The withdrawn CPA `table-S9.md` is not printed in the revised SI and is omitted. Every SI table and figure filename above uses the revised section numbering.
+
+`reproduce --quick` writes headline tables without figures, mixtures or complete printed layouts. `--out DIR` changes the output folder; `--coefficients DIR` evaluates another coefficient folder. No route writes to `published/` or an experimental data file.
+
+Result tests sample every printed table and data figure, in addition to the engine, comparison, validation and mixture tests. Table results must round to exactly the printed digits. Figure references allow half the last digit of the article input CSV (absolute floor 1e-14); Figure 9 uses relative tolerance 1e-9 and absolute tolerance 1e-14. Tests regenerate into an empty temporary folder and use numerical results, without image-byte or hash pins.
+
+
+Observed run times on this Windows machine during local verification (other checks were running):
 
 | Command | Worker processes | Wall time |
-|---|---:|---|
-| `reproduce` | 16 | about 95 s |
-| `reproduce --quick` | 16 | about 6 s |
-| `refit` | 32 | about 40 min |
-| `reproduce --refit` | 32 | about 2 h 15 min: the fresh-water fits 93 min, the five-fold Gamma-mode test 4 min, the salt-shape test 35 min, then the tables and figures |
-| `validate` | 32 | about the same as `reproduce --refit`: it runs the same fits and tests, without the tables and figures (not timed for all eight gases) |
-| `validate --gas n-C4H10` | 32 | about 3 min |
+|---|---:|---:|
+| `reproduce` | 16 | 282.8 s |
+| `reproduce --quick` | 16 | 37.1 s |
 
-CO2 takes the longest in every route that fits. Other computers differ in the last digits.
+These are measured reproduction times for this release. Optional fitting routes were not timed; they can take hours.
+Lower `--workers` if memory runs short. Other computers and workloads differ.
 
 ### What a refit gives
 
-With the tested library versions below, a refit lands on the published coefficients within one part in a million
-(the fresh-water coefficients exactly), and every number of the paper rebuilt from the refit is within one part in a
-million of the same number rebuilt from `published/`. A coefficient printed with six decimals can therefore still
-differ in its last printed digit. With newer numpy or scipy versions, a few H2S salt coefficients that the data pin
-down only loosely can move by up to about 1 part in 100,000, while the model's predictions stay within 2 parts in 10
-million.
+A direct refit uses the coefficient folder's Gamma modes and salt shapes; it does not choose them again.
+The full procedure fits both freshwater Gamma modes, requires settlement, and applies the held-out selection rules.
+Fitted coefficients and comparisons are written under `output/`, leaving the adopted published files intact.
+
+Optional fits can take hours. The reviewer-response release was checked with the adopted A-9 coefficients and saved
+step landings, without running an optimizer. Earlier release timings and coefficient-parity claims do not establish
+the runtime or accuracy of these optional fitting routes. A refit depends on library versions and numerical tolerances;
+inspect its convergence, settlement and validation records before using it.
 
 ### Differences from the paper's own runs
 
-- Each fresh-water start is limited by a count of evaluations of the model's error, not by clock time.
-- When the salt-shape test scores the chosen shape a second time, it does not compare it with an earlier fit.
-- The one exception in the choice of the C2H6 salt shape is a written rule in the code (`aquasolx/validation.py`).
-- In Figure 5 and SI Figure S1 a few points sit at exactly the same pressure and molality; this code draws such tied
-  points in a different order from the paper, so a few labels differ. No printed number depends on them.
+Each freshwater start is limited by a count of residual evaluations, not clock time. Only converged starts may
+be selected. The adopted A-9 fitting and selection rules below govern the current release; the former C2H6
+exception and the base model's printed salt candidate are not part of this contest.
+
+The reproduction route evaluates the full-precision coefficients. Printed tables use the article's rounding, while
+CSV result files retain full precision. Points with the same coordinates can be drawn in a different order, so drawing
+order is not a numerical result. Revised paper and SI numbering is used throughout.
+
+### Adopted fitting and selection rules
+
+Freshwater fitting alternates Henry coefficients from dissolved-gas measurements with the gas–water interaction parameter from water-content measurements. From round 2 it checks movements in that parameter, AARD, residual sum of squares and both sets of predictions. It continues until all checks pass, up to 12 rounds (25 steps). The accepted pair contains the current Henry coefficients and the preceding interaction parameter. The final audit parameter is recorded separately. The accepted pair must pass the water-content fixed-point checks. An unsettled fitted-Gamma mode cannot be selected; an unsettled zero-Gamma mode stops selection.
+
+The salt term is `ln(gamma) = 2 lambda m + zeta m²`. Its candidates are:
+
+| Paper shape | lambda(T,P), T in K and P in bar | zeta(T,P) |
+|---|---|---|
+| 1 | c1 | 0 |
+| 2 | c1 | c1 |
+| 3 | c1 + c2 T + c3/T | c1 |
+| 4 | c1 + c2 T + c3/T + c4 P + c6 P/T | c1 |
+| 5 | c1 + c2 T + c3/T | 0 |
+
+Shape 4 is omitted for C2H6, C3H8 and n-C4H10 because their salt data are near atmospheric pressure. The base model's printed salt form is no longer a candidate. A shape must pass the physical screens and the local conditional 95% interval check: every active coefficient's interval must exclude zero. Missing, rank-deficient, unavailable or stale intervals reject the candidate. These intervals assume independent rows and condition on the freshwater pair; they do not establish a predictive improvement.
+
+Among admitted shapes within 0.5 percentage points of the best pooled held-out AARD, selection takes the lowest calibration AARD. Exact ties follow parameter count and registered rung order. Winners in gas order H2, CH4, CO2, N2, H2S, C2H6, C3H8, n-C4H10 are **1, 5, 4, 3, 3, 3, 1, 2**. `published/validation/` supplies the A-9 contests and cross-validation results. `data/freshwater_series_order.csv` preserves the source-group order before the seeded five-fold shuffle.
+
+Optional fitting routes are `refit` (published mode and shape), `reproduce --refit` (mode and shape selection), and `validate` (held-out checks). They write to `output/` and can take hours. This update was checked using published A-9 coefficients and saved step landings, without running an optimizer. No new accuracy or runtime claim is made for the optional fitting routes.
+
+
+## Article mixture calculation
+
+This is a mixture calculation used only to generate the article's mixture figure and table, not a flash and not a general model feature.
+
+`aquasolx/article_mixture/` contains the coupling calculation, heavy-component properties, gas-pair readings and bicarbonate-equivalent conversion. `data/article_mixture/` supplies experimental bank rows and documented composition readings. The calculation regenerates the freshwater, brine and replenished-feed results used by Figure 9 and Table 8. Its feed handling and component coverage are specific to those article cases. It is not exported by the public `aquasolx` interface.
+
+The six Figure 9 panel AARDs are **2.897, 14.435, 1.958, 6.237, 9.858 and 7.739%**. Tests compare calculated mole fractions and molalities at relative tolerance 1e-9 (absolute floor 1e-14), deviations and Table 8 scores within 1e-7 percentage points, and annotations within 0.0005 percentage points.
+
 
 ## Repository layout
 
 ```
 AquaSolX/
   README.md                  this file
-  CITATION.cff               how to cite the paper
+  CITATION.cff               citation details and author identifiers
   LICENSE                    the terms of the code, the data and the published tables
   ERRATA.md                  dated corrections after release
   pyproject.toml             package definition
@@ -387,14 +523,20 @@ AquaSolX/
     parameters.py              coefficient and limits tables
     fitting.py                 the fresh-water and salt fits
     validation.py              the held-out tests and the choices they make
+    intervals.py               conditional intervals and measured-row identity
+    article_mixture/           article-specific coupling calculation and component readings
     scoring.py                 scores on the shipped data
     comparison/                the published comparison models, one file per model
     third_party/sw_refresh/    the Burgoyne and Nielsen (2027) engine, unchanged (see its NOTICE.md)
-  pipeline/                  the numbered steps the routes run (01_load to 08_comparison_models), and the figures
+  pipeline/                  numbered steps 01_load through 11_article_text_results
+    figures.py                 revised single-gas drawings
+    article_style.py           shared article drawing style
   published/                 the paper's coefficients, the fitted range of each gas and the tables the reproduce
                              route reads, with a README
     validation/                the results of the paper's validation runs, with a README
   data/                      the measured data points the paper and its Supporting Information use, with a README
+    article_mixture/           article mixture bank rows and documented composition readings
+    freshwater_series_order.csv source-group order before the seeded fold shuffle
   tests/                     unit, data, route, figure and integration tests (pytest)
   output/                    written by the routes; not part of the repository
 ```
@@ -417,7 +559,16 @@ The `published/` folder holds the paper's coefficients at full precision (`fresh
 `salt_coefficients.csv`), the component properties, the fitted range of each gas (`limits.csv`), and the other tables
 the reproduce route reads. Its `validation/` folder holds the results of the paper's validation runs, which take many
 refits; the reproduce route reads them, and the validate route recomputes them. Each folder has a README that
-describes its files.
+describes its files. This release adopts the A-9 coefficients at full precision; the coefficient tables above print
+them as the revised article does.
+
+`article_table_layouts.json` maps every printed paper and SI cell to labels, cited literature values or regenerated
+results, with its precision. `article_cpa_ranges.json` supplies the literature ranges and scoring basis for the CPA
+comparison. Conditional intervals are recalculated without fitting for the printed interval tables.
+`validation/salt_intervals.json` contains the candidate intervals; reproduction checks their coefficients, freshwater
+pair, Gamma mode and measured calibration rows before applying interval admission. Its fingerprints identify parsed
+measurements, independent of line endings, row order and computed water-property caches. They do not alter fit scores.
+The complete paper table and figure output map is under "Reproduce, refit and validate" above.
 
 ## Comparison models
 
@@ -450,13 +601,25 @@ Salting-out (Sechenov) coefficients, from the models above and from:
 - Akinfiev NN, Majer V, Shvarov YV (2016). Chem. Geol. 424, 1-11.
 - Li J, Zhang Z, Luo X, Li X (2015). Appl. Geochem. 56, 23-36.
 
-Henry constants:
+Henry constants (Fernández-Prini et al. (2003) for six gases, Rettich et al. (2024) for C3H8 and the IUPAC
+Solubility Data Series, Hayduk (1986), for n-C4H10):
 
 - Fernández-Prini R, Alvarez JL, Harvey AH (2003). J. Phys. Chem. Ref. Data 32, 903-916.
+- Rettich TR, Battino R, Wilhelm E (2024). Solubility of gases in liquids. 23: high-precision determination of Henry's law constants of propane dissolved in liquid water from T = 278 K to T = 318 K. J. Solution Chem. 53, 28-42. https://doi.org/10.1007/s10953-023-01289-w
+- Hayduk W (Ed.) (1986). Propane, Butane and 2-Methylpropane. IUPAC Solubility Data Series, Vol. 24. Pergamon Press, Oxford.
+
+Water activity in NaCl brine:
+
+- Shibue Y (2003). Vapor pressures of aqueous NaCl and CaCl2 solutions at elevated temperatures. Fluid Phase Equilib. 213, 39-51. https://doi.org/10.1016/s0378-3812(03)00284-x
 
 ## How to cite
 
-If you use this code or data, please cite the paper:
+Cite this repository as:
+
+> Abd AS, Abushaikha A. AquaSolX: companion code to this paper (2026).
+> https://github.com/abdul-salam94/AquaSolX.
+
+If you use this code or data, please also cite the article:
 
 > Abd A, Abushaikha A. Solubility of CO2, H2 and six other gases in water and NaCl brine: an extended
 > Peng–Robinson–Henry model. In preparation.
@@ -476,12 +639,14 @@ The terms are in [LICENSE](LICENSE):
 
 ## Errata
 
-Corrections after release are listed, dated and numbered, in [ERRATA.md](ERRATA.md).
+Corrections after release are listed, dated and numbered, in [ERRATA.md](ERRATA.md), including the reviewer-response entry.
 
 ## Tested versions
 
-Python 3.14.2, numpy 2.4.4, scipy 1.17.1, CoolProp 8.0.0 and matplotlib 3.10.8 (tests with pytest 9.1.1), on
-Windows 11. `pip install -r requirements-tested.txt` installs these library versions. Newer versions also install
-and pass the tests (for example numpy 2.5.3 and scipy 1.18.1); GitHub runs the tests with both the tested and the
-newest versions. `reproduce` (no refit) gave the same numbers with both. A refit depends on the versions, as
-described under "What a refit gives" above. Other computers differ in the last digits.
+Python 3.14.2, numpy 2.4.4, scipy 1.17.1, CoolProp 8.0.0, matplotlib 3.10.8, pytest 9.1.1.
+
+Checked on Windows with the normal checkout and a clean clone using LF line endings.
+`pip install -r requirements-tested.txt` installs the pinned numerical libraries;
+the GitHub workflow also tests the newest available libraries. Reproduction and refitting have different
+numerical costs. Other computers can differ in their last digits; the printed-result tests check the article
+precision and the numerical tolerances documented above.

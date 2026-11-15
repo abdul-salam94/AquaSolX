@@ -80,11 +80,11 @@ def test_scaled_coordinates_round_trip():
 def test_salt_shapes_per_gas():
     """Shapes 1-4 for H2, 1-5 for CO2, CH4, N2, H2S, 1-3 for the three low-pressure gases; published shape included."""
     counts = {gas: len(fitting.salt_shapes(gas)) for gas in parameters.GASES}
-    assert counts == {"H2": 4, "CH4": 5, "CO2": 5, "N2": 5, "H2S": 5, "C2H6": 3, "C3H8": 3, "n-C4H10": 3}
+    assert counts == {"H2": 5, "CH4": 5, "CO2": 5, "N2": 5, "H2S": 5, "C2H6": 4, "C3H8": 4, "n-C4H10": 4}
     cs = parameters.load_coefficients()
     for gas in parameters.GASES:
         assert cs.salt[gas].shape in fitting.salt_shapes(gas)
-    assert fitting.salt_shapes("CO2")[5] == ((0, 1, 2, 5, 7, 8), (0, 1, 5, 7))
+    assert fitting.salt_shapes("CO2")[5] == ((0, 1, 2), ())
 
 
 def test_salt_starts_begin_at_the_folder_coefficients():
@@ -146,7 +146,7 @@ def _small_start(limit=1000):
 def test_start_limits_follow_the_paper_fits():
     """Every step has the same limit, and the start the paper's clock stopped (unconverged) is still stopped."""
     limits = fitting.START_EVALUATION_LIMITS
-    assert limits == {step: EVALUATION_LIMIT for step in (1, 2, 3, 4, 5)}
+    assert limits == {step: EVALUATION_LIMIT for step in range(1,26)}
     assert all(limits[step] < n for step, n in EVALUATIONS_WHEN_THE_CLOCK_STOPPED_A_START.items())
 
 
@@ -154,7 +154,7 @@ def test_start_limit_is_above_every_finished_start():
     """No start the paper's fits finished is stopped: the limit is above the largest count any of them can have made."""
     limits = fitting.START_EVALUATION_LIMITS
     assert max(MOST_EVALUATIONS_OF_A_FINISHED_START.values()) < min(limits.values())
-    assert all(MOST_EVALUATIONS_OF_A_FINISHED_START[step] < limits[step] for step in limits)
+    assert all(n < limits[step] for step,n in MOST_EVALUATIONS_OF_A_FINISHED_START.items())
 
 
 @pytest.mark.parametrize("step", [1, 2, 3, 4, 5])

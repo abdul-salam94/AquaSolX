@@ -5,6 +5,8 @@ message: >-
   their paper as well. If you use a data value, cite its source, listed in
   data/README.md.
 title: "AquaSolX"
+version: "0.2.0"
+date-released: 2026-11-15
 type: software
 authors:
   - given-names: Abdulsalam
