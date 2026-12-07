@@ -7,9 +7,17 @@ from __future__ import annotations
 
 import csv
 import json
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from pipeline import article_tables, shared
+
+
+def kij_print(value: float) -> str:
+    """Table 3 prints each k_ij at 4 significant digits of the full-precision value, rounded half up (R-MS-704)."""
+    if not 0.1 <= abs(value) < 1.0:
+        raise ValueError(f"k_ij {value!r} lies outside [0.1, 1): 4 significant digits are no longer 4 decimals")
+    return str(Decimal(repr(value)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
 
 
 def render_tables(out):
@@ -32,7 +40,7 @@ def render_tables(out):
         if value in ('',None):return 'n/a'
         if 'format' in part:
             value=float(value)*part.get('scale',1)
-            value=format(value,part['format'])
+            value=kij_print(value) if part['format']=='kij' else format(value,part['format'])
         return str(value)
     for table in layouts:
         grid=[[ ''.join(resolve(p) for p in c) if isinstance(c,list) else c for c in row]

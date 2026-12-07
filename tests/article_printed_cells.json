@@ -56,9 +56,44 @@
         "expected": "0.182564"
       },
       {
+        "row": 0,
+        "column": 5,
+        "expected": "0.5514"
+      },
+      {
+        "row": 1,
+        "column": 5,
+        "expected": "0.4762"
+      },
+      {
+        "row": 2,
+        "column": 5,
+        "expected": "0.1725"
+      },
+      {
+        "row": 3,
+        "column": 5,
+        "expected": "0.4346"
+      },
+      {
+        "row": 4,
+        "column": 5,
+        "expected": "0.1092"
+      },
+      {
+        "row": 5,
+        "column": 5,
+        "expected": "0.5321"
+      },
+      {
+        "row": 6,
+        "column": 5,
+        "expected": "0.5128"
+      },
+      {
         "row": 7,
         "column": 5,
-        "expected": "0.458821"
+        "expected": "0.4588"
       }
     ]
   },

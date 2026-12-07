@@ -1,6 +1,6 @@
 # AquaSolX
 
-[![tests](https://github.com/abdul-salam94/AquaSolX/actions/workflows/tests.yml/badge.svg)](https://github.com/abdul-salam94/AquaSolX/actions/workflows/tests.yml) [![Python 3.14](https://img.shields.io/badge/python-3.14-blue)](https://www.python.org/) [![Licence: code MIT, data CC-BY-4.0](https://img.shields.io/badge/licence-code%20MIT%20%7C%20data%20CC--BY--4.0-green)](LICENSE) [![Data: AquaSolDB v2.1](https://img.shields.io/badge/data-AquaSolDB%20v2.1-orange)](https://doi.org/10.5281/zenodo.23470595)
+[![tests](https://github.com/abdul-salam94/AquaSolX/actions/workflows/tests.yml/badge.svg)](https://github.com/abdul-salam94/AquaSolX/actions/workflows/tests.yml) [![Python 3.14](https://img.shields.io/badge/python-3.14-blue)](https://www.python.org/) [![Licence: code MIT, data CC-BY-4.0](https://img.shields.io/badge/licence-code%20MIT%20%7C%20data%20CC--BY--4.0-green)](LICENSE) [![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.24925505-blue)](https://doi.org/10.5281/zenodo.24925505) [![Data: AquaSolDB v2.1](https://img.shields.io/badge/data-AquaSolDB%20v2.1-orange)](https://doi.org/10.5281/zenodo.23470595)
 
 AquaSolX is the code and data for the paper "Solubility of CO2, H2 and six other gases in water and NaCl brine: an
 extended Peng–Robinson–Henry model" (Abd and Abushaikha, in preparation). This reviewer-response release is version 0.2.0 and uses the revised article's adopted A-9 coefficients and R1 numbering.
@@ -124,14 +124,14 @@ range of each gas is in Table 2. The last column lists the published values of B
 
 | Gas | $\eta_g$ (dimensionless) | $\tau_g$ (cm³ g⁻¹) | $\beta_g$ (cm³ K½ g⁻¹) | $\Gamma_g$ (cm³ g⁻¹ bar⁻¹) | $k_{ij}$ (dimensionless) | Burgoyne and Nielsen (2027) $k_{ij}$ (dimensionless) |
 |---|---|---|---|---|---|---|
-| H2 | 0.523910 | -2.776051 | 3.991324 | 0 | 0.551450 | 0.468 |
-| CH4 | -0.015552 | -5.006208 | 6.616069 | 0 | 0.476154 | 0.485 |
-| CO2 | -0.199736 | -5.871632 | 6.762119 | -0.000097 | 0.172452 | 0.190 |
-| N2 | 0.080050 | -4.466901 | 6.258741 | 0 | 0.434624 | 0.478 |
-| H2S | 0.182564 | -3.783067 | 4.200366 | -0.000936 | 0.109246 | 0.161 |
-| C2H6 | -0.619543 | -8.842218 | 10.397173 | 0 | 0.532078 | 0.492 |
-| C3H8 | -1.115087 | -12.527576 | 13.923948 | 0 | 0.512822 | 0.553 |
-| n-C4H10 | -1.084834 | -12.046099 | 13.615128 | 0.000272 | 0.458821 | 0.509 |
+| H2 | 0.523910 | -2.776051 | 3.991324 | 0 | 0.5514 | 0.468 |
+| CH4 | -0.015552 | -5.006208 | 6.616069 | 0 | 0.4762 | 0.485 |
+| CO2 | -0.199736 | -5.871632 | 6.762119 | -0.000097 | 0.1725 | 0.190 |
+| N2 | 0.080050 | -4.466901 | 6.258741 | 0 | 0.4346 | 0.478 |
+| H2S | 0.182564 | -3.783067 | 4.200366 | -0.000936 | 0.1092 | 0.161 |
+| C2H6 | -0.619543 | -8.842218 | 10.397173 | 0 | 0.5321 | 0.492 |
+| C3H8 | -1.115087 | -12.527576 | 13.923948 | 0 | 0.5128 | 0.553 |
+| n-C4H10 | -1.084834 | -12.046099 | 13.615128 | 0.000272 | 0.4588 | 0.509 |
 
 P enters in bar, as in Ziabakhsh-Ganji and Kooi (2012).
 
@@ -617,7 +617,7 @@ Water activity in NaCl brine:
 Cite this repository as:
 
 > Abd AS, Abushaikha A. AquaSolX: companion code to this paper (2026).
-> https://github.com/abdul-salam94/AquaSolX.
+> https://github.com/abdul-salam94/AquaSolX. DOI: https://doi.org/10.5281/zenodo.24925505.
 
 If you use this code or data, please also cite the article:
 
