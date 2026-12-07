@@ -616,8 +616,9 @@ Water activity in NaCl brine:
 
 Cite this repository as:
 
-> Abd AS, Abushaikha A. AquaSolX: companion code to this paper (2026).
-> https://github.com/abdul-salam94/AquaSolX. DOI: https://doi.org/10.5281/zenodo.24925505.
+> Abd AS, Abushaikha A. AquaSolX v0.2.0: Peng–Robinson–Henry gas solubility model for water and NaCl brine [software]. Zenodo (2026). https://doi.org/10.5281/zenodo.24925505.
+>
+> Code repository: https://github.com/abdul-salam94/AquaSolX.
 
 If you use this code or data, please also cite the article:
 

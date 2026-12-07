@@ -4,7 +4,7 @@ message: >-
   Burgoyne and Nielsen (2027) engine in aquasolx/third_party/sw_refresh/, cite
   their paper as well. If you use a data value, cite its source, listed in
   data/README.md.
-title: "AquaSolX"
+title: "AquaSolX: Peng–Robinson–Henry gas solubility model for water and NaCl brine"
 version: "0.2.0"
 date-released: 2026-11-15
 doi: 10.5281/zenodo.24925505
